@@ -1,0 +1,21 @@
+{
+  "name": "admin-agent-playwright-tools",
+  "version": "1.1.0",
+  "description": "Workspace Automated Browser UI Capture & Visual Testing Suite",
+  "main": "visual_matrix_runner.js",
+  "scripts": {
+    "capture": "node runner.js",
+    "visual-qa": "node visual_matrix_runner.js",
+    "visual-qa:eme": "node visual_matrix_runner.js --server=eme",
+    "visual-qa:g5": "node visual_matrix_runner.js --server=g5",
+    "test": "playwright test",
+    "test:eme": "TARGET_SERVER=eme playwright test",
+    "test:g5": "TARGET_SERVER=g5 playwright test"
+  },
+  "dependencies": {
+    "playwright": "^1.50.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0"
+  }
+}
