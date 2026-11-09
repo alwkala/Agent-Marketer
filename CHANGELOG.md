@@ -7,16 +7,19 @@
 ## [0.1.0] - 2026-11-09
 
 ### التأسيس
+
 - تأسيس البنية المعمارية لمساحة عمل **استخبارات التسويق (Marketing Intelligence)**.
 - إنشاء الموجه المركزي للوكيل في [agent.md](agent.md).
 - حوكمة الإصدارات وتحديد ملفات [VERSION](VERSION) و [ROADMAP.md](ROADMAP.md).
 
 ### الأدوات
-- إضافة وتجهيز أداة [tools/crawl4ai](tools/crawl4ai) للزحف السريع واستخراج المحتوى التسويقي النظيف.
-- إضافة وتجهيز أداة [tools/scrapegraphai](tools/scrapegraphai) للاستخراج الموجه بنماذج الذكاء الاصطناعي.
+
+- إضافة وتجهيز أداة [tools/crawl4ai](tools/crawl4ai) للزحف السريع واستخراج المحتوى التسويقي النظيف مع دعم llama-cpp (منفذ 8080).
+- إضافة وتجهيز أداة [tools/scrapegraphai](tools/scrapegraphai) للاستخراج الموجه بنماذج الذكاء الاصطناعي مع دعم llama-cpp (منفذ 8080).
 - دمج أداة [tools/scout](tools/scout) لاستكشاف قنوات التواصل الرسمية وروابط المنصات وبيانات Schema.org.
 - توحيد التكامل مع محرك التقارير [tools/doc-craft](tools/doc-craft).
 
 ### المهارات
+
 - تحديث مسارات التخزين والربط التنفيذي في مهارة [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md).
 - إضافة مهارة [market-research](.agents/skills/market-research/SKILL.md) لتحليل المنافسين ودراسات السوق.

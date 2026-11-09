@@ -8,6 +8,7 @@ description: "Researches the web and builds a sourced, scored Prospect List (tar
 One prompt in, one workbook out. The user describes the offer and the market once. Research it yourself; do not run an interview.
 
 Tooling scope:
+
 - Web search and fetch for research.
 - Scout CLI (`tools/scout/run_scout.py`) for multi-platform profile extraction and public business email enrichment.
 - Crawl4AI (`tools/crawl4ai/crawler.py`) for website content and evidence verification.
@@ -30,9 +31,11 @@ For each geography, find the entry routes: supplier pre-qualification lists, ten
 - Use web search in standard mode. Run separate searches per segment and country. For Arab markets search in Arabic and English. Start broad, then narrow with names and places.
 - Verify websites with `tools/crawl4ai/crawler.py --url <URL>` to inspect offerings and claims.
 - For verified accounts with known social profiles (LinkedIn, YouTube, Instagram, GitHub), enrich contact points using:
+
   ```bash
   python tools/scout/run_scout.py --platform linkedin --target <username_or_url>
   ```
+
 - Prefer sources in this order: government and association directories, the organization's own website, reputable press.
 - Every prospect needs at least one evidence URL showing it exists and is relevant. Facts you did not see on a page stay blank.
 - Date-sensitive facts (events, tenders, seasons, deadlines) get a verified-on date. When sources conflict, record both values.
@@ -42,6 +45,7 @@ For each geography, find the entry routes: supplier pre-qualification lists, ten
 ID, Tier, Fit score, Organization, Segment, Role in buying system (Decider / Influencer / Gatekeeper / Channel partner), Country, City, Why it fits (one evidence-based line), Evidence URL, Best first channel, Public business contact (official form, listed business phone or WhatsApp Business, company LinkedIn page), Named contact and title (only if publicly listed in a professional capacity), Outreach hook (one line built from a verified fact), Timing note, Status (default New), Verified on, Confidence (High / Medium / Low).
 
 Privacy rules, which protect both the user and the people listed:
+
 - List organizations, not private individuals. Private donors, homeowners and similar people are never rows.
 - Never guess or construct email addresses. Never use data behind a login.
 - Keep to business contact details that the organization published itself.
@@ -63,6 +67,7 @@ Create one Excel workbook (`.xlsx`) and an accompanying CSV:
 - Search Log: queries run and what each yielded
 
 Save to:
+
 - `data/prospects/prospect-list-<slug>-<YYYY-MM-DD>.xlsx`
 - `data/prospects/prospect-list-<slug>-<YYYY-MM-DD>.csv`
 
