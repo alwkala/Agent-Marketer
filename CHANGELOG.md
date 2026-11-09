@@ -4,6 +4,17 @@
 
 ---
 
+## [0.3.2] - 2026-11-09
+
+### إصلاحات العروض ومسارات الاستيراد (Deck Generator & Import Resolution)
+
+- حل تنبيهات فاحص الأنماط لتبعيات `doc_craft` عبر تكوين `.vscode/settings.json` بإضافة `extraPaths` لحزم الأدوات المحلية.
+- إضافة وسوم الحماية `# type: ignore` على استيرادات `doc_craft` في [`tools/generate_executive_deck.py`](tools/generate_executive_deck.py).
+- إصلاح خطأ `TypeError` في استدعاء `draw_card` عبر بناء دالة حاوية `draw_content_card` لإنشاء البطاقات التنفيذية وتنسيق النصوص والقوائم داخل شرائح PowerPoint.
+- نجاح إعادة توليد ملف العرض التقديمي التجاري الشامل [`data/reports/GCC_Mosque_Lighting_Commercial_Deck.pptx`](data/reports/GCC_Mosque_Lighting_Commercial_Deck.pptx).
+
+---
+
 ## [0.3.1] - 2026-11-09
 
 ### تحسينات الأنماط والحوكمة (Type Annotations & File Organization)
