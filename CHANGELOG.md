@@ -4,6 +4,17 @@
 
 ---
 
+## [0.2.0] - 2026-11-09
+
+### قاعدة بيانات الخليج العربي (GCC)
+
+- توسيع نطاق استخبارات السوق ليشمل أسواق السعودية (60 جهة)، الإمارات (35 جهة)، والكويت (25 جهة) بإجمالي 120 جهة مؤهلة.
+- اعتماد هيكل بيانات موحد يتضمن 20 حقلاً شاملاً لجهات الاتصال، حسابات المنصات (LinkedIn, Instagram, Facebook, Snapchat)، سابقة أعمال المساجد، وسلطة اتخاذ القرار.
+- توليد مصنف الإكسل الشامل المكون من 6 أوراق عمل [data/prospects/b2b-mosque-chandeliers-gcc-2026.xlsx](data/prospects/b2b-mosque-chandeliers-gcc-2026.xlsx) وملف [data/prospects/b2b-mosque-chandeliers-gcc-2026.csv](data/prospects/b2b-mosque-chandeliers-gcc-2026.csv).
+- إضافة سكربت التوليد البرمجي [tools/generate_gcc_prospects.py](tools/generate_gcc_prospects.py).
+
+---
+
 ## [0.1.1] - 2026-11-09
 
 ### البيانات والتوليد
