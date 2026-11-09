@@ -24,7 +24,7 @@ workspace: ./
 ## مصفوفة التوجيه
 
 | الهدف | الأداة المنفذة | المهارة المرتبطة | المخرج |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **قوائم العملاء** | [tools/scout](tools/scout) | [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md) | `data/prospects/*.xlsx` |
 | **زحف السوق** | [tools/crawl4ai](tools/crawl4ai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/crawls/*.json` |
 | **استخراج ذكي** | [tools/scrapegraphai](tools/scrapegraphai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/insights/*.json` |
