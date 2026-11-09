@@ -9,9 +9,12 @@
 ### قاعدة بيانات الخليج العربي (GCC)
 
 - توسيع نطاق استخبارات السوق ليشمل أسواق السعودية (60 جهة)، الإمارات (35 جهة)، والكويت (25 جهة) بإجمالي 120 جهة مؤهلة.
+- فصل وتوليد مصنفات مستقلة مخصصة لكل دولة على حدة (Excel و CSV) مع الحفاظ على الأوراق الست التحليلية لكل دولة:
+  - السعودية: [b2b-mosque-chandeliers-ksa-2026.xlsx](data/prospects/b2b-mosque-chandeliers-ksa-2026.xlsx) و [CSV](data/prospects/b2b-mosque-chandeliers-ksa-2026.csv).
+  - الإمارات: [b2b-mosque-chandeliers-uae-2026.xlsx](data/prospects/b2b-mosque-chandeliers-uae-2026.xlsx) و [CSV](data/prospects/b2b-mosque-chandeliers-uae-2026.csv).
+  - الكويت: [b2b-mosque-chandeliers-kuwait-2026.xlsx](data/prospects/b2b-mosque-chandeliers-kuwait-2026.xlsx) و [CSV](data/prospects/b2b-mosque-chandeliers-kuwait-2026.csv).
 - اعتماد هيكل بيانات موحد يتضمن 20 حقلاً شاملاً لجهات الاتصال، حسابات المنصات (LinkedIn, Instagram, Facebook, Snapchat)، سابقة أعمال المساجد، وسلطة اتخاذ القرار.
-- توليد مصنف الإكسل الشامل المكون من 6 أوراق عمل [data/prospects/b2b-mosque-chandeliers-gcc-2026.xlsx](data/prospects/b2b-mosque-chandeliers-gcc-2026.xlsx) وملف [data/prospects/b2b-mosque-chandeliers-gcc-2026.csv](data/prospects/b2b-mosque-chandeliers-gcc-2026.csv).
-- إضافة سكربت التوليد البرمجي [tools/generate_gcc_prospects.py](tools/generate_gcc_prospects.py).
+- إضافة سكربت التوليد المنفصل للدول [tools/generate_country_prospects.py](tools/generate_country_prospects.py) والمصنف الشامل [tools/generate_gcc_prospects.py](tools/generate_gcc_prospects.py).
 
 ---
 
