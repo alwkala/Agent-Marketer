@@ -4,6 +4,21 @@
 
 ---
 
+## [0.3.1] - 2026-11-09
+
+### تحسينات الأنماط والحوكمة (Type Annotations & File Organization)
+
+- إضافة توثيق صريح لأنماط الإرجاع (`-> None`) لدوال المدخل `main()` في حزم الأدوات:
+  - `tools/scrapegraphai/scraper.py`
+  - `tools/crawl4ai/crawler.py`
+  - `tools/scout/run_scout.py`
+  - `tools/generate_category_prospects.py`
+  - `tools/generate_country_prospects.py`
+  - `tools/generate_executive_deck.py`
+- تنظيم وأرشفة الملفات المجمعة السابقة داخل مجلد `data/prospects/General/`.
+
+---
+
 ## [0.3.0] - 2026-11-09
 
 ### التخصيص الفئوي لقواعد البيانات (Category-Specific Datasets)

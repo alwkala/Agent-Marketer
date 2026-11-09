@@ -88,7 +88,7 @@ def scrape_and_enrich(platform: str, username_or_url: str, enrich: bool = True) 
     return {"status": "success", "platform": platform, "target": username_or_url, "data": data}
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="Scout Marketing Lead & Contact Extractor")
     parser.add_argument("--platform", choices=["instagram", "tiktok", "linkedin", "github", "youtube", "linktree", "pinterest"], required=True)
     parser.add_argument("--target", required=True, help="Username, handle or profile URL")
