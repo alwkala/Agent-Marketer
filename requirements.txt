@@ -5,7 +5,7 @@ pydantic>=2.9.0
 openpyxl>=3.1.5
 
 # AI Crawling & Extraction (Un-vendored from tools/)
-crawl4ai>=0.4.0
+crawl4ai>=0.9.6
 scrapegraphai>=1.30.0
 
 # Document & Deck Generation (tools/doc-craft)
