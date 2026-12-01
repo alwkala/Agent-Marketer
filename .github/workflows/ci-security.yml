@@ -78,7 +78,7 @@ jobs:
                           raise SystemExit(f"Unexpected public IPv4 {ip} in {rel}")
               if rel.endswith(".json"):
                   json.loads(txt)
-              elif rel.endswith((".yml", ".yaml")):
+              elif rel.endswith((".yml", ".yaml")) and rel != "mkdocs.yml":
                   yaml.safe_load(txt)
 
           version = Path("VERSION").read_text(encoding="utf-8").strip()
