@@ -1,0 +1,113 @@
+"""Tests for Agent-Marketer embeddable runtime, skills bridge, security guards, and adapters."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(ROOT / "src"))
+
+from agent_marketer import MarketingRuntime, SafetyViolationError, WorkspaceContext
+from agent_marketer.adapters.http_sidecar import create_sidecar_app
+from agent_marketer.adapters.mcp_server import build_mcp_dispatcher
+
+
+def test_runtime_isolation_and_skills_discovery(tmp_path: Path) -> None:
+    events: list[str] = []
+    ctx = WorkspaceContext(
+        workspace_dir=tmp_path,
+        skills_dir=ROOT / ".agents" / "skills",
+        event_hook=lambda name, _: events.append(name),
+    )
+    runtime = MarketingRuntime(ctx)
+
+    assert runtime.db.db_path.is_file()
+    skills = runtime.skills.list_skills()
+    slugs = {s["slug"] for s in skills}
+    assert {"tidyfactor-seo", "google-ads-performance", "meta-ads-performance", "prospect-pipeline"}.issubset(slugs)
+
+    resolved = runtime.skills.resolve_intent("technical seo audit json-ld")
+    assert any(m["slug"] == "tidyfactor-seo" for m in resolved["matches"])
+    assert "seo.audit_url" in resolved["recommended_actions"]
+
+    ref_text = runtime.skills.load_reference("tidyfactor-seo", "SKILL.md")
+    assert "Technical SEO" in ref_text
+
+    with pytest.raises(SafetyViolationError):
+        runtime.skills.load_reference("tidyfactor-seo", "../../README.md")
+
+
+def test_ssrf_and_path_containment(tmp_path: Path) -> None:
+    runtime = MarketingRuntime.from_path(tmp_path)
+
+    for bad_url in ("http://127.0.0.1:8080/", "http://169.254.169.254/latest/meta-data", "file:///etc/passwd"):
+        with pytest.raises(SafetyViolationError):
+            runtime.safety.validate_url(bad_url)
+
+    with pytest.raises(SafetyViolationError):
+        runtime.seo.audit_file(tmp_path.parent / "secret.html")
+
+    sample = tmp_path / "landing.html"
+    sample.write_text(
+        "<html lang='en'><body><h1>Landing Page Title</h1></body></html>",
+        encoding="utf-8",
+    )
+    audit = runtime.seo.audit_file("landing.html")
+    assert audit["read_only"] is True
+    assert audit["h1_count"] == 1
+
+
+def test_approval_hook_and_qahera_report(tmp_path: Path) -> None:
+    ro = MarketingRuntime.from_path(tmp_path, mode="read_only")
+    with pytest.raises(SafetyViolationError):
+        ro.safety.require_approval({"op": "create_campaign"})
+
+    denied = MarketingRuntime.from_path(tmp_path, mode="approval_gated", approval_hook=lambda _: False)
+    with pytest.raises(SafetyViolationError):
+        denied.safety.require_approval({"op": "create_campaign"})
+
+    allowed = MarketingRuntime.from_path(tmp_path, mode="approval_gated", approval_hook=lambda _: True)
+    assert allowed.safety.require_approval({"op": "create_campaign"}) is True
+
+    rep = allowed.reports.render_qahera_html(
+        title="Executive Audit",
+        lang="en",
+        kpis=[{"label": "ROAS", "value": "4.2x"}],
+        output_filename="audit.html",
+    )
+    assert Path(rep["output_path"]).is_file()
+    assert "Executive Audit" in rep["html"]
+
+
+def test_http_sidecar_and_mcp_dispatcher(tmp_path: Path) -> None:
+    ctx = WorkspaceContext(workspace_dir=tmp_path, skills_dir=ROOT / ".agents" / "skills")
+    app = create_sidecar_app(ctx, api_token="test-token")
+    client = TestClient(app)
+
+    assert client.get("/health").json()["data"]["status"] == "ok"
+    assert client.get("/v1/skills").status_code == 401
+
+    headers = {"Authorization": "Bearer test-token"}
+    skills_resp = client.get("/v1/skills", headers=headers)
+    assert skills_resp.status_code == 200
+    assert skills_resp.json()["ok"] is True
+
+    seo_resp = client.post(
+        "/v1/seo/audit",
+        headers=headers,
+        json={"html": "<html lang='en'><head><title>Valid Test Landing Page Title For SEO Audit</title></head><body><h1>Hero</h1></body></html>"},
+    )
+    assert seo_resp.status_code == 200
+    assert seo_resp.json()["data"]["h1_count"] == 1
+
+    safety_resp = client.post("/v1/safety/validate", headers=headers, json={"command": "rm -rf /"})
+    assert safety_resp.status_code == 200
+    assert safety_resp.json()["data"]["safe"] is False
+
+    mcp_tools = build_mcp_dispatcher(ctx)
+    assert mcp_tools["skills_list"]()["ok"] is True
+    assert mcp_tools["safety_validate_command"]("pytest -q tests/")["data"]["safe"] is True

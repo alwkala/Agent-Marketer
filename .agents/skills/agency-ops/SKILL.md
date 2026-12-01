@@ -1,11 +1,16 @@
 ---
 name: marketing-agency-ops
-description: "Operational management engine for SM Plus - Digital Marketing Agency. Orchestrates 5 specialized subagents, client onboarding sprints, ad leak audits, weekly creative loops, and dual-market pricing (Egypt & GCC). Use when onboarding new clients, conducting ad audits, running weekly production sprints, drafting high-ticket proposals, or managing remote agency SOPs."
+description: "Operational management engine for digital marketing agencies. Orchestrates 5 specialized subagents, client onboarding sprints, ad leak audits, weekly creative loops, and dual-market pricing. Use when onboarding new clients, conducting ad audits, running weekly production sprints, drafting high-ticket proposals, or managing remote agency SOPs."
+safety_tier: approval_gated
+runtime_actions:
+  - seo.audit_url
+  - prospects.query
+  - reports.render_qahera_html
 ---
 
-# SM Plus Agency Operations Engine
+# Agency Operations Engine
 
-Command dispatcher for SM Plus - Digital Marketing Agency. Routes client management, growth audits, sprint production, and pricing intents to dedicated workflows and memory modules.
+Command dispatcher for performance marketing agencies operating **Agent-Marketer**. Routes client management, growth audits, sprint production, and pricing intents to dedicated workflows and memory modules.
 
 ## Commands
 

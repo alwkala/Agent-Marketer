@@ -26,8 +26,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install core test dependencies
-        run: python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx
+      - name: Install core test dependencies and editable runtime
+        run: |
+          python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx
+          python -m pip install --no-deps --no-build-isolation -e .
 
       - name: Check secrets, broken links, IPs, and schemas
         run: |
@@ -94,5 +96,7 @@ jobs:
       - name: Verify full requirements.txt dependency resolution
         run: python -m pip install --dry-run --ignore-installed -q -r requirements.txt
 
-      - name: Compile Python sources
-        run: python -m compileall -q web tools
+      - name: Compile Python sources and verify CLI
+        run: |
+          python -m compileall -q src web tools
+          agent-marketer --help > /dev/null

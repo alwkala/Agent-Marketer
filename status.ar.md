@@ -2,7 +2,7 @@
 
 > **النسخة الإنجليزية الرسمية:** [status.md](status.md)  
 > **تاريخ آخر تحديث:** 2026-12-01  
-> **الإصدار الحالي:** `v0.15.0`  
+> **الإصدار الحالي:** `v0.16.0`  
 > **الترخيص:** `AGPL-3.0` (مفتوح المصدر) + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)
 
 يلخص هذا الملف الحالة التشغيلية العامة لمكونات **Agent-Marketer** وبوابات التحقق المعتمدة. يتم استبعاد كافة بيانات العملاء، التقارير الخاصة، ومفاتيح المصادقة نهائياً من المستودع عبر `.gitignore`.
@@ -22,6 +22,7 @@
 | **واجهة الويب المحلية** | `web/app.py` | `IMPLEMENTED` | `python -m compileall -q web tools` |
 | **التقارير التنفيذية (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`، `tools/doc-craft/` | `IMPLEMENTED` | HTML A4 ثنائي اللغة / DOCX / PPTX |
 | **حوكمة الإضافة وبوابة الأمان** | `.agents/plugins/marketer/`، `tools/safety_gate.py` | `IMPLEMENTED` | `tests/test_safety_gate.py`، `tests/test_core.py` |
+| **مكتبة وقت التشغيل وSidecar** | `src/agent_marketer/`، `pyproject.toml`، أمر `agent-marketer` | `IMPLEMENTED` | `tests/test_runtime.py` |
 | **بوابة التوثيق ثنائية اللغة** | `mkdocs.yml`، `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 
 ---

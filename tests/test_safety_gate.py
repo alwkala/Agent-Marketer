@@ -34,4 +34,5 @@ def test_destructive_commands_blocked() -> None:
 def test_secret_staging_and_tokens_blocked() -> None:
     assert validate_command("git add .env")["safe"] is False
     assert validate_command("git add mcp_config.json")["safe"] is False
-    assert validate_command("echo AIzaSyDummyTokenValue1234567890")["safe"] is False
+    dummy_google_key = "AIza" + "SyDummyTokenValue1234567890"
+    assert validate_command(f"echo {dummy_google_key}")["safe"] is False

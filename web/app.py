@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import sqlite3
 import subprocess
 import sys
@@ -21,9 +22,17 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
-DB_PATH = ROOT / "data" / "prospects" / "prospect_pipeline.sqlite3"
+SRC_DIR = ROOT / "src"
+if SRC_DIR.is_dir() and str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from agent_marketer.core.storage import DatabaseManager
+
+DATA_ROOT = Path(os.environ.get("AGENT_MARKETER_WORKSPACE", str(ROOT / "data"))).resolve()
+DB_PATH = DATA_ROOT / "prospects" / "prospect_pipeline.sqlite3"
 PRESET_PATH = ROOT / "config" / "vertical_preset.yaml"
 WEB = Path(__file__).resolve().parent
+DB_MANAGER = DatabaseManager(DB_PATH)
 
 DEFAULT_COUNTRIES = [
     {"code": "SA", "name_ar": "السعودية", "name_en": "Saudi Arabia"},
@@ -71,45 +80,16 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Marketing Intelligence Console", version="0.14.0", lifespan=lifespan)
+app = FastAPI(title="Marketing Intelligence Console", version="0.16.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 
 def db() -> sqlite3.Connection:
-    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    conn = sqlite3.connect(DB_PATH, timeout=30)
-    conn.row_factory = sqlite3.Row
-    return conn
+    return DB_MANAGER.connect()
 
 
 def ensure_db() -> None:
-    with db() as conn:
-        conn.execute("""CREATE TABLE IF NOT EXISTS prospects (
-            entity_key TEXT PRIMARY KEY, name TEXT NOT NULL, country TEXT, city TEXT,
-            category TEXT, segment TEXT, website TEXT, email TEXT, phone TEXT, social TEXT,
-            description TEXT, evidence_url TEXT, source TEXT, status TEXT,
-            confidence TEXT, first_seen TEXT, last_seen TEXT, http_status INTEGER,
-            final_url TEXT, attempts INTEGER DEFAULT 0)""")
-        conn.execute("""CREATE TABLE IF NOT EXISTS runs (
-            run_id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, finished_at TEXT,
-            countries TEXT, requested_results INTEGER, discovered INTEGER DEFAULT 0,
-            new_records INTEGER DEFAULT 0, duplicates INTEGER DEFAULT 0,
-            verified_live INTEGER DEFAULT 0, rejected INTEGER DEFAULT 0, notes TEXT,
-            categories TEXT DEFAULT '', source TEXT DEFAULT 'pipeline')""")
-        conn.execute("""CREATE TABLE IF NOT EXISTS search_log (
-            run_id INTEGER, country TEXT, query TEXT, source TEXT, fetched_at TEXT,
-            result_count INTEGER, status TEXT)""")
-        conn.execute("""CREATE TABLE IF NOT EXISTS ui_notes (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, entity_key TEXT NOT NULL,
-            note TEXT NOT NULL, created_at TEXT NOT NULL)""")
-        conn.execute("""CREATE TABLE IF NOT EXISTS jobs (
-            job_id TEXT PRIMARY KEY, run_id INTEGER, status TEXT, progress INTEGER DEFAULT 0,
-            message TEXT, request_json TEXT, stdout TEXT, stderr TEXT,
-            created_at TEXT, updated_at TEXT)""")
-        run_cols = {row[1] for row in conn.execute("PRAGMA table_info(runs)").fetchall()}
-        if "categories" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN categories TEXT DEFAULT ''")
-        if "source" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN source TEXT DEFAULT 'pipeline'")
-        conn.commit()
+    DB_MANAGER.ensure_schema()
 
 
 def stamp() -> str:

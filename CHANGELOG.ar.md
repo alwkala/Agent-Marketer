@@ -6,12 +6,21 @@
 
 ---
 
-## [قيد الإصدار / Unreleased]
+## [0.16.0] - 2026-12-01
 
-### توحيد لغة الحوكمة وتعزيز بوابات الأمان
+### مكتبة وقت التشغيل (`Runtime SDK`) وخدمة `Sidecar` وخادم `MCP` وجسر المهارات
 
-- **توحيد اللغة والخصوصية:** اعتماد اللغة الإنجليزية في مستندات الحوكمة والتقنية الرئيسية ([ROADMAP.md](ROADMAP.md)، [status.md](status.md)، [GEMINI.md](GEMINI.md)، [agent.md](agent.md)، [CHANGELOG.md](CHANGELOG.md)) مع توفير ترجمات عربية مرافقة (`.ar.md`)، وتنقية `status.md` وسجل التغييرات التاريخي من أي مراجع خاصة بعملاء سابقين.
-- **بوابة الأمان وتجربة المطور:** توسيع [tools/safety_gate.py](tools/safety_gate.py) لحظر أوامر PowerShell التدميرية، إضافة [tests/test_safety_gate.py](tests/test_safety_gate.py)، وتحديث [01-safety-gates.md](.agents/plugins/marketer/rules/01-safety-gates.md) و[02-verification-dod.md](.agents/plugins/marketer/rules/02-verification-dod.md) وإعدادات `.vscode/`.
+- **حزمة بايثون قابلة للتثبيت (`pyproject.toml` + `src/agent_marketer/`):**
+  - تغليف النواة مع تبعيات اختيارية (`[web]`، `[crawl]`، `[browser]`، `[reports]`، `[mcp]`، `[all]`)، وتضمين القوالب الافتراضية عبر `importlib.resources`، وإضافة نقطة الدخول الموحدة `agent-marketer`.
+- **عزل مساحة العمل وSQLite WAL وحماية SSRF:**
+  - إضافة [WorkspaceContext](src/agent_marketer/core/context.py) ومدير القاعدة الموحد [DatabaseManager](src/agent_marketer/core/storage.py) (`WAL`) المشترك مع [web/app.py](web/app.py) و[tools/prospect_pipeline.py](tools/prospect_pipeline.py)، وبوابات `ApprovalHook` و`SSRF` في [SafetyManager](src/agent_marketer/core/safety.py).
+  - تعميم [tools/prospect_pipeline.py](tools/prospect_pipeline.py) وتنقية [.agents/skills/agency-ops/SKILL.md](.agents/skills/agency-ops/SKILL.md) و[.agents/skills/prospect-pipeline/SKILL.md](.agents/skills/prospect-pipeline/SKILL.md).
+- **جسر المهارات وسير عمل الوكلاء ([src/agent_marketer/core/skills.py](src/agent_marketer/core/skills.py)):**
+  - إضافة `SkillsRegistry` للاستكشاف البرمجي للمهارات، التحميل التدريجي للمراجع، وتوجيه النوايا إلى قدرات التنفيذ الحتمية.
+- **واجهات التكامل العامة (`http_sidecar.py`، `mcp_server.py`، `cli.py`):**
+  - إضافة خدمة `FastAPI Sidecar` موحدة العقد مع طابور مهام غير متزامن (`/v1/jobs`) وخادم `MCP` وموارد `skill://`.
+- **توحيد لغة الحوكمة والاختبارات والتوثيق:**
+  - اعتماد الإنجليزية في ملفات الحوكمة مع ترجمات `.ar.md`، وإضافة [docs/architecture/runtime-sdk.md](docs/architecture/runtime-sdk.md) و[tests/test_runtime.py](tests/test_runtime.py).
 
 ---
 

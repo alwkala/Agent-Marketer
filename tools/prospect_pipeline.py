@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Durable discovery pipeline for mosque associations and charities.
+"""Durable B2B discovery pipeline using SQLite WAL staging and configurable presets.
 
-It keeps a SQLite staging database and run log so candidates are not fetched
-again unnecessarily. Discovery is intentionally source-agnostic: feed public
-search/export results as JSON or CSV, then verify and export the review queue.
+Keeps a SQLite staging database and run log so candidates are not fetched
+again unnecessarily. Discovery is source-agnostic: feed public search/export
+results as JSON or CSV, then verify and export the review queue.
 """
 from __future__ import annotations
-import argparse, csv, hashlib, json, re, sqlite3, ssl, time
+import argparse, csv, hashlib, json, os, re, sqlite3, ssl, sys, time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,18 +14,24 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-DB = ROOT / 'data' / 'prospects' / 'prospect_pipeline.sqlite3'
-EXPORT = ROOT / 'data' / 'prospects' / 'General'
+SRC_DIR = ROOT / 'src'
+if SRC_DIR.is_dir() and str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from agent_marketer.core.context import WorkspaceContext
+from agent_marketer.core.storage import DatabaseManager
+
+DATA_DIR = Path(os.environ.get('AGENT_MARKETER_WORKSPACE', str(ROOT / 'data')))
+DB = DATA_DIR / 'prospects' / 'prospect_pipeline.sqlite3'
+EXPORT = DATA_DIR / 'prospects' / 'General'
 COUNTRIES = {'oman': 'Oman', 'سلطنة عمان': 'Oman', 'libya': 'Libya', 'ليبيا': 'Libya', 'saudi arabia': 'Saudi Arabia', 'السعودية': 'Saudi Arabia', 'uae': 'UAE', 'الإمارات': 'UAE', 'kuwait': 'Kuwait', 'الكويت': 'Kuwait', 'qatar': 'Qatar', 'قطر': 'Qatar', 'egypt': 'Egypt', 'مصر': 'Egypt'}
-QUERIES = [
-    ('Oman', 'جمعية رعاية المساجد عمان'), ('Oman', 'جمعية عمارة المساجد سلطنة عمان'),
-    ('Oman', 'mosque charity association Oman'), ('Oman', 'mosque endowment Oman'),
-    ('Oman', 'جمعية خيرية بناء المساجد عمان'), ('Oman', 'awqaf mosque Oman'),
-    ('Libya', 'جمعية رعاية المساجد ليبيا'), ('Libya', 'جمعية عمارة المساجد ليبيا'),
-    ('Libya', 'mosque charity association Libya'), ('Libya', 'mosque endowment Libya'),
-    ('Libya', 'جمعية خيرية بناء المساجد ليبيا'), ('Libya', 'awqaf mosque Libya'),
-]
 FIELDS = ['name','country','city','category','segment','website','email','phone','social','description','evidence_url','source','status','confidence','first_seen','last_seen']
+
+def load_configured_countries() -> tuple[str, ...]:
+    ctx = WorkspaceContext(workspace_dir=DATA_DIR, preset_path=ROOT / 'config' / 'vertical_preset.yaml')
+    preset = ctx.load_preset()
+    names = [c.get('name_en') for c in (preset.get('countries') or []) if isinstance(c, dict) and c.get('name_en')]
+    return tuple(names) if names else ('Saudi Arabia', 'UAE', 'Kuwait', 'Oman', 'Libya', 'Qatar', 'Egypt')
 
 def now(): return datetime.now(timezone.utc).isoformat(timespec='seconds')
 def norm(v): return re.sub(r'[^a-z0-9\u0600-\u06ff]+', ' ', (v or '').lower()).strip()
@@ -34,33 +40,9 @@ def key(row):
     return hashlib.sha256((domain or norm(row.get('name')) + '|' + norm(row.get('country'))).encode()).hexdigest()
 
 def connect():
-    DB.parent.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(DB)
-    db.execute('''CREATE TABLE IF NOT EXISTS prospects (
-      entity_key TEXT PRIMARY KEY, name TEXT NOT NULL, country TEXT, city TEXT,
-      category TEXT, segment TEXT, website TEXT, email TEXT, phone TEXT, social TEXT,
-      description TEXT, evidence_url TEXT, source TEXT, status TEXT,
-      confidence TEXT, first_seen TEXT, last_seen TEXT, http_status INTEGER,
-      final_url TEXT, attempts INTEGER DEFAULT 0)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS runs (
-      run_id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, finished_at TEXT,
-      countries TEXT, requested_results INTEGER, discovered INTEGER DEFAULT 0,
-      new_records INTEGER DEFAULT 0, duplicates INTEGER DEFAULT 0,
-      verified_live INTEGER DEFAULT 0, rejected INTEGER DEFAULT 0, notes TEXT)''')
-    db.execute('''CREATE TABLE IF NOT EXISTS search_log (
-      run_id INTEGER, country TEXT, query TEXT, source TEXT, fetched_at TEXT,
-      result_count INTEGER, status TEXT)''')
-    cols = {r[1] for r in db.execute('PRAGMA table_info(prospects)').fetchall()}
-    if 'category' not in cols:
-        db.execute("ALTER TABLE prospects ADD COLUMN category TEXT DEFAULT ''")
-    run_cols = {r[1] for r in db.execute('PRAGMA table_info(runs)').fetchall()}
-    if 'categories' not in run_cols: db.execute("ALTER TABLE runs ADD COLUMN categories TEXT DEFAULT ''")
-    if 'source' not in run_cols: db.execute("ALTER TABLE runs ADD COLUMN source TEXT DEFAULT 'pipeline'")
-    db.execute('''CREATE TABLE IF NOT EXISTS jobs (
-      job_id TEXT PRIMARY KEY, run_id INTEGER, status TEXT, progress INTEGER DEFAULT 0,
-      message TEXT, request_json TEXT, stdout TEXT, stderr TEXT,
-      created_at TEXT, updated_at TEXT)''')
-    db.commit(); return db
+    mgr = DatabaseManager(DB)
+    mgr.ensure_schema()
+    return mgr.connect()
 
 def start_run(db, countries, requested, categories='', source='pipeline'):
     cur = db.execute('INSERT INTO runs(started_at,countries,categories,source,requested_results) VALUES(?,?,?,?,?)', (now(), ','.join(countries), categories, source, requested)); db.commit(); return cur.lastrowid
@@ -91,9 +73,10 @@ def canonical(raw):
 
 def ingest(db, run_id, rows):
     new = dup = 0
+    allowed_countries = load_configured_countries()
     for raw in rows:
         r = canonical(raw)
-        if not r['name'] or r['country'] not in ('Oman','Libya','Saudi Arabia','UAE','Kuwait','Qatar','Egypt'): continue
+        if not r['name'] or (r['country'] and r['country'] not in allowed_countries): continue
         k = key(r); stamp = now()
         existing = db.execute('SELECT entity_key FROM prospects WHERE entity_key=?', (k,)).fetchone()
         if existing:

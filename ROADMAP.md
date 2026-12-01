@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
 > **Changelog:** [CHANGELOG.md](CHANGELOG.md)  
-> **Current Version:** `v0.15.0`
+> **Current Version:** `v0.16.0`
 
 This document tracks the forward-looking product and engineering roadmap for **Agent-Marketer**. Completed release history is maintained in [CHANGELOG.md](CHANGELOG.md).
 
@@ -25,11 +25,15 @@ This document tracks the forward-looking product and engineering roadmap for **A
 
 ---
 
-## In Progress (`v0.16.0` — Ecosystem & Governance Hardening)
+## Completed (`v0.16.0` — Embeddable Runtime, Skills Bridge & Governance Hardening)
 
-- [x] **Governance Language Standardization:** Unify root governance & technical files (`GEMINI.md`, `agent.md`, `ROADMAP.md`, `CHANGELOG.md`, `status.md`) in English with `.ar.md` companion translations.
-- [x] **IDE & CLI Ergonomics:** Standardize `.vscode/settings.json` (`yaml.customTags`, `python.analysis.extraPaths`), `.vscode/tasks.json`, and PowerShell-safe verification gates.
-- [x] **Safety Gate Expansion:** Block destructive PowerShell `Remove-Item` patterns in `tools/safety_gate.py` with unit test coverage in `tests/test_safety_gate.py`.
+- [x] **Embeddable Python SDK & Packaging (`pyproject.toml`):** Created `src/agent_marketer/` with `MarketingRuntime`, `WorkspaceContext`, `importlib.resources` packaged assets, and modular extras (`[web]`, `[crawl]`, `[browser]`, `[reports]`, `[mcp]`).
+- [x] **Skills & Agent Workflow Bridge:** Added `SkillsRegistry` (`list`, `get`, `load_reference`, `resolve_intent`) + normalized `.agents/skills/` dispatchers.
+- [x] **Host-Agnostic Sidecar & MCP Adapters:** Built headless FastAPI Sidecar (`/v1/skills*`, `/v1/seo/audit`, `/v1/prospects*`, `/v1/reports/qahera`, `/v1/jobs*`), MCP `stdio` adapter, unified SQLite WAL `DatabaseManager`, and SSRF/path-containment guards.
+- [x] **Governance Language Standardization & Safety Gates:** Unified English root governance files with `.ar.md` translations and expanded `tools/safety_gate.py` + `tests/test_safety_gate.py` + `tests/test_runtime.py`.
+
+## In Progress (`v0.16.x` — CI & Audit Log Polishing)
+
 - [ ] **Structured Audit Logging:** Persist read-only vs. approval-gated MCP execution summaries in local gitignored `data/logs/` for agency review.
 - [ ] **CI Docs Strictness:** Enforce `mkdocs build --strict` and governance link checks in `.github/workflows/ci-security.yml`.
 

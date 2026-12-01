@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [status.ar.md](status.ar.md)  
 > **Last Updated:** 2026-12-01  
-> **Current Release:** `v0.15.0`  
+> **Current Release:** `v0.16.0`  
 > **License:** `AGPL-3.0` (Community / Open Source) + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md)
 
 This file summarizes the public operational status of **Agent-Marketer** components and verification gates. Client-specific datasets, reports, and credentials are strictly excluded from version control (`.gitignore`).
@@ -22,6 +22,7 @@ This file summarizes the public operational status of **Agent-Marketer** compone
 | **Web Workspace UI** | `web/app.py` | `IMPLEMENTED` | `python -m compileall -q web tools` |
 | **Executive Reporting (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`, `tools/doc-craft/` | `IMPLEMENTED` | Bilingual A4 HTML / DOCX / PPTX |
 | **Plugin Harness & Safety Gate** | `.agents/plugins/marketer/`, `tools/safety_gate.py` | `IMPLEMENTED` | `tests/test_safety_gate.py`, `tests/test_core.py` |
+| **Embeddable Runtime SDK & Sidecar** | `src/agent_marketer/`, `pyproject.toml`, `agent-marketer` CLI | `IMPLEMENTED` | `tests/test_runtime.py` |
 | **Bilingual Documentation Portal** | `mkdocs.yml`, `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 
 ---

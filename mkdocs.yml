@@ -139,6 +139,7 @@ nav:
       - executive-intelligence/business-kpis.md
   - Architecture:
       - architecture/system-overview.md
+      - architecture/runtime-sdk.md
       - architecture/agent-orchestration.md
       - architecture/skills-architecture.md
       - architecture/data-flow.md

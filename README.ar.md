@@ -2,14 +2,14 @@
 
 <img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — منصة استخبارات التسويق وعمليات النمو" width="100%"/>
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.15.0`
+# وكيل التسويق الذكي — `Agent-Marketer v0.16.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.15.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.16.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
 [![RTL Ready](https://img.shields.io/badge/RTL-العربية%20%26%20English-4F46E5?style=for-the-badge)](README.md)
 
@@ -59,6 +59,10 @@
 ### 4. هندسة التقارير والمستندات التنفيذية (`QAHERA-PRINT-001` و`doc-craft`)
 - **قالب التقارير التنفيذية [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html)**: صفحات `A4` قياسية (`210mm × 297mm`)، غلاف داكن بفهرس `2×2`، خطوط `Alexandria / Cairo / Inter`، عزل ثنائي الاتجاه بـ `<bdi>`، أيقونات `SVG` خالية من الإيموجي، وشريط طباعة عائم.
 - **محرك المستندات المتعدد (`tools/doc-craft/`)**: توليد متزامن لتقارير `PDF` و`HTML` و`DOCX` وعروض `PPTX` (16:9).
+
+### 5. مكتبة وقت التشغيل القابلة للتضمين وخدمة `Sidecar` وخادم `MCP` (`v0.16.0`)
+- **حزمة Python SDK وأمر `agent-marketer` ([`pyproject.toml`](pyproject.toml))**: تثبيت معياري بتبعيات اختيارية (`[web]`، `[crawl]`، `[browser]`، `[reports]`، `[mcp]`) وتضمين `MarketingRuntime` مع عزل `WorkspaceContext` و`SQLite WAL`.
+- **جسر المهارات والتكامل العام ([`docs/architecture/runtime-sdk.ar.md`](docs/architecture/runtime-sdk.ar.md))**: تشغيل `agent-marketer serve --mode http` (مخطط `OpenAPI` وطابور `/v1/jobs`) أو `agent-marketer serve --mode mcp` مع استكشاف مهارات `.agents/skills/` عبر `SkillsRegistry`.
 
 ---
 

@@ -1,11 +1,15 @@
 ---
 name: prospect-pipeline
-description: "Runs repeatable public-web prospect discovery with Playwright, Google result capture, Scout social enrichment, SQLite state, deduplication, verification, and auditable exports. Use for batches, refreshes, Oman/Libya expansion, or any prospect workflow that must not reprocess the same organizations."
+description: "Runs repeatable public-web prospect discovery with Camoufox/Playwright, public search capture, Scout social enrichment, SQLite WAL state, deduplication, verification, and auditable exports. Use for configurable multi-country batches, refreshes, or any B2B prospect workflow using config/vertical_preset.yaml."
+safety_tier: read_only
+runtime_actions:
+  - prospects.query
+  - prospects.export_csv
 ---
 
 # Prospect Pipeline
 
-Use this skill when the request is operational or repeated rather than a single small prospect list.
+Use this skill when the request is operational or repeated rather than a single small prospect list. Configure countries and categories via `config/vertical_preset.yaml` or `WorkspaceContext`.
 
 ## Required flow
 
@@ -34,10 +38,11 @@ Use government/nonprofit directories and official websites before search pages. 
 ## Project commands
 
 ```powershell
-node tools/playwright/discover_prospects.js --limit=500 --out=data/discovery/oman-libya-google.json
-python tools/scout/batch_scout.py --input data/discovery/oman-libya-google.json --platform linkedin --limit=500
-python tools/merge_discovery.py --google data/discovery/oman-libya-google.json --scout-dir data/discovery/scout --out data/discovery/oman-libya-merged.json
-python tools/prospect_pipeline.py --seed-file data/discovery/oman-libya-merged.json --batch-size=500 --verify
+python tools/discover_prospects.py --limit 100 --out data/discovery/candidates.json
+python tools/scout/batch_scout.py --input data/discovery/candidates.json --platform linkedin --limit 100
+python tools/merge_discovery.py --google data/discovery/candidates.json --scout-dir data/discovery/scout --out data/discovery/merged.json
+python tools/prospect_pipeline.py --seed-file data/discovery/merged.json --batch-size 100 --verify
+agent-marketer skills inspect prospect-pipeline
 ```
 
 If a source returns too few results, report the shortfall and source error; do not pad the batch with invented or copied records.

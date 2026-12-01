@@ -6,12 +6,22 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ---
 
-## [Unreleased]
+## [0.16.0] - 2026-12-01
 
-### Governance, Safety & Documentation Standardization
+### Embeddable Runtime SDK, Generic HTTP/OpenAPI Sidecar, MCP Server & Skills Bridge
 
-- **Language & Privacy Hygiene:** Standardized root governance and documentation files ([ROADMAP.md](ROADMAP.md), [status.md](status.md), [GEMINI.md](GEMINI.md), [agent.md](agent.md), [CHANGELOG.md](CHANGELOG.md)) in English with dedicated `.ar.md` Arabic companion translations, and scrubbed legacy client-specific references from `status.md` and historical changelog entries.
-- **Safety Gate & IDE Ergonomics:** Expanded [tools/safety_gate.py](tools/safety_gate.py) to block destructive PowerShell `Remove-Item` patterns, added [tests/test_safety_gate.py](tests/test_safety_gate.py), updated [01-safety-gates.md](.agents/plugins/marketer/rules/01-safety-gates.md) and [02-verification-dod.md](.agents/plugins/marketer/rules/02-verification-dod.md), and configured `.vscode/settings.json` (`yaml.customTags`) and `.vscode/tasks.json`.
+- **Installable Package (`pyproject.toml` + `src/agent_marketer/`):**
+  - Packaged core runtime with modular optional extras (`[web]`, `[crawl]`, `[browser]`, `[reports]`, `[mcp]`, `[all]`), packaged default assets via `importlib.resources` ([src/agent_marketer/assets/](src/agent_marketer/assets/)), and unified CLI entrypoint (`agent-marketer`).
+- **Workspace Isolation, WAL Storage & Security Guards:**
+  - Added [WorkspaceContext](src/agent_marketer/core/context.py), unified SQLite WAL [DatabaseManager](src/agent_marketer/core/storage.py) shared with [web/app.py](web/app.py) and [tools/prospect_pipeline.py](tools/prospect_pipeline.py), non-blocking `ApprovalHook`, `EventHook`, and SSRF / path-containment validation in [SafetyManager](src/agent_marketer/core/safety.py).
+  - Scrubbed legacy vertical defaults from [tools/prospect_pipeline.py](tools/prospect_pipeline.py) and normalized [.agents/skills/agency-ops/SKILL.md](.agents/skills/agency-ops/SKILL.md) and [.agents/skills/prospect-pipeline/SKILL.md](.agents/skills/prospect-pipeline/SKILL.md).
+- **Skills & Agent Workflow Bridge ([src/agent_marketer/core/skills.py](src/agent_marketer/core/skills.py)):**
+  - Added `SkillsRegistry` for programmatic skill discovery, progressive reference loading, and intent routing to runtime actions.
+- **Host-Agnostic Adapters (`http_sidecar.py`, `mcp_server.py`, `cli.py`):**
+  - Added headless FastAPI Sidecar (`GET /health`, `/v1/skills*`, `/v1/seo/audit`, `/v1/prospects*`, `/v1/reports/qahera`, `/v1/safety/validate`, `/v1/jobs*`) with standardized JSON envelopes, optional Bearer auth, and `--port 0` handshake, plus MCP `stdio` server (`tools` + `skill://` resources).
+- **Governance, Safety & Documentation Standardization:**
+  - Unified English root governance docs ([ROADMAP.md](ROADMAP.md), [status.md](status.md), [GEMINI.md](GEMINI.md), [agent.md](agent.md), [CHANGELOG.md](CHANGELOG.md)) with `.ar.md` Arabic companions and added [docs/architecture/runtime-sdk.md](docs/architecture/runtime-sdk.md) / `.ar.md`.
+  - Expanded [tools/safety_gate.py](tools/safety_gate.py) and added [tests/test_safety_gate.py](tests/test_safety_gate.py) and [tests/test_runtime.py](tests/test_runtime.py).
 
 ---
 
@@ -85,7 +95,7 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 ### Unified Python Prospecting Engine & Portal Automation
 
 - Built unified Python discovery engine [tools/discover_prospects.py](tools/discover_prospects.py) (`Camoufox`, `Playwright Python`, `DuckDuckGo` fallback) and connected it to [web/app.py](web/app.py).
-- Added [tools/prospect_pipeline.py](tools/prospect_pipeline.py) and [tools/portal_form_filler.py](tools/portal_form_filler.py) with heuristic bilingual form-field matching and interactive pause-and-wait mode.
+- Added [tools/prospect_pipeline.py](tools/prospect_pipeline.py) and `tools/portal_form_filler.py` with heuristic bilingual form-field matching and interactive pause-and-wait mode.
 
 ---
 
