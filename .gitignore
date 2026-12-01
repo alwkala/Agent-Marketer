@@ -31,13 +31,22 @@ yarn-error.log*
 
 # Environment
 .env
-.env.local
+.env.*
+!.env.example
 *client_secret*.json
 
-# Outputs & Data Dumps
+# Client Data, Reports & Runtime Outputs (Never Commit)
+data/*
+!data/examples/
+!data/.gitkeep
 data/cache/
 data/tmp/
 *.log
+*.sqlite3
+
+# Local Agent Teamwork Scratch & Generated Docs
+.agents/teamwork/
+tools/doc-craft/output/
 
 # IDE
 .vscode/

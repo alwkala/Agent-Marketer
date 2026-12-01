@@ -6,6 +6,12 @@
 
 ## الإصدارات
 
+### v0.13.0 · الإطلاق العام المفتوح المصدر (`AGPL-3.0` + `GitHub CI/Security`) [مكتمل]
+
+- [x] تنقية تاريخ Git وإزالة بيانات وتقارير العملاء والتبعيات المنسوخة إلى [`requirements.txt`](requirements.txt) مع أمثلة [`data/examples/`](data/examples/sample_prospects.csv).
+- [x] إضافة [`LICENSE`](LICENSE) (`AGPL-3.0`)، [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)، [`SECURITY.md`](SECURITY.md)، [`CONTRIBUTING.md`](CONTRIBUTING.md)، وملفات `.github/` (`CI`, `Dependabot`, `CODEOWNERS`, `Templates`).
+- [x] تزامن التوثيق (`README.md` / `README.ar.md` / `agent.md`) ونشر المستودع العام `alwkala/Agent-Marketer` على فرع `main`.
+
 ### v0.12.1 · حوكمة مفاتيح MCP وكفاءة حصة Pipeboard [مكتمل]
 
 - [x] إضافة قاعدة أمان روابط MCP المحتوية على `?token=...` في [`GEMINI.md`](GEMINI.md).

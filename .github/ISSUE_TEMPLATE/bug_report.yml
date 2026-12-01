@@ -1,0 +1,32 @@
+name: Bug Report
+description: Report a defect in Agent-Marketer skills, pipeline tools, or web UI.
+title: "[Bug]: "
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste real API keys, tokens, client emails, or real Ad Account IDs in public issues."
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear summary of the unexpected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Command or workflow invoked
+        2. Synthetic sample inputs used
+        3. Observed error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version (VERSION file)
+      placeholder: "0.13.0"
+    validations:
+      required: true

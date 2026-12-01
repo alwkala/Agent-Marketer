@@ -1,0 +1,9 @@
+# Default code owners
+* @alwkala
+
+# Security, Governance & CI
+/.github/ @alwkala
+/SECURITY.md @alwkala
+/LICENSE @alwkala
+/COMMERCIAL_LICENSE.md @alwkala
+/GEMINI.md @alwkala

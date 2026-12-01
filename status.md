@@ -1,8 +1,16 @@
 # تقرير الحالة التشغيلية للمنظومة
 
 **تاريخ آخر تحديث:** 2026-12-01  
-**الإصدار الحالي:** v0.12.1  
-**طبيعة المنظومة:** وكيل استخبارات تسويقية وبناء قوائم استهداف B2B وتسويق الأداء عبر Google Ads و Meta Ads.
+**الإصدار الحالي:** v0.13.0  
+**طبيعة المنظومة:** وكيل استخبارات تسويقية وبناء قوائم استهداف B2B وتسويق الأداء عبر Google Ads و Meta Ads (`Open-Core AGPL-3.0`).
+
+---
+
+## 0.7 تجهيز المستودع العام المفتوح المصدر (`v0.13.0`)
+
+- تنقية كامل سجل Git عبر `git filter-repo` وحفظ نسخة العملاء في الأرشيف المحلي الخاص خارج التتبع.
+- إضافة [`LICENSE`](LICENSE) (`AGPL-3.0`) و[`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md) و[`SECURITY.md`](SECURITY.md) و[`requirements.txt`](requirements.txt) وملفات `.github/` (`ci-security.yml`, `dependabot.yml`, `CODEOWNERS`, Templates).
+- استبدال التبعيات المنسوخة وتحديث [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`agent.md`](agent.md) على فرع `main`.
 
 ---
 

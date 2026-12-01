@@ -27,8 +27,8 @@ workspace: ./
 | الهدف | الأداة المنفذة | المهارة المرتبطة | المخرج |
 | --- | --- | --- | --- |
 | **قوائم العملاء** | [tools/scout](tools/scout) | [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md) | `data/prospects/*.xlsx` |
-| **زحف السوق** | [tools/crawl4ai](tools/crawl4ai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/crawls/*.json` |
-| **استخراج ذكي** | [tools/scrapegraphai](tools/scrapegraphai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/insights/*.json` |
+| **زحف السوق** | `crawl4ai` (`requirements.txt`) | [market-research](.agents/skills/market-research/SKILL.md) | `data/crawls/*.json` |
+| **استخراج ذكي** | `scrapegraphai` (`requirements.txt`) | [market-research](.agents/skills/market-research/SKILL.md) | `data/insights/*.json` |
 | **قنوات الاتصال** | [tools/scout](tools/scout) | [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md) | `data/channels/*.json` |
 | **خط التنقيب المتكرر** | [tools/prospect_pipeline.py](tools/prospect_pipeline.py) + Playwright + Scout | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `data/prospects/prospect_pipeline.sqlite3` + `data/discovery/*` |
 | **التقارير والعروض** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
@@ -43,11 +43,11 @@ workspace: ./
 
 تعتمد المنظومة أداة Scout الرسمية ([kiryano/Scout](https://github.com/kiryano/Scout)) المخصصة للتنقيب عن العملاء والتحقق التلقائي من جهات الاتصال عبر المنصات (LinkedIn, Instagram, TikTok, YouTube, GitHub, Linktree) والتحقق المباشر من صحة البريد الإلكتروني عبر SMTP.
 
-### 2. زحف المحتوى (`tools/crawl4ai`)
+### 2. زحف المحتوى (`crawl4ai`)
 
 محرك زحف سريع ومخصص لبيئات الذكاء الاصطناعي مع دعم التحليل المباشر عبر llama-cpp (منفذ 8080). يقوم بتحويل صفحات الويب إلى نصوص Markdown مهيكلة ومجردة من الإعلانات والشفرات الزائدة.
 
-### 3. الاستخراج الموجه (`tools/scrapegraphai`)
+### 3. الاستخراج الموجه (`scrapegraphai`)
 
 محرك استخراج بياني مدعوم بنماذج الذكاء الاصطناعي المحلية أولاً عبر llama-cpp (`http://localhost:8080`) مع إمكانية استخدام النماذج السحابية كخيار بديل، لاستخراج الكيانات والأسعار والبيانات المجدولة باللغة الطبيعية.
 
