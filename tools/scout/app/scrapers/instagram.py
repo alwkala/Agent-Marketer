@@ -43,7 +43,7 @@ def _is_page_not_found(html: str) -> bool:
     return any(signal in snippet for signal in not_found_signals)
 
 
-def scrape_profile_no_login(username: str, max_retries: int = 3) -> Optional[Dict]:
+def scrape_profile_no_login(username: str, max_retries: int = 1) -> Optional[Dict]:
     """Scrape Instagram profile using mobile web HTML parsing (no API)."""
     import random
     import time
@@ -60,7 +60,7 @@ def scrape_profile_no_login(username: str, max_retries: int = 3) -> Optional[Dic
         }
 
         try:
-            r = requests.get(url, headers=headers, proxies=proxies, timeout=20)
+            r = requests.get(url, headers=headers, proxies=proxies, timeout=6)
 
             if r.status_code == 404:
                 return None

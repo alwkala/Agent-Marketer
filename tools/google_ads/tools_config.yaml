@@ -1,0 +1,8 @@
+# Google Ads MCP tool surface configuration (`google-ads-mcp==0.0.6`)
+# Toggle `labels` and `assets` to `false` to enforce a strictly read-only deployment.
+namespaces:
+  customers: true
+  search: true
+  metadata: true
+  labels: true
+  assets: true

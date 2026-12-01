@@ -1,0 +1,85 @@
+---
+name: meta-ads-performance
+description: >-
+  Audit, plan, and optimize Meta Ads (Facebook and Instagram) performance marketing across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services, Apps) using read-only Adspirer Meta analytics, tidyfactor-marketing creative frameworks, and QAHERA-PRINT-001 A4 HTML executive reporting.
+---
+
+# Meta Ads Performance Marketing
+
+Operational playbook connecting `adspirer-analytics_analytics` (`meta_ads_analytics`, `get_meta_campaign_performance`, `audit_conversion_tracking`, `diagnose_funnel`) with `Agent-Marketer` creative workflows in `.agents/skills/tidyfactor-marketing/references/workflows/paid-acquisition.md` and the workspace `QAHERA-PRINT-001` reporting standard (`GEMINI.md`).
+
+---
+
+## Capability Boundary & Read-Only Guardrails
+
+1. **Read-Only Analytics (`adspirer-analytics_analytics`):**
+   - `get_connections_status` & `get_usage_status` (always check connected `act_` / numeric Meta `ad_account_id` and remaining monthly calls first).
+   - `meta_ads_analytics` router (`list_meta_campaigns`, `get_meta_campaign_details`, `analyze_meta_ad_performance`, `analyze_meta_wasted_spend`, `get_meta_audience_insights`, `detect_meta_creative_fatigue`, `optimize_meta_placements`, `list_meta_pixels`, `list_meta_lead_forms`, `analyze_meta_catalog_performance`).
+   - Direct tools: `get_meta_campaign_performance`, `audit_conversion_tracking(platform="meta_ads")`, `diagnose_funnel`.
+   - **Never claim a campaign, ad set, budget, or status was modified** by this connector; instruct the user to apply changes in **Meta Ads Manager** (or a separate write-enabled connector).
+2. **Quota Conservation:**
+   - Call `get_tool_schema` (free) before every `meta_ads_analytics(action="execute", ...)` call.
+   - Run `list_meta_campaigns` first to discover exact creation dates and active/paused sprawl, then scope analytics calls to the widest verified stored history window (`start_date` / `end_date`) in one batched pass.
+   - Stop immediately if plan quota is reached and link `https://www.adspirer.com/pricing` without purchasing or upgrading on the user's behalf.
+3. **Workspace Relative Paths Only:**
+   - Use project-relative paths inside all reports and markdown files (never `file:///` links).
+
+---
+
+## Business-Model Campaign & Bidding Matrix
+
+Adapt objectives, tracking checks, and KPI scorecards strictly to the business model and pixel/CAPI maturity:
+
+| Business Model | Primary Meta Objective | Core KPIs (Scorecard) | Mandatory Tracking / Funnel Check |
+| :--- | :--- | :--- | :--- |
+| **E-Commerce / Retail** | `OUTCOME_SALES` (Advantage+ Shopping / Catalog DPA / Conversion Campaigns) | `Spend`, `Purchases`, `Revenue`, `ROAS`, `AOV`, `CPP` | Verify Pixel + CAPI deduplication, `Purchase` monetary value, catalog readiness (`validate_catalog_readiness`), and `ViewContent -> AddToCart -> Purchase` drop-off. |
+| **B2B / High-Ticket Services / Local** | `OUTCOME_LEADS` (Instant Form with qualifying filters) & `MESSAGES` (Click-to-WhatsApp/Messenger) | `Spend`, `Conversations Started`, `Reply Rate`, `Cost/Reply`, `Qualified Leads`, `CPL` | Separate raw chat starts from qualified leads; add 2–3 qualifying questions in Instant Forms or WhatsApp greeting; pass CRM/offline lead values back via CAPI where possible. |
+| **SaaS / Self-Serve** | `OUTCOME_LEADS` / `OUTCOME_SALES` | `Spend`, `Signups / Trials`, `CAC`, `Trial-to-Paid`, `Payback` | Verify `CompleteRegistration / StartTrial / Subscribe` events and separate free-tier curiosity signups from qualified accounts. |
+| **Mobile Apps** | `OUTCOME_APP_PROMOTION` | `Spend`, `Installs`, `CPI`, `In-App Activation / ROAS` | Use `get_meta_app_summary`, `get_meta_app_campaigns`, and `get_meta_app_creatives` with SDK/SKAdNetwork attribution checks. |
+| **Warm Retargeting (All Models)** | `OUTCOME_SALES` / `OUTCOME_LEADS` / `MESSAGES` | `Frequency`, `CPA / ROAS`, `Conversion Lift` | Pool `ThruPlay` / `50%+` video viewers, IG/FB engagers (`90d`), and `AddToCart` / website visitors (`30d`) with social-proof creatives. |
+
+---
+
+## Mandatory Audit & Optimization Rules
+
+1. **Strict KPI Disambiguation (Never Double-Count Funnel Events):**
+   - Never sum overlapping Meta action types (e.g., `messaging_conversation_started_7d + messaging_conversation_replied_7d + lead + lead_grouped`, or `add_to_cart + initiate_checkout + purchase`) into one blended conversion count or CPA.
+   - Report each funnel milestone individually, explicitly name the **currency**, **exact date range**, **attribution window** (e.g., `7D`), **missing/partial history gaps**, and whether monetary conversion values are present (`ROAS` N/A when `0.00` value is tracked).
+2. **Empirical Segment & Placement Pruning (Zero Hardcoded Bias):**
+   - Never blindly exclude age brackets (e.g., `18–24`), genders, or placements (e.g., `Marketplace`, `Reels`, `Audience Network`) across accounts.
+   - Evaluate every demographic and placement strictly on downstream **Cost per Qualified Outcome / ROAS**:
+     - Flag **High-CTR / High-CPA Curiosity Traps** (ads or age segments with high CTR that generate unqualified clicks or zero-value chats).
+     - Recommend excluding placements or demographic brackets **only** when supported by spend sample and verified conversion tracking.
+3. **Account Hygiene & Auction Overlap:**
+   - Check `list_meta_campaigns` for fragmented legacy `ACTIVE` boosted posts running concurrently with conversion campaigns; recommend pausing redundant legacy campaigns to prevent audience overlap and budget fragmentation.
+4. **Video Funnel & Creative Fatigue Diagnostics:**
+   - Track retention across `25% -> 50% -> 75% -> 100%` and `ThruPlay`. A steep drop between `25%` and `50%` indicates a weak post-hook body (move proof, product demonstration, or before/after payoff into seconds `3–10`).
+   - Apply fatigue thresholds: cold traffic warning at `Frequency > 4.0x` (retargeting `> 7.0x`) or `CTR` decline `> 20%` vs. launch week.
+
+---
+
+## Workflows
+
+### 1. Evaluate (Maximum-History Audit)
+
+1. Run `get_connections_status` and `list_meta_campaigns` (`ad_account_id`) to identify currency, account status, active/paused count, and earliest campaign date.
+2. Run `get_meta_campaign_performance` over the widest stored history (`start_date` / `end_date`), noting any partial-period warning returned by the cache.
+3. Run `analyze_meta_ad_performance` (with `include_video_metrics=true`), `analyze_meta_wasted_spend` (with `include_placements=true`, `include_fatigue=true`), and `get_meta_audience_insights` (`breakdown_type="all"`) over the exact same verified date window.
+4. If tracking anomalies appear (zero conversions or `0.00` value), run `audit_conversion_tracking(platform="meta_ads", account_id=...)`.
+
+### 2. Plan & Create (Next-Cycle Campaign Blueprint)
+
+1. Audit active campaign sprawl (identify redundant boosted posts to pause) and seasonal/offer timing.
+2. Structure consolidated campaigns aligned with the business model (Prospecting + Lead/Sales + Warm Retargeting of `ThruPlay`/engagers).
+3. Load `.agents/skills/tidyfactor-marketing/references/workflows/paid-acquisition.md` and `references/memory/quality-bar.md` to draft **3 distinct creative angles** (Pain/Loss Aversion, Logic/Proof, Social Proof) calibrated to the target market's dialect/language with zero marketing clichés and a `7-Axis` self-critique stamp.
+
+### 3. Manage (Weekly Kill / Scale Rules)
+
+- **Kill / Pause:** Pause creatives after `72h` (or `>= 2x target CPA` spend) if `CTR < 1.0%` (for traffic/sales), `Reply Rate < 60%` (for messaging), or `CPA > 2x target CPA`.
+- **Scale:** Increase budgets on winning ad sets/campaigns by `+20%` every `48h` without resetting learning, and rotate `3–5` fresh creative variations before `Frequency` crosses `4.0x` (cold) / `7.0x` (retargeting).
+
+### 4. Output Deliverables (`QAHERA-PRINT-001`)
+
+Save both outputs to `data/reports/meta_ads/<account_id>_<start>_to_<end>_<slug>`:
+1. Structured Markdown report (`.md`) with deduplicated tables, currency, date range, attribution window, and action checklist.
+2. Print-ready `QAHERA-PRINT-001` `A4` `HTML` dossier (`.html`) following `tools/google_ads/qahera_report_template.html` and `GEMINI.md` (`210mm × 297mm`, dark cover + `2×2` TOC, `Alexandria`/`Cairo`/`Inter` + `<bdi>`, pure inline SVGs, zero emojis, floating print toolbar).

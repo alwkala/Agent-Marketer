@@ -29,15 +29,20 @@ For each geography, find the entry routes: supplier pre-qualification lists, ten
 ## 3. Research & Discovery
 
 - Use web search in standard mode. Run separate searches per segment and country. For Arab markets search in Arabic and English. Start broad, then narrow with names and places.
+- For repeated discovery or lists above 40 rows, use the staging workflow in [prospect-pipeline](../prospect-pipeline/SKILL.md). Save raw search output before normalization; never treat a search snippet as final verification.
+- For Oman and Libya, include local variants such as جمعية، مؤسسة، وقف، مبرة، مسجد، عمارة المساجد، رعاية المساجد, plus English equivalents.
+- Use Playwright for public result pages and Scout for public social profiles. LinkedIn may require an existing authorized session; do not bypass login or CAPTCHA and record blocked sources.
 - Verify websites with `tools/crawl4ai/crawler.py --url <URL>` to inspect offerings and claims.
-- For verified accounts with known social profiles (LinkedIn, YouTube, Instagram, GitHub), enrich contact points using:
+- For verified accounts with known official social profiles (LinkedIn, YouTube, Instagram, GitHub), enrich public organization channels using:
 
   ```bash
-  python tools/scout/run_scout.py --platform linkedin --target <username_or_url>
+  python tools/scout/run_scout.py --platform linkedin --target <username_or_url> --no-enrich
   ```
 
 - Prefer sources in this order: government and association directories, the organization's own website, reputable press.
 - Every prospect needs at least one evidence URL showing it exists and is relevant. Facts you did not see on a page stay blank.
+- Store source type, first-seen time, last-seen time, and verification state.
+- Separate `candidate` (discovered), `review` (website reachable), and `verified` (identity plus public contact confirmed). Do not inflate verified counts with candidates.
 - Date-sensitive facts (events, tenders, seasons, deadlines) get a verified-on date. When sources conflict, record both values.
 
 ## 4. Record schema (Prospects sheet)
@@ -84,4 +89,6 @@ Be honest about volume. Report verified rows against the requested size, never p
 - [ ] Assumptions and gaps listed in README
 - [ ] Verified count reported honestly against the requested size
 - [ ] Foreign-supplier barriers flagged for local verification
+- [ ] Raw discovery artifacts and a run ID are retained for repeated jobs
+- [ ] LinkedIn/social enrichment is attached to an organization, not a private person
 - [ ] Workbook and CSV saved to data/prospects/

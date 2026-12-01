@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{REPORT_TITLE}} | {{BRAND_NAME}}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800&family=Cairo:wght@400;500;600;700;800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    /* QAHERA-PRINT-001 Standard Template for Agent-Marketer Executive Reports */
+    :root {
+      --qhr-brand-primary: #6D28D9;
+      --qhr-brand-accent: #4F46E5;
+      --qhr-brand-secondary: #0284C7;
+      --qhr-brand-emerald: #059669;
+      --qhr-brand-amber: #D97706;
+      --qhr-ink-primary: #0F172A;
+      --qhr-ink-secondary: #334155;
+      --qhr-ink-muted: #64748B;
+      --qhr-surface-page: #E2E8F0;
+      --qhr-surface-sheet: #FFFFFF;
+      --qhr-surface-subtle: #F8FAFC;
+      --qhr-surface-tint: #F5F3FF;
+      --qhr-surface-info: #F0F9FF;
+      --qhr-surface-success: #ECFDF5;
+      --qhr-surface-warn: #FFFBEB;
+      --qhr-border-subtle: #E2E8F0;
+      --qhr-border-strong: #CBD5E1;
+      --qhr-border-info: #BAE6FD;
+      --qhr-border-warn: #FDE68A;
+      --qhr-font-display: 'Alexandria', 'Cairo', system-ui, sans-serif;
+      --qhr-font-body: 'Cairo', system-ui, -apple-system, sans-serif;
+      --qhr-font-latin: 'Inter', system-ui, sans-serif;
+      --qhr-radius-sm: 6px;
+      --qhr-radius-md: 10px;
+      --qhr-radius-lg: 14px;
+      --qhr-radius-pill: 9999px;
+      --qhr-shadow-sheet: 0 12px 32px -8px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: var(--qhr-font-body);
+      background-color: var(--qhr-surface-page);
+      color: var(--qhr-ink-primary);
+      font-size: 12.2px;
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    bdi { font-family: var(--qhr-font-latin); font-weight: 600; unicode-bidi: isolate; }
+    svg { max-width: 100%; flex-shrink: 0; }
+
+    .qhr-print-toolbar {
+      position: fixed; inset-block-end: 20px; inset-inline-start: 24px; z-index: 100;
+      display: flex; gap: 10px; background: var(--qhr-ink-primary);
+      padding: 8px 14px; border-radius: var(--qhr-radius-pill);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    }
+    .qhr-print-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--qhr-brand-primary); color: #F8FAFC; border: none;
+      border-radius: var(--qhr-radius-pill); padding: 7px 16px;
+      font-family: var(--qhr-font-body); font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .qhr-print-hint { color: #CBD5E1; font-size: 11.5px; align-self: center; padding-inline-end: 6px; }
+    .qhr-dossier { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .qhr-print-sheet {
+      width: 210mm; height: 297mm; max-height: 297mm; overflow: hidden;
+      background: var(--qhr-surface-sheet); padding: 12mm 16mm 11mm 16mm;
+      box-shadow: var(--qhr-shadow-sheet); display: flex; flex-direction: column;
+      justify-content: space-between; position: relative;
+      page-break-after: always; break-after: page;
+    }
+    .qhr-print-sheet:last-child { page-break-after: auto; break-after: auto; }
+    .qhr-print-sheet::before {
+      content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 4px;
+      background: linear-gradient(90deg, var(--qhr-brand-primary) 0%, var(--qhr-brand-accent) 50%, var(--qhr-brand-secondary) 100%);
+    }
+    .qhr-sheet-body { flex: 1; display: flex; flex-direction: column; gap: 11px; }
+    .qhr-cover-sheet { padding: 0; }
+    .qhr-cover-top {
+      background: linear-gradient(145deg, #090D16 0%, #1E1B4B 55%, #312E81 100%);
+      color: #F8FAFC; padding: 18mm; position: relative; overflow: hidden;
+      border-block-end: 5px solid var(--qhr-brand-secondary); flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .qhr-cover-bottom { padding: 12mm 18mm; background: var(--qhr-surface-sheet); display: flex; flex-direction: column; gap: 14px; }
+    .qhr-header, .qhr-footer { display: flex; justify-content: space-between; align-items: center; }
+    .qhr-header { padding-block-end: 7px; border-block-end: 1px solid var(--qhr-border-subtle); }
+    .qhr-footer { padding-block-start: 7px; border-block-start: 1px solid var(--qhr-border-subtle); font-size: 10.5px; color: var(--qhr-ink-muted); }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: none; padding: 0; }
+      .qhr-print-toolbar { display: none; }
+      .qhr-dossier { gap: 0; }
+      .qhr-print-sheet { box-shadow: none; margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="qhr-print-toolbar">
+    <button class="qhr-print-btn" type="button" onclick="window.print()">طباعة / تصدير <bdi dir="ltr">A4 PDF</bdi></button>
+    <span class="qhr-print-hint">{{PAGE_COUNT_HINT}}</span>
+  </div>
+  <main class="qhr-dossier">
+    <!-- Page 1: .qhr-print-sheet.qhr-cover-sheet | Pages 2..N: .qhr-print-sheet -->
+  </main>
+</body>
+</html>

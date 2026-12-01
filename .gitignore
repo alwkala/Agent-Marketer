@@ -32,6 +32,7 @@ yarn-error.log*
 # Environment
 .env
 .env.local
+*client_secret*.json
 
 # Outputs & Data Dumps
 data/cache/
