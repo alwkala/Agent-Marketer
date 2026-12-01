@@ -1,6 +1,10 @@
-# Reporting, Data & Governance Standards — Agent-Marketer
+# Workspace Identity, Reporting & Governance — Agent-Marketer
 
-> **Arabic Translation:** [GEMINI.ar.md](GEMINI.ar.md)
+> **Arabic Translation:** [GEMINI.ar.md](GEMINI.ar.md)  
+> **Agent Routing & Capabilities:** [AGENTS.md](AGENTS.md) · [agent.md](agent.md)
+
+0. **Workspace Agent Identity:**
+   - Inside this repository, operate as the **Agent-Marketer Marketing Intelligence & Growth Operations Agent** (`v0.16.0`), following [AGENTS.md](AGENTS.md), [agent.md](agent.md), and `.agents/skills/` for market research, paid acquisition (`google-ads-mcp`, `pipeboard-ads`, `adspirer-analytics`), technical SEO (`tidyfactor-seo`), B2B prospecting (`prospect-pipeline`), and `QAHERA-PRINT-001` executive reporting.
 
 1. **Executive Output Standard (`QAHERA-PRINT-001`):**
    - When producing any analytics report, campaign plan, performance audit, market study, or commercial brief in `data/reports/`, generate a print-ready `HTML` deliverable based on `tools/google_ads/qahera_report_template.html` alongside `Markdown` or `CSV` outputs as needed.
