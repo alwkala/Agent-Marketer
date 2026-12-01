@@ -26,6 +26,18 @@ class DeckBuilder:
         self.theme = theme
         self.typography = typography
 
+    def _accent_color(self):
+        for attr in ["ACCENT_BLUE", "SECONDARY", "ACCENT", "PRIMARY"]:
+            if hasattr(self.theme, attr):
+                return getattr(self.theme, attr)
+        return self.theme.PRIMARY
+
+    def _accent_highlight(self):
+        for attr in ["ACCENT_EMERALD", "PRIMARY", "ACCENT", "SECONDARY"]:
+            if hasattr(self.theme, attr):
+                return getattr(self.theme, attr)
+        return self.theme.PRIMARY
+
     def add_slide(self, title: str, category: str = "", subtitle: str = ""):
         """Creates a new slide with dark obsidian background and structured header."""
         slide = self.prs.slides.add_slide(self.blank_layout)
@@ -56,7 +68,7 @@ class DeckBuilder:
             p_cat.font.name = self.typography.title_font
             p_cat.font.size = Pt(10)
             p_cat.font.bold = True
-            p_cat.font.color.rgb = RGBColor(*self.theme.ACCENT_BLUE.rgb_tuple)
+            p_cat.font.color.rgb = RGBColor(*self._accent_color().rgb_tuple)
 
         # Main Title
         p_title = tf.add_paragraph() if category else tf.paragraphs[0]
@@ -107,11 +119,11 @@ class DeckBuilder:
             p_val.font.name = self.typography.title_font
             p_val.font.size = Pt(28)
             p_val.font.bold = True
-            p_val.font.color.rgb = RGBColor(*self.theme.ACCENT_BLUE.rgb_tuple)
+            p_val.font.color.rgb = RGBColor(*self._accent_color().rgb_tuple)
 
             # Label
             p_lbl = tf.add_paragraph()
-            p_lbl.text = kpi.get("label", "")
+            p_lbl.text = kpi.get("label", kpi.get("metric", ""))
             p_lbl.font.name = self.typography.body_font
             p_lbl.font.size = Pt(12)
             p_lbl.font.color.rgb = RGBColor(*self.theme.TEXT_MAIN.rgb_tuple)
@@ -145,7 +157,7 @@ class DeckBuilder:
             p_title.font.name = self.typography.title_font
             p_title.font.size = Pt(16)
             p_title.font.bold = True
-            p_title.font.color.rgb = RGBColor(*self.theme.ACCENT_EMERALD.rgb_tuple)
+            p_title.font.color.rgb = RGBColor(*self._accent_highlight().rgb_tuple)
             p_title.space_after = Pt(12)
 
             # Bullets

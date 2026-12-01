@@ -1,0 +1,166 @@
+# Structured GAQL query presets mapped 1-to-1 to `google-ads-mcp`'s `search_search` tool:
+#   search_search(customer_id, fields, resource, conditions, orderings, limit, login_customer_id)
+#
+# Rules enforced from upstream `ads_mcp/tools/search.py`:
+#   1. `customer_id` must be digits only (no hyphens).
+#   2. Date ranges must be finite `YYYY-MM-DD` bounds (e.g. BETWEEN '2026-11-01' AND '2026-11-30').
+#   3. Historical metric queries MUST NOT filter on `*.status` (filter zero-impression rows post-query).
+#   4. Always use fully qualified field names (e.g. `campaign.id`, not `id`).
+
+presets:
+  account_info:
+    description: "Inspect account name, currency code, and time zone before reading spend or budgets"
+    resource: "customer"
+    fields:
+      - "customer.id"
+      - "customer.descriptive_name"
+      - "customer.currency_code"
+      - "customer.time_zone"
+      - "customer.manager"
+    conditions: []
+    orderings: []
+    limit: 1
+
+  mcc_sub_accounts:
+    description: "List non-manager client accounts under an MCC (pass MCC ID as login_customer_id)"
+    resource: "customer_client"
+    fields:
+      - "customer_client.id"
+      - "customer_client.descriptive_name"
+      - "customer_client.currency_code"
+      - "customer_client.time_zone"
+      - "customer_client.manager"
+      - "customer_client.status"
+      - "customer_client.level"
+    conditions:
+      - "customer_client.status = 'ENABLED'"
+    orderings:
+      - "customer_client.level ASC"
+    limit: 100
+
+  campaign_performance:
+    description: "Campaign spend (cost_micros / 1_000_000), conversions, value, and impression share"
+    resource: "campaign"
+    fields:
+      - "campaign.id"
+      - "campaign.name"
+      - "campaign.status"
+      - "campaign.advertising_channel_type"
+      - "campaign.bidding_strategy_type"
+      - "metrics.impressions"
+      - "metrics.clicks"
+      - "metrics.ctr"
+      - "metrics.average_cpc"
+      - "metrics.cost_micros"
+      - "metrics.conversions"
+      - "metrics.conversions_value"
+      - "metrics.search_impression_share"
+      - "metrics.search_budget_lost_impression_share"
+      - "metrics.search_rank_lost_impression_share"
+    conditions:
+      - "segments.date BETWEEN '{start_date}' AND '{end_date}'"
+    orderings:
+      - "metrics.cost_micros DESC"
+    limit: 50
+
+  ad_group_performance:
+    description: "Ad group spend, CTR, conversions, and conversion value over a finite date range"
+    resource: "ad_group"
+    fields:
+      - "campaign.id"
+      - "campaign.name"
+      - "ad_group.id"
+      - "ad_group.name"
+      - "ad_group.status"
+      - "metrics.impressions"
+      - "metrics.clicks"
+      - "metrics.ctr"
+      - "metrics.average_cpc"
+      - "metrics.cost_micros"
+      - "metrics.conversions"
+      - "metrics.conversions_value"
+    conditions:
+      - "segments.date BETWEEN '{start_date}' AND '{end_date}'"
+    orderings:
+      - "metrics.cost_micros DESC"
+    limit: 100
+
+  search_term_waste:
+    description: "Identify high-spend search terms with zero conversions for negative keyword additions"
+    resource: "search_term_view"
+    fields:
+      - "search_term_view.search_term"
+      - "search_term_view.status"
+      - "campaign.id"
+      - "campaign.name"
+      - "ad_group.id"
+      - "ad_group.name"
+      - "metrics.impressions"
+      - "metrics.clicks"
+      - "metrics.cost_micros"
+      - "metrics.conversions"
+    conditions:
+      - "segments.date BETWEEN '{start_date}' AND '{end_date}'"
+      - "metrics.conversions = 0"
+    orderings:
+      - "metrics.cost_micros DESC"
+    limit: 100
+
+  keyword_quality_audit:
+    description: "Audit keyword Quality Score components, CTR, spend, and conversions"
+    resource: "keyword_view"
+    fields:
+      - "campaign.name"
+      - "ad_group.name"
+      - "ad_group_criterion.keyword.text"
+      - "ad_group_criterion.keyword.match_type"
+      - "ad_group_criterion.quality_info.quality_score"
+      - "ad_group_criterion.quality_info.creative_quality_score"
+      - "ad_group_criterion.quality_info.post_click_quality_score"
+      - "ad_group_criterion.quality_info.search_predicted_ctr"
+      - "metrics.impressions"
+      - "metrics.clicks"
+      - "metrics.ctr"
+      - "metrics.cost_micros"
+      - "metrics.conversions"
+    conditions:
+      - "segments.date BETWEEN '{start_date}' AND '{end_date}'"
+    orderings:
+      - "metrics.cost_micros DESC"
+    limit: 100
+
+  rsa_performance:
+    description: "Evaluate Responsive Search Ad strength, clicks, CTR, cost, and conversions"
+    resource: "ad_group_ad"
+    fields:
+      - "campaign.name"
+      - "ad_group.name"
+      - "ad_group_ad.ad.id"
+      - "ad_group_ad.ad_strength"
+      - "ad_group_ad.status"
+      - "metrics.impressions"
+      - "metrics.clicks"
+      - "metrics.ctr"
+      - "metrics.cost_micros"
+      - "metrics.conversions"
+    conditions:
+      - "segments.date BETWEEN '{start_date}' AND '{end_date}'"
+      - "ad_group_ad.ad.type = 'RESPONSIVE_SEARCH_AD'"
+    orderings:
+      - "metrics.impressions DESC"
+    limit: 100
+
+  conversion_actions:
+    description: "Audit conversion tracking setup, status, counting type, and primary goal flags"
+    resource: "conversion_action"
+    fields:
+      - "conversion_action.id"
+      - "conversion_action.name"
+      - "conversion_action.status"
+      - "conversion_action.type"
+      - "conversion_action.category"
+      - "conversion_action.counting_type"
+      - "conversion_action.primary_for_goal"
+    conditions: []
+    orderings: []
+    limit: 50

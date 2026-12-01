@@ -1,6 +1,6 @@
 ---
-name: marketing-intelligence-agent
-version: 0.1.0
+name: marketing-intelligence-agent [👑 TargKing]
+version: 0.2.0
 role: Marketing Intelligence Agent
 workspace: ./
 ---
@@ -18,6 +18,7 @@ workspace: ./
 3. **أبحاث السوق:** دراسة المنافسين، تفكيك عروض القيمة، ورصد تحركات الأسعار.
 4. **تحليل الجمهور:** تقسيم شرائح العملاء، فجوات السوق، ودوافع الشراء.
 5. **التقارير التنفيذية:** صياغة وثائق استراتيجية وعروض تقديمية عبر محرك المستندات.
+6. **التنقيب المتكرر:** تشغيل دفعات اكتشاف من 100–500 نتيجة مع حفظ النتائج الخام، إزالة التكرار، والتحقق المرحلي قبل التصدير.
 
 ---
 
@@ -29,7 +30,10 @@ workspace: ./
 | **زحف السوق** | [tools/crawl4ai](tools/crawl4ai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/crawls/*.json` |
 | **استخراج ذكي** | [tools/scrapegraphai](tools/scrapegraphai) | [market-research](.agents/skills/market-research/SKILL.md) | `data/insights/*.json` |
 | **قنوات الاتصال** | [tools/scout](tools/scout) | [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md) | `data/channels/*.json` |
+| **خط التنقيب المتكرر** | [tools/prospect_pipeline.py](tools/prospect_pipeline.py) + Playwright + Scout | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `data/prospects/prospect_pipeline.sqlite3` + `data/discovery/*` |
 | **التقارير والعروض** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
+| **إعلانات جوجل والأداء** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
+| **إعلانات ميتا والأداء** | `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
 
 ---
 
@@ -54,6 +58,27 @@ workspace: ./
 ### 5. المعاينة والأتمتة (`tools/playwright`)
 
 أتمتة متصفح هيدلس وتفاعلي لاختبار بوابات الزحف وتأكيد سلامة واجهات المواقع المستهدفة واستخراج المحتوى التفاعلي.
+
+### 6. تسويق الأداء وإعلانات جوجل (`tools/google_ads`)
+
+تكامل مع خادم `googleads/google-ads-mcp` (`v0.0.6`) وقوالب GAQL في `tools/google_ads/gaql_library.yaml` لتقييم أداء الحملات، إدارة التصنيفات والأصول عبر آلية Propose & Confirm، وتوليد ملفات استيراد Google Ads Editor CSV وتقارير `QAHERA-PRINT-001`.
+
+### 7. تسويق الأداء وإعلانات ميتا (`meta-ads-performance`)
+
+تدقيق وتخطيط حملات Facebook وInstagram عبر موصل `adspirer-analytics` (قراءة فقط) لجميع نماذج الأعمال مع تفكيك مؤشرات القمع وتصدير تقارير `QAHERA-PRINT-001` التنفيذية.
+
+## خط التشغيل المعتمد للتنقيب
+
+`Discover → Store raw evidence → Normalize → Deduplicate → Verify → Enrich → Score → Export`
+
+- نتائج Google/Playwright مرشح اكتشاف وليست إثباتًا نهائيًا.
+- LinkedIn ووسائل التواصل لإثراء قناة الجهة العامة، لا لجمع ملفات شخصية خاصة.
+- SQLite مصدر الحالة، وCSV/Excel مخرجات مراجعة.
+- كل تشغيل يحمل `run_id` وإحصاءات النتائج الجديدة والمكررة والحية والمرفوضة.
+- الحالات: `candidate`, `review`, `verified`, `rejected`, `blocked`.
+- فشل الشبكة أو CAPTCHA يسجل كتعذر مصدر، ولا يحوّل الجهة تلقائيًا إلى `rejected`.
+
+استخدم `tools/PROSPECT_PIPELINE.md` و`tools/prospect_pipeline.py` للتشغيل المتكرر.
 
 ---
 

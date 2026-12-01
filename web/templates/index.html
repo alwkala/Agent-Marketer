@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منظومة استخبارات التسويق — لوحة التنقيب</title>
+  
+  <!-- Qahera UI Kit Typography: Alexandria & Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand-meta">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Geometric Minaret / Architecture SVG Motif -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 21v-6a3 3 0 0 1 6 0v6"></path>
+            <circle cx="12" cy="7" r="1"></circle>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="eyebrow">Marketing Intelligence</div>
+          <h1>لوحة التنقيب الموحدة</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="refresh" class="btn btn-ghost" title="تحديث البيانات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>تحديث</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Metric Cards -->
+    <section id="stats" class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">مرشحون</div>
+        <div class="stat-val" id="stat-candidate">0</div>
+      </div>
+      <div class="stat-card accent-stat">
+        <div class="stat-label">قيد المراجعة</div>
+        <div class="stat-val" id="stat-review">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">موثقون</div>
+        <div class="stat-val" id="stat-verified">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">مرفوضون</div>
+        <div class="stat-val" id="stat-rejected">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">محجوبون</div>
+        <div class="stat-val" id="stat-blocked">0</div>
+      </div>
+    </section>
+
+    <!-- Dynamic Notification / Status Banner -->
+    <div id="jobMessage" class="alert-banner alert-warning" style="display: none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <div id="jobMessageText" class="alert-content"></div>
+      <button class="alert-dismiss" onclick="document.getElementById('jobMessage').style.display='none'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Discovery Controls Panel -->
+    <section class="qhr-panel">
+      <div class="panel-header">
+        <div>
+          <h2>تشغيل دفعة تنقيب جديدة</h2>
+          <div class="panel-sub">تحديد النطاق الجغرافي والقطاع ومصادر الاستكشاف المؤتمتة</div>
+        </div>
+        <span id="jobState" class="qhr-badge badge-candidate">جاهز</span>
+      </div>
+
+      <div class="controls-layout">
+        <!-- Countries Selector -->
+        <div>
+          <div class="form-group-label">الدول المستهدفة</div>
+          <div id="countriesGroup" class="chip-group">
+            <!-- Dynamic country chips populated via JS -->
+          </div>
+        </div>
+
+        <!-- Categories Selector -->
+        <div>
+          <div class="form-group-label">الفئات والقطاعات</div>
+          <div id="categoriesGroup" class="chip-group">
+            <!-- Dynamic category chips populated via JS -->
+          </div>
+        </div>
+
+        <!-- Sources Selector & Batch Presets -->
+        <div>
+          <div class="form-group-label">مصادر الاستخراج والتحقق</div>
+          <div id="sourcesGroup" class="chip-group">
+            <div class="qhr-chip is-active" data-value="local_archive">الأرشيف المحلي</div>
+            <div class="qhr-chip is-active" data-value="google_playwright">Google / Playwright</div>
+            <div class="qhr-chip" data-value="linkedin">LinkedIn / Scout</div>
+            <div class="qhr-chip" data-value="official_websites">المواقع الرسمية</div>
+            <div class="qhr-chip" data-value="instagram">Instagram</div>
+            <div class="qhr-chip" data-value="youtube">YouTube</div>
+          </div>
+        </div>
+
+        <!-- Batch & Launch Action Row -->
+        <div class="row-dual">
+          <div>
+            <div class="form-group-label">حجم الدفعة المستهدفة</div>
+            <div class="input-field-wrap">
+              <input id="batchSize" type="number" min="10" max="500" value="100">
+            </div>
+          </div>
+          <div></div>
+          <div>
+            <button id="start" class="btn btn-primary" style="padding-inline: 28px; padding-block: 10px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <span>بدء التنقيب</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prospects Data Table Panel -->
+    <section class="qhr-panel">
+      <div class="panel-header">
+        <div>
+          <h2>سجل المرشحين والمؤسسات</h2>
+          <div id="resultMeta" class="panel-sub">جارٍ تحميل السجلات...</div>
+        </div>
+        <a class="btn btn-ghost" href="/api/export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>تصدير CSV</span>
+        </a>
+      </div>
+
+      <!-- Search & Status Filter Toolbar -->
+      <div class="toolbar-wrap">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="search" type="text" placeholder="ابحث بالاسم أو النطاق أو الوصف...">
+        </div>
+        <div class="filter-actions">
+          <select id="statusFilter">
+            <option value="">جميع الحالات</option>
+            <option value="candidate">مرشح</option>
+            <option value="review">مراجعة</option>
+            <option value="verified">موثق</option>
+            <option value="blocked">محجوب</option>
+            <option value="rejected">مرفوض</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-container">
+        <table class="qhr-table">
+          <thead>
+            <tr>
+              <th style="inline-size: 32%;">الجهة المستهدفة</th>
+              <th style="inline-size: 15%;">الدولة / النطاق</th>
+              <th style="inline-size: 18%;">الفئة والتصنيف</th>
+              <th style="inline-size: 15%;">الموقع الرسمي</th>
+              <th style="inline-size: 10%;">الحالة</th>
+              <th style="inline-size: 10%;">درجة الثقة</th>
+            </tr>
+          </thead>
+          <tbody id="prospects">
+            <!-- Dynamic rows populated via JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="pagination-bar">
+        <div id="pageMeta" class="page-info">صفحة 1 من 1</div>
+        <div class="page-controls">
+          <button id="prevPage" class="btn btn-ghost">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span>السابق</span>
+          </button>
+          <button id="nextPage" class="btn btn-ghost">
+            <span>التالي</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Execution History & Telemetry -->
+    <section class="qhr-panel">
+      <div class="panel-header">
+        <div>
+          <h2>سجل العمليات ومؤشرات الأداء</h2>
+          <div class="panel-sub">تتبع دفعات التنقيب ومعدلات الاكتشاف والتنقية</div>
+        </div>
+      </div>
+      <div id="runs" class="runs-list">
+        <!-- Dynamic run items populated via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -51,3 +51,15 @@ class AcademicTheme:
     TEXT_MAIN = ThemeColor(33, 33, 33)
     TEXT_MUTED = ThemeColor(108, 117, 125)
     BORDER = ThemeColor(222, 226, 230)
+
+class IslamicTheme:
+    """GCC Mosque & Architectural Lighting Palette (Emerald & Islamic Gold)"""
+    PRIMARY = ThemeColor(6, 95, 70)        # #065F46 - Deep Emerald
+    SECONDARY = ThemeColor(180, 83, 9)     # #B45309 - Warm Islamic Gold
+    ACCENT = ThemeColor(16, 185, 129)      # #10B981 - Light Jade
+    BG = ThemeColor(248, 250, 252)         # #F8FAFC - Off-white Slate
+    CARD_BG = ThemeColor(255, 255, 255)    # #FFFFFF - Pure White
+    TEXT_MAIN = ThemeColor(15, 23, 42)     # #0F172A - Slate 900
+    TEXT_MUTED = ThemeColor(100, 116, 139) # #64748B - Slate 500
+    BORDER = ThemeColor(226, 232, 240)     # #E2E8F0 - Slate 200
+

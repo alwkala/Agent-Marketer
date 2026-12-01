@@ -196,7 +196,7 @@ class LeadEnricher:
         try:
             if not url.startswith('http'):
                 url = 'https://' + url
-            resp = httpx.get(url, timeout=10, headers={
+            resp = httpx.get(url, timeout=4.0, headers={
                 'User-Agent': random_user_agent()
             }, follow_redirects=True)
             if resp.status_code == 200:
@@ -214,9 +214,7 @@ class LeadEnricher:
         pages_to_check = [
             website,
             website.rstrip('/') + '/contact',
-            website.rstrip('/') + '/contact-us',
             website.rstrip('/') + '/about',
-            website.rstrip('/') + '/about-us',
         ]
 
         all_emails = []
@@ -306,7 +304,7 @@ class LeadEnricher:
         result = {'exists': False, 'accept_all': False, 'score': 0}
 
         try:
-            mx_records = dns.resolver.resolve(domain, 'MX')
+            mx_records = dns.resolver.resolve(domain, 'MX', lifetime=1.2)
             mx_host = str(sorted(mx_records, key=lambda x: x.preference)[0].exchange).rstrip('.')
         except Exception:
             return result
@@ -314,7 +312,7 @@ class LeadEnricher:
         result['score'] += 10
 
         try:
-            with smtplib.SMTP(timeout=10) as smtp:
+            with smtplib.SMTP(timeout=1.5) as smtp:
                 smtp.connect(mx_host, 25)
                 smtp.helo('scout-verify.local')
                 smtp.mail('verify@scout-verify.local')
@@ -429,6 +427,8 @@ class LeadEnricher:
         clean = company_name.lower().strip()
         clean = re.sub(r'\s+(inc|llc|ltd|co|corp|group|holdings)\.?$', '', clean, flags=re.IGNORECASE)
         slug = re.sub(r'[^a-z0-9]', '', clean)
+        if not slug or len(slug) < 2:
+            return None
 
         guesses = [
             f'{slug}.com',
@@ -443,7 +443,7 @@ class LeadEnricher:
 
         for domain in guesses:
             try:
-                dns.resolver.resolve(domain, 'MX')
+                dns.resolver.resolve(domain, 'MX', lifetime=1.2)
                 return domain
             except Exception:
                 continue
