@@ -13,7 +13,7 @@
     "test:g5": "TARGET_SERVER=g5 playwright test"
   },
   "dependencies": {
-    "playwright": "^1.50.0"
+    "playwright": "^1.65.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0"
