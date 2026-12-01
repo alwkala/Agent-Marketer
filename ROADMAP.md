@@ -1,233 +1,50 @@
-# خارطة الطريق
+# Agent-Marketer Product & Engineering Roadmap
 
-تتبع أهداف وتطور منظومة استخبارات التسويق.
+> **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
+> **Changelog:** [CHANGELOG.md](CHANGELOG.md)  
+> **Current Version:** `v0.15.0`
+
+This document tracks the forward-looking product and engineering roadmap for **Agent-Marketer**. Completed release history is maintained in [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
-## الإصدارات
+## Status Legend
 
-### v0.15.0 · مهارة `tidyfactor-seo`، حزمة `plugins/marketer`، ومجلس توزيع الميزانيات [مكتمل]
+- **Completed** — Shipped and verified in `main`.
+- **In Progress** — Actively under development.
+- **Planned** — Scoped for an upcoming release.
+- **Postponed / Cancelled** — Explicitly deferred or superseded.
 
-- [x] دمج وتعميم [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) وبناء [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py) لفحص صفحات الهبوط والـ `JSON-LD` قبل الإنفاق.
-- [x] إنشاء محول الإضافة [`.agents/plugins/marketer/`](.agents/plugins/marketer/plugin.json) مع `auditor` / `guardian` / `operator` وبوابة [`tools/safety_gate.py`](tools/safety_gate.py) وتصنيف الأدوات في [`agent.md`](agent.md).
-- [x] دمج مجلس توزيع الميزانيات (`3` سيناريوهات واختبار `±20%`) والفصل بين المسار التقني والإداري في مهارات الإعلانات، وتحديث [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`CHANGELOG.md`](CHANGELOG.md).
+---
 
-### v0.14.0 · تعميم القطاعات، حزمة الاختبارات الآلية، وحماية المستودع [مكتمل]
+## Completed Foundation (`v0.10.0` – `v0.15.0`)
 
-- [x] تطهير `tools/playwright/` وعناوين IP من سجل Git وإصلاح جميع الروابط النسبية المكسورة.
-- [x] إصلاح تهيئة قاعدة البيانات في [`web/app.py`](web/app.py) وإضافة [`config/vertical_preset.yaml`](config/vertical_preset.yaml) وإصلاح [`merge_prospects_master.py`](tools/merge_prospects_master.py) و[`export_crm.py`](tools/export_crm.py).
-- [x] إضافة [`tests/test_core.py`](tests/test_core.py)، ترقية [`ci-security.yml`](.github/workflows/ci-security.yml)، وتفعيل حماية فرع `main` وتنبيهات الثغرات.
+- **Paid Acquisition & MCP Integrations (`v0.10.0` – `v0.12.1`):** Integrated `google-ads-mcp`, `pipeboard-ads`, and `adspirer-analytics` with read-only audit discipline, `PAUSED` campaign defaults, and `QAHERA-PRINT-001` A4 HTML reporting.
+- **Open-Source Release (`v0.13.0` – `v0.14.0`):** Published under `AGPL-3.0` + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md), scrubbed repository history, added `config/vertical_preset.yaml`, `tests/test_core.py`, and CI security checks.
+- **SEO Auditing, Plugin Harness & Bilingual Docs (`v0.15.0`):** Added `tidyfactor-seo` (`tools/seo_landing_audit.py`), `.agents/plugins/marketer/` (`auditor`, `guardian`, `operator`, `tools/safety_gate.py`), budget scenario stress-testing, and the 15-section bilingual MkDocs Material documentation portal.
 
-### v0.13.1 · إسناد المشروعات والمكتبات المفتوحة المصدر [مكتمل]
+---
 
-- [x] إضافة قسم المشاريع والمصادر المعتمدة في [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`NOTICE`](NOTICE) (`Qahera UI Kit` و`TidyFactor` و`TidyFactor/Marketing` وتكاملات المنظومة).
+## In Progress (`v0.16.0` — Ecosystem & Governance Hardening)
 
-### v0.13.0 · الإطلاق العام المفتوح المصدر (`AGPL-3.0` + `GitHub CI/Security`) [مكتمل]
+- [x] **Governance Language Standardization:** Unify root governance & technical files (`GEMINI.md`, `agent.md`, `ROADMAP.md`, `CHANGELOG.md`, `status.md`) in English with `.ar.md` companion translations.
+- [x] **IDE & CLI Ergonomics:** Standardize `.vscode/settings.json` (`yaml.customTags`, `python.analysis.extraPaths`), `.vscode/tasks.json`, and PowerShell-safe verification gates.
+- [x] **Safety Gate Expansion:** Block destructive PowerShell `Remove-Item` patterns in `tools/safety_gate.py` with unit test coverage in `tests/test_safety_gate.py`.
+- [ ] **Structured Audit Logging:** Persist read-only vs. approval-gated MCP execution summaries in local gitignored `data/logs/` for agency review.
+- [ ] **CI Docs Strictness:** Enforce `mkdocs build --strict` and governance link checks in `.github/workflows/ci-security.yml`.
 
-- [x] تنقية تاريخ Git وإزالة بيانات وتقارير العملاء والتبعيات المنسوخة إلى [`requirements.txt`](requirements.txt) مع أمثلة [`data/examples/`](data/examples/sample_prospects.csv).
-- [x] إضافة [`LICENSE`](LICENSE) (`AGPL-3.0`)، [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)، [`SECURITY.md`](SECURITY.md)، [`CONTRIBUTING.md`](CONTRIBUTING.md)، وملفات `.github/` (`CI`, `Dependabot`, `CODEOWNERS`, `Templates`).
-- [x] تزامن التوثيق (`README.md` / `README.ar.md` / `agent.md`) ونشر المستودع العام `alwkala/Agent-Marketer` على فرع `main`.
+---
 
-### v0.12.1 · حوكمة مفاتيح MCP وكفاءة حصة Pipeboard [مكتمل]
+## Planned (`v0.17.0` — Cross-Channel Intelligence & Vertical Packs)
 
-- [x] إضافة قاعدة أمان روابط MCP المحتوية على `?token=...` في [`GEMINI.md`](GEMINI.md).
-- [x] توثيق فحص `tools/list` المجاني وتصحيح أسماء أدوات Pipeboard وبديل بداية الشهر في مهارتي [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) و[`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md).
+- [ ] **Search Console & GA4 Correlation:** Automated cross-referencing between `google_search_console`, `google_analytics`, and `google-ads-mcp` search term reports.
+- [ ] **Multi-Vertical Preset Packs:** Ready-to-use `config/vertical_preset.yaml` templates for E-commerce, B2B Services, SaaS, and Local Clinics.
+- [ ] **Extended Test Coverage:** Add integration test suites for `discover_prospects.py`, `export_crm.py`, and `doc-craft` report builders using synthetic fixtures.
 
-### v0.12.0 · تكامل Pipeboard الموحد للإعلانات (`ads.mcp.pipeboard.co`) [مكتمل]
+---
 
-- [x] تسجيل الخادم الموحد `pipeboard-ads` (`https://ads.mcp.pipeboard.co/`) في إعدادات Antigravity عبر `OAuth 2.0`.
-- [x] تحديث مهارتي [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) و[`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md) ببوابات الموافقة وتوزيع الحصص.
-- [x] تحديث [`agent.md`](agent.md) و[`.env.example`](.env.example) و[`README.md`](README.md) و[`README.ar.md`](README.ar.md).
+## Planned (`v1.0.0` — Production Agency & Educational Ecosystem)
 
-### v0.11.1 · التوثيق المزدوج بهوية الوكالة [مكتمل]
-
-- [x] إنشاء [`README.md`](README.md) بالإنجليزية و[`README.ar.md`](README.ar.md) بالعربية بتنسيق GitHub وهوية الوكالة.
-- [x] توثيق المميزات، المعمارية، أوامر التشغيل السريع، ومصفوفة المهارات.
-
-### v0.11.0 · مهارة تسويق الأداء لإعلانات ميتا (`meta-ads-performance`) [مكتمل]
-
-- [x] إنشاء مهارة [`.agents/skills/meta-ads-performance/SKILL.md`](.agents/skills/meta-ads-performance/SKILL.md) لجميع نماذج الأعمال ومعيار `QAHERA-PRINT-001`.
-- [x] تحديث [`agent.md`](agent.md) وفصل نطاق [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) لمنع التكرار.
-
-### v0.10.2 · تعميم قواعد التقارير ومهارة تسويق الأداء [مكتمل]
-
-- [x] إنشاء قاعدة مساحة العمل [`GEMINI.md`](GEMINI.md) لتطبيق معيار `QAHERA-PRINT-001` وحوكمة البيانات عبر أي نموذج أعمال.
-- [x] ترقية مهارة [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) بضوابط `Google Ads Editor v2.14.2`، مصفوفة نماذج الأعمال، وتفكيك مؤشرات جوجل وميتا.
-
-### v0.10.1 · معيار تقارير A4 التنفيذية (`QAHERA-PRINT-001`) [مكتمل]
-
-- [x] إضافة القالب المعياري [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html) وتحديث مهارة [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md).
-- [x] توليد ملف `A4 HTML` التنفيذي لتدقيق ميتا وخطة ديسمبر 2026 (`data/reports/meta_ads/`).
-- [x] توليد ملف `A4 HTML` وملف استيراد `Google Ads Editor CSV` لحملة الخليج وليبيا (`data/reports/google_ads/`).
-
-### v0.10.0 · تكامل Google Ads MCP وتسويق الأداء [مكتمل]
-
-- [x] تثبيت وربط خادم `googleads/google-ads-mcp` (`v0.0.6`) مع ملف ضبط النطاقات [`tools/google_ads/tools_config.yaml`](tools/google_ads/tools_config.yaml).
-- [x] بناء مكتبة قوالب GAQL المهيكلة [`tools/google_ads/gaql_library.yaml`](tools/google_ads/gaql_library.yaml) لتدقيق الأداء وهدر كلمات البحث والتحويلات.
-- [x] إنشاء مهارة تسويق الأداء [`.agents/skills/google-ads-performance/SKILL.md`](.agents/skills/google-ads-performance/SKILL.md) ودعم جسر التصدير لـ Google Ads Editor CSV.
-- [x] تحديث التوجيه المرجعي [`agent.md`](agent.md) وملف متغيرات البيئة [`.env.example`](.env.example).
-
-### v0.9.3 · ترقية مطابقة الحقول [مكتمل]
-
-- [x] حل مشكلة تصادم النصوص الفرعية وتطوير خوارزمية المطابقة المعجمية بالرموز.
-- [x] مطابقة وتعبئة استمارات المقاولين المتكاملة (الاسم، الجوال، البريد، الموضوع، والرسالة).
-- [x] تثبيت الروابط المباشرة الموثقة لبوابتي السيف والبواني (SAP Ariba).
-
-### v0.9.2 · ضبط التكويد والاستمارات [مكتمل]
-
-- [x] ضبط تكويد الطرفية لمنع انعكاس الحروف والتحول للغة الإنجليزية في رسائل الكونسول.
-- [x] تمييز الصفحات الساكنة تلقائياً وتصنيفها لمنع محاولة ملء مدخلات غير موجودة.
-- [x] توجيه الصفحات الساكنة إلى قنوات المراسلة المباشرة وتوثيقها بالتقرير.
-
-### v0.9.1 · ترقية الاستكشاف والانتظار [مكتمل]
-
-- [x] ترقية محرك البحث عن روابط الموردين وتجاوز صفحات 404 والصفحات الرئيسية.
-- [x] دعم فحص الإطارات المضمنة iframes وتلوين الحقول المعبأة بصرياً.
-- [x] إضافة وضع التوقف والانتظار التفاعلي وضمان عدم إغلاق نافذة المتصفح تلقائياً.
-- [x] توفير خيار النموذج التجريبي `--demo` لمعاينة التعبئة الفورية على نموذج متكامل.
-
-### v0.9.0 · أتمتة النماذج [مكتمل]
-
-- [x] بناء محرك أتمتة المتصفح وتعبئة النماذج ``tools/portal_form_filler.py``.
-- [x] تطبيق مطابقة الحقول الاستدلالية العربية والإنجليزية لحزم التأهيل المسبق.
-- [x] دعم نمط المساعد الآمن وتوليد التقرير التوثيقي ``data/reports/portal_filling_execution_report.md``.
-
-### v0.8.1 · تقرير ومتابعة التأهيل [مكتمل]
-
-- [x] إضافة وضع المعالجة والمتابعة اللحظية `--run-all` بمحرك ``tools/vendor_portal_automator.py``.
-- [x] توليد حزم التعبئة الجاهزة لكافة الـ 110 بوابات في مجلد ``data/prospects/portals/payloads/``.
-- [x] توليد وتصدير التقرير التنفيذي الموثق ``data/reports/vendor_portals_execution_report.md``.
-
-### v0.8.0 · أتمتة التأهيل [مكتمل]
-
-- [x] إعداد ملف التأهيل المسبق ومواصفات المصنع ``data/vendor_profile/company_dossier.json``.
-- [x] تطوير محرك أتمتة البوابات وتوليد حزم التعبئة ``tools/vendor_portal_automator.py``.
-- [x] حصر وتصنيف 110 بوابات موردين خليجية معتمدة عبر السعودية والإمارات والكويت.
-- [x] تصدير سجل البوابات الموحد ومصفوفة الحقول التلقائية في ``data/prospects/portals/``.
-
-### v0.7.0 · توحيد الاكتشاف [مكتمل]
-
-- [x] بناء محرك الاكتشاف الموحد بلغة بايثون [`tools/discover_prospects.py`](tools/discover_prospects.py).
-- [x] دعم أصيل لتكامل متصفح التخفي Camoufox لمقاومة بصمات التتبع وبوابات Cloudflare.
-- [x] دعم مدمج لـ Playwright Python مع بديل استرداد مرن عبر DuckDuckGo.
-- [x] ربط وتحديث خادم الواجهة [`web/app.py`](web/app.py) ليعتمد محرك الاكتشاف الموحد.
-- [x] تحديث وتوثيق إجراءات التشغيل في [`tools/PROSPECT_PIPELINE.md`](tools/PROSPECT_PIPELINE.md).
-- [x] إلغاء الازدواجية التشغيلية والاعتمادية على Node.js في مرحلة الاكتشاف.
-
-### v0.6.0 · دمج التقارير الاستقصائية وتوسيع القاعدة إلى 276 جهة [مكتمل]
-
-- [x] فحص جنائي واستخلاص 120 سجلاً مرشحاً من تقارير الباحثين الخارجية (`repo02` و `repo03` و `repo04`).
-- [x] إجراء تدقيق استبعاد التكرار المتقاطع (Deduplication) واستبعاد 46 سجلاً مكرراً.
-- [x] إلحاق 74 جهة وشركة مؤهلة جديدة لقاعدة البيانات وتوسيع الإجمالي إلى 276 جهة معتمدة.
-- [x] مزامنة ملفات الـ CSV والـ Excel المركزية والدفاتر القطرية (السعودية: 137، الإمارات: 83، الكويت: 56).
-- [x] تحديث وتصدير حزم التكامل لأنظمة CRM الخمسة (HubSpot, Zoho, Salesforce, Google Contacts).
-- [x] إعادة توليد التقرير المجمع التفاعلي HTML (469 KB) والتقرير الرسمي A4 PDF (2.30 MB).
-- [x] تحديث العرض التقديمي التجاري PPTX لمطابقة إحصائيات الـ 276 جهة وتوزيع الأسواق الثلاثة.
-
-### v0.5.7 · ترقية العرض التجاري وملحق الضيافة وتوحيد المسارات [مكتمل]
-
-- [x] إعادة هندسة العرض التقديمي `GCC_Mosque_Lighting_Commercial_Deck.pptx` (7 شرائح متوافقة 100% مع قاعدة الـ 202 جهة).
-- [x] إضافة قسم الضيافة التراثية والمعالم الفاخرة بالتقرير الرئيس التفاعلي والـ PDF.
-- [x] توحيد وتثبيت مسار حفظ ونشر التقارير في المجلد التجاري `data/reports/GCC_Mosque_Lighting_Commercial/`.
-- [x] إدراج وكالات FF&E وضبط مواعيد إغلاق عقود رمضان 2027 الصارمة (يناير 2027).
-
-### v0.5.6 · ترقية الاستخبارات الاستراتيجية ونظام الشراء [مكتمل]
-
-- [x] استخلاص ودمج نتائج تقارير الوكلاء الباحثين الأربعة في التقرير الرئيس.
-- [x] إضافة قسم خريطة نظام الشراء الرباعية وبروتوكول الحقن الهندسي المبكر (BIM/CAD Specs Injection).
-- [x] توسيع الفرص التنفيذية الكبرى إلى 8 مشاريع حية رائدة تشمل مساجد إعمار، أوقاف الراجحي، فنادق جدة التاريخية، ومسجد الشارقة الأكبر.
-- [x] إثراء مسارات الدخول إلى 11 مساراً معتمداً تشمل قنوات FF&E Procurement وصندوق البنية التحتية وسجل الأشغال الكويتي.
-- [x] تحديث التقويم التجاري الحرج لرمضان 2027 ومحطات تجهيز فنادق التراث.
-- [x] تطبيق قاعدة الإيجاز (1-2 كلمة) في أشرطة التصفية والتنقل السريع مع خلو تام من الإيموجي.
-
-### v0.5.5 · التدقيق الجنائي وتوحيد القاعدة المركزية [مكتمل]
-
-- [x] فحص جنائي لمصادر البيانات الثلاثة وتحديد تكرارات الرصد الرقمي وقائمة الأولويات بدقة خوارزمية.
-- [x] إلغاء التكرار وتوحيد القاعدة المركزية إلى 202 كيان فريد ومحقق بنسبة 100% (103 السعودية، 62 الإمارات، 37 الكويت).
-- [x] مزامنة ملفات CSV ومصنفات Excel لكافة الدول (`all-gcc-master`, `ksa`, `uae`, `kuwait`).
-- [x] تصدير وتحديث قوالب أنظمة CRM الأربعة (HubSpot, Zoho, Salesforce, Google Contacts) لـ 202 جهة.
-- [x] تحديث التقرير التنفيذي المجمع HTML و PDF ليعكس الأرقام المتطابقة والنسب المئوية الدقيقة.
-
-### v0.5.4 · إثراء الاستخبارات الاستراتيجية ومسارات الدخول [مكتمل]
-
-- [x] مراجعة وتنقيح شامل لسجلات الاستهداف في السعودية، الإمارات، والكويت.
-- [x] إنشاء مصنفات مستقلة لكل فئة استهداف في كل دولة (المقاولون، الاستشاريون، الأوقاف، والجهات الحكومية).
-- [x] تنظيم البيانات في مجلدات متخصصة (`data/prospects/ksa/`، `uae/`، `kuwait/`).
-- [x] توفير 24 ملفاً تشغيلياً (12 مصنف Excel و 12 ملف CSV) بالحقول العشرين كاملة.
-- [x] تطوير سكربت التوليد الفئوي `tools/generate_category_prospects.py`.
-
-### v0.2.0 · التوسع الإقليمي [مكتمل]
-
-- [x] بناء وتأهيل قاعدة بيانات عملاء الخليج العربي (120 جهة عبر السعودية، الإمارات، والكويت).
-- [x] اعتماد هيكل الـ 20 حقلاً شاملاً منصات التواصل الرسمية وسابقة أعمال المساجد.
-- [x] إعداد مصنف الإكسل الشامل ذي الأوراق الست وتوليد العرض التقديمي التجاري.
-
-### v0.1.0 · التأسيس [مكتمل]
-
-- [x] إعداد البنية المعمارية لمساحة العمل وحوكمة الإصدارات.
-- [x] صياغة الموجه المرجعي [agent.md](agent.md).
-- [x] تجهيز حزم أدوات الزحف والاستخراج (`crawl4ai`, `scrapegraphai`, `scout`, `doc-craft`).
-- [x] ربط مهارة بناء قوائم العملاء `prospect-list-builder`.
-
-### v0.4.1 · فحص وتطهير البيانات الحية [مكتمل]
-
-- [x] إيقاف كافة الوكلاء الفرعيين والتحول إلى التدقيق المباشر.
-- [x] فحص حقيقي عبر بروتوكول HTTP لنطاقات ومواقع 341 جهة مرشحة.
-- [x] استبعاد وتطهير 165 سجلاً متعطلاً أو اصطناعياً بدون تهاون.
-- [x] اعتماد 162 جهة حقيقية وموثقة بنسبة 100% (86 في السعودية، 52 في الإمارات، 24 في الكويت).
-- [x] حصر سجلات الكويت حصرياً على جمعيات وإدارات ولجان إدارة ورعاية المساجد.
-- [x] تحديث وحوكمة كافة الملفات والمصنفات التشغيلية وتقرير الحالة `status.md`.
-
-### v0.4.0 · التوسعة الكبرى [مكتمل]
-
-- [x] مضاعفة قاعدة البيانات إلى 350 جهة مؤهلة بالكامل عبر السعودية والإمارات والكويت.
-- [x] التوسع الشامل في السعودية (165 جهة) وتغطية كافة المناطق والمشاريع الكبرى وأفرع جمعية عمارة المساجد.
-- [x] توسعة دولة الكويت (95 جهة) مع التركيز الحصري على إدارات ولجان ومبرات إدارة المساجد وإدارات المحافظات.
-- [x] توسعة الإمارات (90 جهة) وتغطية الإمارات السبع ودوائر الشؤون الإسلامية وأوقاف الشارقة ودبي وأبوظبي.
-- [x] تحديث وتوليد كافة المصنفات الـ 24 الفئوية والأرشيف العام الموحد وفق هوية الزمرد والذهب الإسلامي.
-
-### v0.5.4 · الاستخبارات الاستراتيجية ومسارات الدخول [مكتمل]
-
-- [x] دمج أفضل 5 جهات ذات الأولوية القصوى ونوافذ التوريد 2026/2027 في التقرير المجمع.
-- [x] إدراج جدول الـ 36 جهة محققة بالأدلة الميدانية ومصفوفة الملاءمة والرتب والتواصل المباشر.
-- [x] توثيق مسارات الدخول المؤسسية (إحسان، منابر، اعتماد، CAPT، ومشتريات المالية).
-- [x] بناء جداول قنوات الوصول وأماكن التجمع والتقويم التجاري للمواسم الخليجية.
-- [x] توثيق الافتراضات وفجوات السوق وسجل الاستعلامات وتحديث وثيقة PDF التنفيذية (29 صفحة A4).
-
-### v0.5.3 · ترقية واجهة وتجربة المستخدم بنظام Qahera UI [مكتمل]
-
-- [x] إعادة صياغة واجهة لوحة التنقيب الموحدة وفق معايير وتصميم `Qahera UI Kit`.
-- [x] تطبيق هوية الزمرد والذهب الإسلامي وخطوط Alexandria و Cairo.
-- [x] استبدال القوائم القديمة بشرائح تفاعلية ذكية لتحديد الدول والفئات والمصادر.
-- [x] التزام كامل بقواعد الخلو التام من الإيموجي والأيقونات المتجهة SVG بنسبة 100%.
-- [x] تحسين جدول البيانات والترقيم وتغذية العمليات الحية.
-
-### v0.5.2 · التقرير المجمع والمصنف للطباعة [مكتمل]
-
-- [x] بناء سكربت التقرير المجمع `tools/generate_consolidated_report.py`.
-- [x] تجميع وتصنيف 177 جهة موثقة (162 رئيسية + 15 رصد رقمي) ضمن جداول تنفيذية.
-- [x] توليد ملف HTML مهيأ للطباعة A4 بدون أي إيموجي ومطابق للهوية الإسلامية الرسمية.
-- [x] تصدير نسخة PDF تنفيذية (24 صفحة A4 بأبعاد 595pt x 842pt) عبر Chromium الخفي.
-- [x] التحقق الآلي من خلو المستند التام من الرموز التعبيرية والكلمات المحظورة.
-
-### v0.5.1 · استكشاف التواصل الاجتماعي عبر Scout [مكتمل]
-
-- [x] بناء وتفعيل مسار العمل البرمجي `tools/scout/scout_mosque_pipeline.py`.
-- [x] تحسين أداء محرك الإثراء `LeadEnricher` وضبط مهلات استعلامات DNS و SMTP.
-- [x] استخراج وإثراء بيانات 15 جهة ومؤسسة من منصات التواصل الاجتماعي ومواقعها الرسمية.
-- [x] تصدير مصنفات إكسل و CSV ومستندات JSON في `data/prospects/social/`.
-
-### v0.5.0 · محرك المستندات المتعدد A4 [مكتمل]
-
-- [x] تطوير حزمة `doc-craft` إلى الإصدار v0.2.0 لدعم التوليد متعدد التنسيقات (PDF, HTML, DOCX, PPTX).
-- [x] تطبيق أبعاد ومعايير طباعة A4 الصارمة (210mm x 297mm) مع قواعد CSS Paged Media.
-- [x] فرض معايير انضباط المحتوى (خلو تام من الإيموجي وحشو الذكاء الاصطناعي).
-- [x] إضافة سمة الزمرد والذهب الإسلامي (`IslamicTheme`) المخصصة للخليج.
-- [x] بناء محرك تصدير PDF مباشر عالي الدقة دون الاعتماد على برامج خارجية.
-- [x] توفير واجهة موحدة `UniversalDocument` وقارئ لمستندات Markdown مع Frontmatter.
-
-### v0.6.0 · الربط والأتمتة [قادم]
-
-- [ ] دعم استيراد وتصدير مباشر لـ CRM (HubSpot / Google Sheets API).
-- [ ] إضافة قوالب متقدمة لتحليل المشاعر وتحليل أسعار المنافسين.
-- [ ] أتمتة مهام المسح الدوري لبيانات الأسواق والمناقصات عبر مجدول المهام.
+- [ ] **Unified CLI Entrypoint:** Single `agent-marketer` CLI wrapper for research, SEO audits, prospecting runs, and `QAHERA-PRINT-001` report generation.
+- [ ] **Containerized Self-Hosted Profile:** Optional Docker Compose setup for agencies running `web/app.py` and local LLM endpoints (`llama-cpp`).
+- [ ] **Educational Lab Curriculum:** Hands-on workshop labs aligned with **digital360.work** and **ePlusWeb** for community training.
