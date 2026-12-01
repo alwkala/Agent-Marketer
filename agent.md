@@ -1,5 +1,5 @@
 ---
-name: marketing-intelligence-agent [👑 TargKing]
+name: marketing-intelligence-agent
 version: 0.2.0
 role: Marketing Intelligence Agent
 workspace: ./
