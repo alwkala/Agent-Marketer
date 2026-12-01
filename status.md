@@ -1,8 +1,14 @@
 # تقرير الحالة التشغيلية للمنظومة
 
 **تاريخ آخر تحديث:** 2026-12-01  
-**الإصدار الحالي:** v0.13.0  
+**الإصدار الحالي:** v0.13.1  
 **طبيعة المنظومة:** وكيل استخبارات تسويقية وبناء قوائم استهداف B2B وتسويق الأداء عبر Google Ads و Meta Ads (`Open-Core AGPL-3.0`).
+
+---
+
+## 0.8 توثيق وإسناد المشروعات المعتمدة (`v0.13.1`)
+
+- إضافة قسم المشاريع والمصادر المعتمدة في [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`NOTICE`](NOTICE) شاملاً [`alwkala/Qahera-UI-Kit`](https://github.com/alwkala/Qahera-UI-Kit) و[`TidyFactor`](https://github.com/TidyFactor) و[`TidyFactor/Marketing`](https://github.com/TidyFactor/Marketing) وبقية المكونات مفتوحة المصدر.
 
 ---
 

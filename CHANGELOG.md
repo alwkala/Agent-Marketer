@@ -4,6 +4,17 @@
 
 ---
 
+## [0.13.1] - 2026-12-01
+
+### إضافة إسناد المشروعات والمصادر المعتمدة (`Qahera UI Kit` و`TidyFactor`)
+
+- تحديث [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`NOTICE`](NOTICE) بإسناد صريح لمشروعات ومكتبات المنظومة الأساسية:
+  - مكتبة تصميم قاهرة ([`alwkala/Qahera-UI-Kit`](https://github.com/alwkala/Qahera-UI-Kit)) المستخدمة في معيار `QAHERA-PRINT-001`.
+  - مشروع ومهارات TidyFactor ([`TidyFactor`](https://github.com/TidyFactor) و[`TidyFactor/Marketing`](https://github.com/TidyFactor/Marketing)).
+  - تكاملات ومكونات المنظومة (`googleads/google-ads-mcp`، `Pipeboard`، `Adspirer`، `kiryano/Scout`، `Crawl4AI`، `ScrapeGraphAI`، و`doc-craft`).
+
+---
+
 ## [0.13.0] - 2026-12-01
 
 ### تجهيز المستودع العام المفتوح المصدر (`Open-Core AGPL-3.0` + ترخيص تجاري مزدوج)

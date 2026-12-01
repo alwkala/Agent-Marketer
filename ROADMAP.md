@@ -6,6 +6,10 @@
 
 ## الإصدارات
 
+### v0.13.1 · إسناد المشروعات والمكتبات المفتوحة المصدر [مكتمل]
+
+- [x] إضافة قسم المشاريع والمصادر المعتمدة في [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`NOTICE`](NOTICE) (`Qahera UI Kit` و`TidyFactor` و`TidyFactor/Marketing` وتكاملات المنظومة).
+
 ### v0.13.0 · الإطلاق العام المفتوح المصدر (`AGPL-3.0` + `GitHub CI/Security`) [مكتمل]
 
 - [x] تنقية تاريخ Git وإزالة بيانات وتقارير العملاء والتبعيات المنسوخة إلى [`requirements.txt`](requirements.txt) مع أمثلة [`data/examples/`](data/examples/sample_prospects.csv).

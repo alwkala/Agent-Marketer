@@ -1,11 +1,11 @@
 <div align="center">
 
-# Agent-Marketer `v0.13.0`
+# Agent-Marketer `v0.13.1`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 
 **Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
 
-[![Version](https://img.shields.io/badge/Version-v0.13.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.13.1-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -179,6 +179,21 @@ Open `http://127.0.0.1:8000` in your browser.
 
 ---
 
+## Built On & Upstream Projects
+
+`Agent-Marketer` builds on and integrates the following open-source projects, design kits, and MCP ecosystems:
+
+| Project / Ecosystem | Repository / Link | Role in `Agent-Marketer` |
+|---|---|---|
+| **Qahera UI Kit (`مكتبة تصميم قاهرة`)** | [alwkala/Qahera-UI-Kit](https://github.com/alwkala/Qahera-UI-Kit) | Visual foundation and bilingual RTL/LTR A4 layout tokens powering `QAHERA-PRINT-001` executive reports ([`qahera_report_template.html`](tools/google_ads/qahera_report_template.html)). |
+| **TidyFactor & TidyFactor Marketing** | [TidyFactor](https://github.com/TidyFactor) · [TidyFactor/Marketing](https://github.com/TidyFactor/Marketing) | Contextual Decision Layer (CDL), 7-Axis CRO self-critique, MENA direct-response copywriting skills ([`.agents/skills/tidyfactor-marketing/`](.agents/skills/tidyfactor-marketing/SKILL.md)), and repository/CI governance standards. |
+| **Google Ads MCP** | [googleads/google-ads-mcp](https://github.com/googleads/google-ads-mcp) | Official Google Ads API MCP server (`v0.0.6`) for GAQL audits, metadata lookup, and guarded asset/label mutations. |
+| **Pipeboard & Adspirer** | [Pipeboard](https://pipeboard.co/) · [Adspirer](https://www.adspirer.com/) | Unified All-Ads OAuth MCP (`ads.mcp.pipeboard.co`) and read-only cross-channel analytics & conversion audits. |
+| **Scout, Crawl4AI & ScrapeGraphAI** | [kiryano/Scout](https://github.com/kiryano/Scout) · [Crawl4AI](https://github.com/unclecode/crawl4ai) · [ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai) | Official channel discovery, DNS/SMTP email verification, Markdown crawling, and local-first LLM extraction. |
+| **doc-craft** | [`tools/doc-craft/`](tools/doc-craft/pyproject.toml) | Multi-format document synthesis engine (`PDF`, `HTML`, `DOCX`, `PPTX`, MIT licensed). |
+
+---
+
 ## Licensing (`Open-Core Dual License`)
 
 `Agent-Marketer` is dual-licensed:
@@ -191,6 +206,6 @@ Open `http://127.0.0.1:8000` in your browser.
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.13.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.13.1` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

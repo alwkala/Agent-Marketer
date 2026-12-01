@@ -1,11 +1,11 @@
 <div align="center" dir="rtl">
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.13.0`
+# وكيل التسويق الذكي — `Agent-Marketer v0.13.1`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.13.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.13.1-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -179,6 +179,21 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 - **سلامة وشفافية البيانات**: يُذكر في كل تقرير العملة والنطاق الزمني الدقيق ونافذة الإسناد، مع فصل صريح بين القراءة فقط (`Read-Only`) والتعديلات الفعلية.
 - **تزامن الإصدارات**: كل تحديث وظيفي أو توثيقي يعكس نفسه مباشرة عبر `VERSION` و`CHANGELOG.md` و`ROADMAP.md` و`status.md` وفق معايير `SemVer`.
 
+---
+
+## المشاريع والمصادر المعتمدة
+
+يعتمد مشروع `Agent-Marketer` ويبني فوق المشروعات والأطر مفتوحة المصدر وموصلات MCP التالية:
+
+| المشروع / المنظومة | الرابط | الدور داخل `Agent-Marketer` |
+|---|---|---|
+| **مكتبة تصميم قاهرة (`Qahera UI Kit`)** | [alwkala/Qahera-UI-Kit](https://github.com/alwkala/Qahera-UI-Kit) | الأساس التصميمي وهوية طباعة `A4` ثنائية الاتجاه لمعيار `QAHERA-PRINT-001` في [`qahera_report_template.html`](tools/google_ads/qahera_report_template.html). |
+| **مشروع ومهارات `TidyFactor`** | [TidyFactor](https://github.com/TidyFactor) · [TidyFactor/Marketing](https://github.com/TidyFactor/Marketing) | طبقة القرارات (`CDL`) وفحص الجودة `7-Axis` ومهارات الاستجابة المباشرة بالأسواق العربية في [`.agents/skills/tidyfactor-marketing/`](.agents/skills/tidyfactor-marketing/SKILL.md) وحوكمة GitHub وCI. |
+| **خادم Google Ads MCP الرسمي** | [googleads/google-ads-mcp](https://github.com/googleads/google-ads-mcp) | موصل Google Ads API (`v0.0.6`) لاستعلامات `GAQL` وفحص الموارد والتعديلات المحمية. |
+| **Pipeboard وAdspirer** | [Pipeboard](https://pipeboard.co/) · [Adspirer](https://www.adspirer.com/) | الموصل الموحد لإعلانات المنصات (`ads.mcp.pipeboard.co`) وطبقات التدقيق التحليلية القرائية. |
+| **Scout وCrawl4AI وScrapeGraphAI** | [kiryano/Scout](https://github.com/kiryano/Scout) · [Crawl4AI](https://github.com/unclecode/crawl4ai) · [ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai) | استكشاف القنوات الرسمية والتحقق عبر `DNS / SMTP` والزحف والاستخراج الذكي محلياً. |
+| **محرك `doc-craft`** | [`tools/doc-craft/`](tools/doc-craft/pyproject.toml) | محرك توليد مستندات `PDF` و`HTML` و`DOCX` و`PPTX` (مرخص بـ MIT). |
+
 </div>
 
 ---
@@ -195,6 +210,6 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.13.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.13.1` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

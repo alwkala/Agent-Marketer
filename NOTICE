@@ -9,3 +9,10 @@ The names "Agent-Marketer", "Alwkala", "الوكالة للحلول الرقمي
 branding/logos remain trademarks of Alwkala Digital Agency. Neither LICENSE nor NOTICE
 grants permission to use these marks to endorse derived products or hosted services
 without prior written consent.
+
+Upstream & Component Acknowledgments:
+- Qahera UI Kit (https://github.com/alwkala/Qahera-UI-Kit) — Executive A4 visual & RTL design system.
+- TidyFactor & TidyFactor Marketing (https://github.com/TidyFactor, https://github.com/TidyFactor/Marketing) — Marketing intelligence skills & repository governance frameworks.
+- doc-craft (tools/doc-craft, MIT License) — Multi-format document generation engine.
+- googleads/google-ads-mcp (https://github.com/googleads/google-ads-mcp) — Official Google Ads MCP integration.
+- kiryano/Scout (https://github.com/kiryano/Scout), Crawl4AI, and ScrapeGraphAI — Discovery, verification, and crawling ecosystem dependencies.
