@@ -1,4 +1,5 @@
 import re
+
 from html.parser import HTMLParser
 import dns.resolver
 import smtplib
