@@ -8,6 +8,9 @@
 
 ### حوكمة الإضافات وبوابات الأمان، مهارة `tidyfactor-seo` وفحص صفحات الهبوط، ومجلس الميزانيات
 
+- **منظومة التوثيق الشاملة (`MkDocs Material` + GitHub Pages):**
+  - إنشاء بوابة التوثيق الثنائية اللغة ([`mkdocs.yml`](mkdocs.yml)، [`requirements-docs.txt`](requirements-docs.txt)، [`docs/`](docs/index.md) و[`docs/index.ar.md`](docs/index.ar.md)) عبر 15 قسماً تغطي المنتج، استخبارات التسويق، الإعلانات المدفوعة، التنقيب، الأمان، الترخيص المزدوج، التعليم (`digital360.work` و`ePlusWeb.com`)، والمعمارية والمرجع التقني، مع سير عمل النشر [`.github/workflows/docs.yml`](.github/workflows/docs.yml).
+
 - **إضافة مهارة [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) ومدقق [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py):**
   - استيراد وتنقية بنية `Dispatcher -> Commands -> Workflows -> Memory + tools-manifest` مع فحص حتمي (`Read-Only`) لعناصر `<title>` و`meta description` و`canonical` و`hreflang` و`OpenGraph` و`Schema JSON-LD` وزمن `TTFB` قبل إنفاق الميزانية الإعلانية.
 - **حزمة الإضافة والحوكمة [`.agents/plugins/marketer/`](.agents/plugins/marketer/plugin.json) وبوابة [`tools/safety_gate.py`](tools/safety_gate.py):**

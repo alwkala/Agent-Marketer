@@ -45,6 +45,7 @@ data/tmp/
 *.sqlite3
 
 # Local Agent Teamwork Scratch & Generated Docs
+site/
 .agents/teamwork/
 tools/doc-craft/output/
 

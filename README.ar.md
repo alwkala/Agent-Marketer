@@ -11,7 +11,7 @@
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
 [![RTL Ready](https://img.shields.io/badge/RTL-العربية%20%26%20English-4F46E5?style=for-the-badge)](README.md)
 
-[ English ](README.md) • [ العربية ](README.ar.md)
+[ English ](README.md) • [ العربية ](README.ar.md) • [ بوابة التوثيق الكاملة ](https://alwkala.github.io/Agent-Marketer/ar/) • [ مصدر التوثيق (`docs/`) ](docs/index.ar.md)
 
 </div>
 

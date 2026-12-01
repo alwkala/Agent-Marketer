@@ -1,0 +1,202 @@
+site_name: Agent-Marketer Documentation
+site_url: https://alwkala.github.io/Agent-Marketer/
+site_description: Autonomous Marketing Intelligence & Growth Operations Platform by Alwkala Digital Agency
+repo_name: alwkala/Agent-Marketer
+repo_url: https://github.com/alwkala/Agent-Marketer
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.indexes
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: deep purple
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search:
+      lang:
+        - en
+        - ar
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: ar
+          name: العربية
+          build: true
+          nav_translations:
+            Home: الرئيسية
+            Getting Started: البداية السريعة
+            Product: المنتج والقيمة
+            Marketing Intelligence: استخبارات السوق
+            Paid Acquisition: الإعلانات المدفوعة
+            B2B Prospecting: التنقيب عن العملاء
+            Content & CRO: المحتوى وتحسين التحويل
+            Executive Intelligence: التقارير التنفيذية
+            Architecture: المعمارية التقنية
+            Integrations: التكاملات الخارجية
+            Operations: التشغيل والوكالات
+            Security & Privacy: الأمان والخصوصية
+            Commercial & Licensing: الترخيص والتجارة
+            Education & Community: التعليم والمجتمع
+            Development: التطوير والمساهمة
+            Reference: المرجع التقني
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - getting-started/overview.md
+      - getting-started/installation.md
+      - getting-started/first-project.md
+      - getting-started/configuration.md
+      - getting-started/troubleshooting.md
+  - Product:
+      - product/vision.md
+      - product/value-proposition.md
+      - product/capabilities.md
+      - product/target-users.md
+      - product/use-cases.md
+      - product/business-models.md
+      - product/product-roadmap.md
+  - Marketing Intelligence:
+      - marketing-intelligence/market-research.md
+      - marketing-intelligence/competitor-analysis.md
+      - marketing-intelligence/audience-research.md
+      - marketing-intelligence/marketing-strategy.md
+  - Paid Acquisition:
+      - paid-acquisition/google-ads.md
+      - paid-acquisition/meta-ads.md
+      - paid-acquisition/campaign-auditing.md
+      - paid-acquisition/conversion-tracking.md
+      - paid-acquisition/optimization-workflows.md
+  - B2B Prospecting:
+      - prospecting/prospecting-overview.md
+      - prospecting/discovery.md
+      - prospecting/verification.md
+      - prospecting/enrichment.md
+      - prospecting/scoring.md
+      - prospecting/pipeline.md
+      - prospecting/crm-export.md
+  - Content & CRO:
+      - content-and-cro/marketing-copy.md
+      - content-and-cro/conversion-optimization.md
+      - content-and-cro/creative-analysis.md
+  - Executive Intelligence:
+      - executive-intelligence/reporting.md
+      - executive-intelligence/qahera-print.md
+      - executive-intelligence/document-engine.md
+      - executive-intelligence/business-kpis.md
+  - Architecture:
+      - architecture/system-overview.md
+      - architecture/agent-orchestration.md
+      - architecture/skills-architecture.md
+      - architecture/data-flow.md
+      - architecture/database.md
+      - architecture/integrations.md
+      - architecture/repository-structure.md
+  - Integrations:
+      - integrations/google-ads-mcp.md
+      - integrations/meta-ads.md
+      - integrations/pipeboard.md
+      - integrations/adspirer.md
+      - integrations/local-llm.md
+      - integrations/crm-platforms.md
+  - Operations:
+      - operations/daily-workflows.md
+      - operations/agency-workflows.md
+      - operations/client-management.md
+      - operations/permissions.md
+      - operations/monitoring.md
+  - Security & Privacy:
+      - security/security-model.md
+      - security/credentials.md
+      - security/data-privacy.md
+      - security/approval-gates.md
+      - security/compliance.md
+  - Commercial & Licensing:
+      - commercial/licensing.md
+      - commercial/commercial-license.md
+      - commercial/agency-oem.md
+      - commercial/deployment-models.md
+      - commercial/contact.md
+  - Education & Community:
+      - education/community-usage.md
+      - education/learning-path.md
+      - education/practical-workshops.md
+      - education/instructor-guide.md
+      - education/educational-governance.md
+  - Development:
+      - development/contributing.md
+      - development/development-setup.md
+      - development/testing.md
+      - development/adding-skills.md
+      - development/adding-integrations.md
+      - development/release-process.md
+  - Reference:
+      - reference/configuration-reference.md
+      - reference/cli-reference.md
+      - reference/tools-reference.md
+      - reference/skills-reference.md
+      - reference/glossary.md
+      - reference/faq.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/alwkala/Agent-Marketer
+    - icon: fontawesome/solid/globe
+      link: https://alwkala.com
+    - icon: fontawesome/solid/graduation-cap
+      link: https://digital360.work
+    - icon: fontawesome/solid/laptop-code
+      link: https://eplusweb.com
+
+copyright: Copyright &copy; 2026 Alwkala Digital Agency (alwkala.com) — AGPL-3.0 & Commercial Dual-License
