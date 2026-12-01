@@ -1,7 +1,7 @@
 ---
 name: meta-ads-performance
 description: >-
-  Audit, plan, and optimize Meta Ads (Facebook and Instagram) performance marketing across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services, Apps) using read-only Adspirer Meta analytics, tidyfactor-marketing creative frameworks, and QAHERA-PRINT-001 A4 HTML executive reporting.
+  Audit, plan, and optimize Meta Ads (Facebook and Instagram) performance marketing across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services, Apps) using Pipeboard All Ads MCP (meta_ads_*), read-only Adspirer Meta analytics, tidyfactor-marketing creative frameworks, and QAHERA-PRINT-001 A4 HTML executive reporting.
 ---
 
 # Meta Ads Performance Marketing
@@ -10,18 +10,20 @@ Operational playbook connecting `adspirer-analytics_analytics` (`meta_ads_analyt
 
 ---
 
-## Capability Boundary & Read-Only Guardrails
+## Capability Boundary & Provider Routing
 
 1. **Read-Only Analytics (`adspirer-analytics_analytics`):**
    - `get_connections_status` & `get_usage_status` (always check connected `act_` / numeric Meta `ad_account_id` and remaining monthly calls first).
    - `meta_ads_analytics` router (`list_meta_campaigns`, `get_meta_campaign_details`, `analyze_meta_ad_performance`, `analyze_meta_wasted_spend`, `get_meta_audience_insights`, `detect_meta_creative_fatigue`, `optimize_meta_placements`, `list_meta_pixels`, `list_meta_lead_forms`, `analyze_meta_catalog_performance`).
    - Direct tools: `get_meta_campaign_performance`, `audit_conversion_tracking(platform="meta_ads")`, `diagnose_funnel`.
-   - **Never claim a campaign, ad set, budget, or status was modified** by this connector; instruct the user to apply changes in **Meta Ads Manager** (or a separate write-enabled connector).
-2. **Quota Conservation:**
-   - Call `get_tool_schema` (free) before every `meta_ads_analytics(action="execute", ...)` call.
-   - Run `list_meta_campaigns` first to discover exact creation dates and active/paused sprawl, then scope analytics calls to the widest verified stored history window (`start_date` / `end_date`) in one batched pass.
-   - Stop immediately if plan quota is reached and link `https://www.adspirer.com/pricing` without purchasing or upgrading on the user's behalf.
-3. **Workspace Relative Paths Only:**
+   - **Never claim a campaign, ad set, budget, or status was modified** by Adspirer; instruct the user to apply changes in **Meta Ads Manager** or via a write-enabled provider.
+2. **Pipeboard Multi-Platform Read + Write (`pipeboard-ads` -> `meta_ads_*`):**
+   - Use `pipeboard-ads` (`https://ads.mcp.pipeboard.co/`) when full Meta Ads creation/management (`campaigns`, `ad sets`, `ads`, `creatives`, `audiences`, `lead forms`) is needed or when Adspirer's monthly quota is exhausted (`30` weekly executions and `2` ad account slots on Pipeboard Free).
+   - **Mandatory Write Gate:** Before invoking any mutating `meta_ads_*` tool, summarize the target `ad_account_id`, campaign/ad-set structure, daily budget, targeting, and `PAUSED` default status, and wait for explicit user approval. Never set a newly created campaign to `ACTIVE` without explicit confirmation.
+3. **Quota Conservation:**
+   - For Adspirer: call `get_tool_schema` (free) before every `meta_ads_analytics(action="execute", ...)` call; stop immediately if plan quota is reached and link `https://www.adspirer.com/pricing` without purchasing or upgrading.
+   - For Pipeboard: inspect `tools/list` (`inputSchema` is free / `0` quota) before `tools/call` to stay within the `30`/week Free cap; note that `meta_ads_get_account_info` takes `account_id="act_<id>"` while `meta_ads_get_insights` takes `object_id="act_<id>"` (`time_range="this_month"` / `"last_30d"`, `level="ad"`), and campaign listing uses `meta_ads_get_campaigns`.
+4. **Workspace Relative Paths Only:**
    - Use project-relative paths inside all reports and markdown files (never `file:///` links).
 
 ---
@@ -66,6 +68,7 @@ Adapt objectives, tracking checks, and KPI scorecards strictly to the business m
 2. Run `get_meta_campaign_performance` over the widest stored history (`start_date` / `end_date`), noting any partial-period warning returned by the cache.
 3. Run `analyze_meta_ad_performance` (with `include_video_metrics=true`), `analyze_meta_wasted_spend` (with `include_placements=true`, `include_fatigue=true`), and `get_meta_audience_insights` (`breakdown_type="all"`) over the exact same verified date window.
 4. If tracking anomalies appear (zero conversions or `0.00` value), run `audit_conversion_tracking(platform="meta_ads", account_id=...)`.
+5. **Early-Month Fallback (`Days 1–3`):** When `this_month` returns sparse/zero data at the start of a month, pull `last_30d` as a separate comparison table (never merge date ranges) and surface **Cost per Messaging Conversation / Lead** when `purchase_roas` is empty.
 
 ### 2. Plan & Create (Next-Cycle Campaign Blueprint)
 

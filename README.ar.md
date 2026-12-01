@@ -1,13 +1,13 @@
 <div align="center" dir="rtl">
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.11.1`
+# وكيل التسويق الذكي — `Agent-Marketer v0.12.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.11.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.12.0-6D28D9?style=for-the-badge)](VERSION)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](.env.example)
-[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%26%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
 [![Reports](https://img.shields.io/badge/Reports-QAHERA--PRINT--001%20A4-059669?style=for-the-badge)](tools/google_ads/qahera_report_template.html)
 [![RTL Ready](https://img.shields.io/badge/RTL-العربية%20%26%20English-4F46E5?style=for-the-badge)](README.md)
 
@@ -39,7 +39,8 @@
 
 ### 1. تسويق الأداء وإدارة الحملات (`Google Ads` و`Meta Ads`)
 - **التكامل الرسمي مع Google Ads MCP (`googleads/google-ads-mcp` `v0.0.6`)**: استعلامات GAQL مهيكلة عبر [`tools/google_ads/gaql_library.yaml`](tools/google_ads/gaql_library.yaml)، فحص حقول الموارد (`metadata_get_resource_metadata`)، اكتشاف الحسابات والـ MCC، وإدارة الأصول والتصنيفات عبر آلية **Propose & Confirm** المحكومة بملف [`tools/google_ads/tools_config.yaml`](tools/google_ads/tools_config.yaml).
-- **طبقة التحليل والبديل القرائي (`Adspirer`)**: فحص أسعار النقرات وحجم البحث من `Keyword Planner`، ترجمة المعرفات الجغرافية (`geoTargetConstants`)، تقييم صحة تتبع التحويلات (`A–F`)، كشف الهدر الإعلاني، وتحليل حملات وإعلانات ومواضع ميتا مع الحفاظ على حصة الاستدعاءات.
+- **الرابط الموحد Pipeboard All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: اتصال واحد عبر `OAuth 2.0` يوفر قراءة وكتابة كاملة عبر Google Ads (`google_ads_*`) وMeta Ads (`meta_ads_*`) وGA4 وSearch Console (تُنشأ الحملات بوضع `PAUSED` افتراضياً مع بوابة موافقة مسبقة و`30` استدعاءً أسبوعياً على الباقة المجانية).
+- **طبقة التحليل القرائي (`Adspirer`)**: فحص أسعار النقرات وحجم البحث من `Keyword Planner`، ترجمة المعرفات الجغرافية (`geoTargetConstants`)، تقييم صحة تتبع التحويلات (`A–F`)، كشف الهدر الإعلاني، وتحليل حملات وإعلانات ومواضع ميتا مع الحفاظ على حصة الاستدعاءات.
 - **جسر `Google Ads Editor v2.14.2`**: توليد ملفات CSV متكاملة ومحققة الأحرف برمجياً (15 عنوان RSA، 4 أوصاف، روابط أقسام، مزايا، كلمات `Exact/Phrase`، وقوائم سلبية) مع إغلاق `AI Max` وتأكيد `EU political ads = No` ووضع الجمهور `Observation`.
 - **تحسين قائم على البيانات الفعلية**: تفكيك تكلفة بدء المحادثة والرد والعميل المؤهل في ميتا دون جمع الأحداث المتداخلة، قياس قمع الفيديو (`25% -> 50% -> 75% -> 100%`)، كشف الإجهاد الإعلاني، وقواعد الإيقاف والتوسيع (`+20% / 48h`).
 
@@ -70,6 +71,7 @@ flowchart TB
 
     SKILLS --> ADS["طبقة الإعلانات المدفوعة"]
     ADS --> GMCP["google-ads-mcp v0.0.6 (استعلام GAQL، أصول، تصنيفات)"]
+    ADS --> PB["Pipeboard All Ads (ads.mcp.pipeboard.co)"]
     ADS --> ADSP["Adspirer Analytics (قراءة جوجل وميتا)"]
     ADS --> GEDIT["ملفات Google Ads Editor CSV ومخططات ميتا"]
 
@@ -169,8 +171,8 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 | المجال | المهارة المرتبطة | طبقة التنفيذ | المخرجات |
 |---|---|---|---|
-| **إعلانات جوجل** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `tools/google_ads/` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
-| **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
+| **إعلانات جوجل** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
+| **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
 | **النصوص والـ CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | طبقة القرارات CDL + فحص `P/H/E/S/R/V/D` | إعلانات، صفحات هبوط، سلاسل بريد |
 | **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `tools/crawl4ai/` + `tools/scrapegraphai/` | `data/crawls/*.json`, `data/insights/*.json` |
 | **تنقيب B2B** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
@@ -192,6 +194,6 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.11.1` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.12.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

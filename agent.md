@@ -32,8 +32,8 @@ workspace: ./
 | **قنوات الاتصال** | [tools/scout](tools/scout) | [prospect-list-builder](.agents/skills/prospect-list-builder/SKILL.md) | `data/channels/*.json` |
 | **خط التنقيب المتكرر** | [tools/prospect_pipeline.py](tools/prospect_pipeline.py) + Playwright + Scout | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `data/prospects/prospect_pipeline.sqlite3` + `data/discovery/*` |
 | **التقارير والعروض** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
-| **إعلانات جوجل والأداء** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
-| **إعلانات ميتا والأداء** | `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
+| **إعلانات جوجل والأداء** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` + `pipeboard-ads` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
+| **إعلانات ميتا والأداء** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
 
 ---
 
@@ -65,7 +65,7 @@ workspace: ./
 
 ### 7. تسويق الأداء وإعلانات ميتا (`meta-ads-performance`)
 
-تدقيق وتخطيط حملات Facebook وInstagram عبر موصل `adspirer-analytics` (قراءة فقط) لجميع نماذج الأعمال مع تفكيك مؤشرات القمع وتصدير تقارير `QAHERA-PRINT-001` التنفيذية.
+تدقيق وتخطيط وإدارة حملات Facebook وInstagram عبر الرابط الموحد `pipeboard-ads` (`https://ads.mcp.pipeboard.co/` — قراءة وكتابة بموافقة مسبقة وفي وضع `PAUSED`) وموصل `adspirer-analytics` (قراءة فقط) لجميع نماذج الأعمال مع تفكيك مؤشرات القمع وتصدير تقارير `QAHERA-PRINT-001` التنفيذية.
 
 ## خط التشغيل المعتمد للتنقيب
 
