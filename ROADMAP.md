@@ -6,6 +6,17 @@
 
 ## الإصدارات
 
+### v0.12.1 · حوكمة مفاتيح MCP وكفاءة حصة Pipeboard [مكتمل]
+
+- [x] إضافة قاعدة أمان روابط MCP المحتوية على `?token=...` في [`GEMINI.md`](GEMINI.md).
+- [x] توثيق فحص `tools/list` المجاني وتصحيح أسماء أدوات Pipeboard وبديل بداية الشهر في مهارتي [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) و[`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md).
+
+### v0.12.0 · تكامل Pipeboard الموحد للإعلانات (`ads.mcp.pipeboard.co`) [مكتمل]
+
+- [x] تسجيل الخادم الموحد `pipeboard-ads` (`https://ads.mcp.pipeboard.co/`) في إعدادات Antigravity عبر `OAuth 2.0`.
+- [x] تحديث مهارتي [`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) و[`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md) ببوابات الموافقة وتوزيع الحصص.
+- [x] تحديث [`agent.md`](agent.md) و[`.env.example`](.env.example) و[`README.md`](README.md) و[`README.ar.md`](README.ar.md).
+
 ### v0.11.1 · التوثيق المزدوج بهوية الوكالة [مكتمل]
 
 - [x] إنشاء [`README.md`](README.md) بالإنجليزية و[`README.ar.md`](README.ar.md) بالعربية بتنسيق GitHub وهوية الوكالة.

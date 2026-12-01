@@ -1,13 +1,13 @@
 <div align="center">
 
-# Agent-Marketer `v0.11.1`
+# Agent-Marketer `v0.12.0`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 
 **Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
 
-[![Version](https://img.shields.io/badge/Version-v0.11.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.12.0-6D28D9?style=for-the-badge)](VERSION)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](.env.example)
-[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%26%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
+[![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
 [![Reports](https://img.shields.io/badge/Reports-QAHERA--PRINT--001%20A4-059669?style=for-the-badge)](tools/google_ads/qahera_report_template.html)
 [![RTL & LTR](https://img.shields.io/badge/BiDi-English%20%26%20Arabic%20RTL-4F46E5?style=for-the-badge)](README.ar.md)
 
@@ -37,7 +37,8 @@
 
 ### 1. Paid Performance Marketing (`Google Ads` & `Meta Ads`)
 - **Official Google Ads MCP Integration (`googleads/google-ads-mcp` `v0.0.6`)**: Structured GAQL querying via [`tools/google_ads/gaql_library.yaml`](tools/google_ads/gaql_library.yaml), resource schema inspection (`metadata_get_resource_metadata`), accessible/MCC account discovery, and guarded asset/label mutations (`Propose -> Checksum -> Confirm`) governed by [`tools/google_ads/tools_config.yaml`](tools/google_ads/tools_config.yaml).
-- **Read-Only Fallback & Quota-Aware Analytics (`Adspirer`)**: Supports live Keyword Planner CPC/volume research, geo constant resolution, conversion tracking grading (`A–F`), wasted-spend diagnostics, and Meta Ads campaign/creative/placement/demographic audits when GCP projects are restricted to Test Access.
+- **Pipeboard Unified All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: Single OAuth 2.0 Streamable HTTP connection providing full read+write management across Google Ads (`google_ads_*`), Meta Ads (`meta_ads_*`), GA4, and Search Console (`PAUSED` by default, with mandatory user confirmation gates and `30` executions/week across `2` ad account slots on Free).
+- **Read-Only Fallback & Quota-Aware Analytics (`Adspirer`)**: Supports live Keyword Planner CPC/volume research, geo constant resolution, conversion tracking grading (`A–F`), wasted-spend diagnostics, and Meta Ads campaign/creative/placement/demographic audits.
 - **Google Ads Editor `v2.14.2` Bulk Bridge**: Generates character-validated, multi-campaign CSV build sheets (`Exact`/`Phrase` keywords, 15-headline/4-description RSAs, Sitelinks, Callouts, Negatives) defaulting to `Paused` with `Presence` geo-targeting, `EU political ads = No`, `AI Max = Off` under `Maximize clicks`, and `Observation` audiences.
 - **Business-Model-Agnostic Optimization**: Dedicated playbooks in [`.agents/skills/google-ads-performance/SKILL.md`](.agents/skills/google-ads-performance/SKILL.md) and [`.agents/skills/meta-ads-performance/SKILL.md`](.agents/skills/meta-ads-performance/SKILL.md) for empirical segment pruning, video retention funnels (`25% -> 50% -> 75% -> 100%`), creative fatigue thresholds, and 48h/72h kill-scale rules.
 
@@ -68,6 +69,7 @@ flowchart TB
 
     SKILLS --> ADS["Paid Ads Layer"]
     ADS --> GMCP["google-ads-mcp v0.0.6 (GAQL, Assets, Labels)"]
+    ADS --> PB["Pipeboard All Ads (ads.mcp.pipeboard.co)"]
     ADS --> ADSP["Adspirer Analytics (Read-Only Google & Meta)"]
     ADS --> GEDIT["Google Ads Editor CSV + Meta Blueprints"]
 
@@ -168,8 +170,8 @@ Open `http://127.0.0.1:8000` in your browser.
 
 | Domain | Primary Skill | Execution Layer | Key Deliverables |
 |---|---|---|---|
-| **Google Ads Growth** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `tools/google_ads/` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
-| **Meta Ads Growth** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
+| **Google Ads Growth** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
+| **Meta Ads Growth** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
 | **Direct-Response Copy & CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | CDL Layer + 7-Axis Self-Critique (`P/H/E/S/R/V/D`) | Ad matrices, landing wireframes, email flows |
 | **Market & Competitor Intel** | [market-research](.agents/skills/market-research/SKILL.md) | `tools/crawl4ai/` + `tools/scrapegraphai/` | `data/crawls/*.json`, `data/insights/*.json` |
 | **B2B Lead Pipeline** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
@@ -189,6 +191,6 @@ Open `http://127.0.0.1:8000` in your browser.
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.11.1` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.12.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

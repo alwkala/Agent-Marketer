@@ -4,6 +4,29 @@
 
 ---
 
+## [0.12.1] - 2026-12-01
+
+### تعزيز أمان مفاتيح MCP وكفاءة حصة Pipeboard وبديل بداية الشهر
+
+- **تحديث [`GEMINI.md`](GEMINI.md):** إضافة قاعدة حظر حفظ روابط MCP المحتوية على مفاتيح المصادقة (`?token=...`) أو أسرار API داخل الملفات المتتبَّعة في المستودع.
+- **تحديث مهارتي [`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md) و[`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md):**
+  - تصحيح اسم أداة قائمة الحملات في Pipeboard إلى `meta_ads_get_campaigns` وتوثيق فحص `tools/list` (`0` حصة) وأسماء المعاملات الدقيقة (`object_id` مقابل `account_id`).
+  - إضافة قاعدة بديل بداية الشهر (`Days 1–3`) لجلب `last_30d` / `LAST_30_DAYS` كجدول مقارنة منفصل مع إبراز تكلفة المحادثة عند غياب `ROAS`.
+
+---
+
+## [0.12.0] - 2026-12-01
+
+### إضافة موصل Pipeboard الموحد (`https://ads.mcp.pipeboard.co/`)
+
+- **إعداد وتكوين `pipeboard-ads` في إعدادات Antigravity (`mcp_config.json`):**
+  - ربط المجمّع الموحد `https://ads.mcp.pipeboard.co/` عبر `Streamable HTTP` و`OAuth 2.0 DCR` لتجنب تكرار أدوات المنصات مع دعم القراءة والكتابة الآمنة (إنشاء الحملات في وضع `PAUSED` افتراضياً).
+- **تحديث مهارات تسويق الأداء والتوجيه ([`google-ads-performance`](.agents/skills/google-ads-performance/SKILL.md) و[`meta-ads-performance`](.agents/skills/meta-ads-performance/SKILL.md)):**
+  - إضافة بوابة تأكيد إلزامية قبل أي استدعاء كتابة على `Pipeboard` ومواءمة التوجيه مع `Adspirer` و`google-ads-mcp`.
+  - توثيق `PIPEBOARD_API_TOKEN` الاختياري في [`.env.example`](.env.example) وتحديث [`agent.md`](agent.md) و[`README.md`](README.md) و[`README.ar.md`](README.ar.md).
+
+---
+
 ## [0.11.1] - 2026-12-01
 
 ### توثيق المشروع المزدوج بهوية الوكالة (`README.md` و `README.ar.md`)

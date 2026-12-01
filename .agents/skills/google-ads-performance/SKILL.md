@@ -1,7 +1,7 @@
 ---
 name: google-ads-performance
 description: >-
-  Create, manage, and evaluate Google Ads performance marketing campaigns across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services) using google-ads-mcp (v0.0.6), Adspirer read-only fallback, Google Ads Editor CSV build sheets, and QAHERA-PRINT-001 reporting.
+  Create, manage, and evaluate Google Ads performance marketing campaigns across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services) using google-ads-mcp (v0.0.6), Pipeboard All Ads MCP (google_ads_*), Adspirer read-only fallback, Google Ads Editor CSV build sheets, and QAHERA-PRINT-001 reporting.
 ---
 
 # Google Ads Performance Marketing
@@ -43,7 +43,9 @@ Operational playbook connecting `google-ads-mcp` (`v0.0.6`) with `Agent-Marketer
 5. **Auth & Fallback Guardrails (`google-ads-mcp` vs. Adspirer):**
    - **Never run `google-ads-mcp --help`:** `ads_mcp.server:run_server` calls `mcp.run()` directly and blocks on `stdin`; verify via `mcp.client.stdio` handshake or FastMCP inspection. Allow ~15–20s for cold `google-ads` protobuf imports on Windows.
    - **GCP OAuth Without Unnecessary Billing:** Creating an OAuth Desktop Client and enabling `googleads.googleapis.com` is free—never direct users to `Try Google Cloud for free` / Cloud Billing just for OAuth setup. Remind users to add their Google Ads email under **Test users** when the OAuth app is in *Testing* (avoids `403: access_denied`).
-   - **Test-Access Fallback:** When the GCP project is limited to **Test Access** (Explorer Access requires an active paid Cloud Billing profile), fall back to read-only `adspirer-analytics_analytics` if available. Always call `get_tool_schema` (free) before `execute` to conserve monthly free-plan quota (`15` calls/mo).
+   - **Test-Access Fallback & Pipeboard Multi-Platform Routing:**
+     - When `google-ads-mcp` (`v0.0.6`) is restricted to **Test Access** (Explorer Access requires an active paid Cloud Billing profile), or when full campaign/ad-group/RSA/keyword/bid write tools are needed, use **Pipeboard (`pipeboard-ads` -> `google_ads_*` via `https://ads.mcp.pipeboard.co/`)** (`30` executions/week on Free, `2` account slots, no GCP billing required) or **Adspirer (`adspirer-analytics_analytics`)** for read-only scorecards and Keyword Planner (`15` calls/mo Free; always call `get_tool_schema` free before `execute`).
+     - **Mandatory Pipeboard Write Gate:** Before calling any mutating `google_ads_*` tool on Pipeboard, present the exact `customer_id`, target entity, proposed parameters, daily budget, and `PAUSED` initial status, and wait for explicit user approval. Never activate (`ENABLED`) a newly created campaign without explicit confirmation.
 6. **Business-Model Campaign & Bidding Selection:**
    - **First Check Tracking Maturity:** Audit conversion actions before choosing campaign type or Smart Bidding:
      - *E-Commerce / Retail (verified `Purchase` + revenue value + Enhanced Conversions / CAPI):* Favor **Shopping / Performance Max / Search** with `Maximize Conversion Value` (and `Target ROAS` once baseline volume exists).
@@ -83,6 +85,7 @@ Operational playbook connecting `google-ads-mcp` (`v0.0.6`) with `Agent-Marketer
 
 ### 3. Evaluate (GAQL Performance Audits & Executive Reports)
 
+- **Pipeboard Quota & Early-Month Fallback:** When using `pipeboard-ads`, inspect `tools/list` (`0` quota) before calling `google_ads_get_ad_metrics` (`customer_id`, `date_range="THIS_MONTH"` / `"LAST_30_DAYS"`). On days `1–3` of a month with zero/sparse `THIS_MONTH` impressions, pull `LAST_30_DAYS` as a separate comparison table without merging date ranges.
 1. Execute presets from `tools/google_ads/gaql_library.yaml` via `search_search`:
    - `campaign_performance`
    - `ad_group_performance`
