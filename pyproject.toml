@@ -57,3 +57,7 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 "agent_marketer.assets" = ["*.html", "*.yaml"]
+
+[tool.pyrefly]
+search-path = ["src", "tools", "tools/scout", "tools/doc-craft/src"]
+ignore-missing-imports = ["dns.*"]
