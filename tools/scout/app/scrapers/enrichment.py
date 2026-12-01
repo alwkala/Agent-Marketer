@@ -1,4 +1,5 @@
 import re
+from html.parser import HTMLParser
 import dns.resolver
 import smtplib
 import socket
@@ -19,6 +20,37 @@ EMAIL_BLACKLIST = ['example.com', 'test.com', 'email.com', 'youremail.com',
                    'sentry.io', 'wixpress.com', 'googleapis.com', 'w3.org',
                    'schema.org', 'gravatar.com', 'wordpress.com']
 FILE_EXT_BLACKLIST = ['.png', '.jpg', '.gif', '.css', '.js', '.svg', '.webp', '.ico']
+
+
+class _VisibleTextExtractor(HTMLParser):
+    """Extracts visible text while skipping <script> and <style> blocks safely."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_depth = 0
+        self._chunks: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        if tag.lower() in {"script", "style"}:
+            self._skip_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style"} and self._skip_depth > 0:
+            self._skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            self._chunks.append(data)
+
+    def text(self) -> str:
+        return " ".join(" ".join(self._chunks).split())
+
+
+def _extract_visible_text(html_text: str) -> str:
+    parser = _VisibleTextExtractor()
+    parser.feed(html_text)
+    parser.close()
+    return parser.text()
 
 
 class LeadEnricher:
@@ -172,10 +204,7 @@ class LeadEnricher:
             if 10 <= len(num) <= 15:
                 return '+' + num
 
-        visible = re.sub(r'<script[^>]*>.*?</script>', '', text, flags=re.DOTALL)
-        visible = re.sub(r'<style[^>]*>.*?</style>', '', visible, flags=re.DOTALL)
-        visible = re.sub(r'<[^>]+>', ' ', visible)
-        visible = re.sub(r'\s+', ' ', visible)
+        visible = _extract_visible_text(text)
 
         phone_patterns = [
             r'\+1[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}',
