@@ -2,6 +2,10 @@
 
 <span class="status-badge status-implemented">IMPLEMENTED</span>
 
-In collaboration with **[digital360.work](https://digital360.work)** (AI, Digital Marketing & Business Education) and **[ePlusWeb.com](https://eplusweb.com)** (Technology & Digital Business Solutions), `Agent-Marketer` supports community learning, hands-on research, and practical AI marketing workshops under **`AGPL-3.0`** terms.
+**Community & Education** provides an open community edition and usage scope under **`AGPL-3.0`** for hands-on training, workshops, and academic/applied learning:
 
-*Usage in open educational workshops and student labs operates under standard `AGPL-3.0` open-source rights; no special license exemptions are implied beyond `LICENSE` and `COMMERCIAL_LICENSE.md`.*
+- **Agent-Marketer:** The technical product used as the hands-on lab environment.
+- **[digital360.work](https://digital360.work):** The **Educational Track** delivering AI, digital marketing, and business education programs.
+- **[ePlusWeb.com](https://eplusweb.com):** The **Technical Partner** within the educational and applied ecosystem.
+
+*All community and educational usage follows standard `AGPL-3.0` open-source terms (`LICENSE`); no additional license exemptions are created beyond `LICENSE` and `COMMERCIAL_LICENSE.md`.*

@@ -11,6 +11,18 @@
 
 Engineered and maintained by **[Alwkala Digital Agency](https://alwkala.com)** in collaboration with educational and technology ecosystem partners **[digital360.work](https://digital360.work)** and **[ePlusWeb.com](https://eplusweb.com)**.
 
+## Product vs. Services & Ecosystem Roles
+
+To keep technical boundaries clear, **Agent-Marketer** separates the **software product** from **services, licensing, and education**:
+
+| Entity / Track | Role | Scope |
+| :--- | :--- | :--- |
+| **Agent-Marketer** | **Technical Product** | Open-Core software platform, CLI tools, MCP connectors, skills, and `QAHERA-PRINT-001` engine |
+| **Alwkala Digital Agency** | **Developer, Operator & Service Provider** | Maintains the product, operates it internally, and delivers agency & implementation services |
+| **Commercial Licensing** | **Commercial Usage Rights** | Grants companies and agencies a commercial license to deploy and operate the platform (`COMMERCIAL_LICENSE.md`) |
+| **Community & Education** | **Open Training & Learning Scope** | `AGPL-3.0` community usage for training & learning with **[digital360.work](https://digital360.work)** (*Educational Track*) and **[ePlusWeb.com](https://eplusweb.com)** (*Technical Partner*) |
+| **Business Mentoring** | **Advisory Service** | Consulting & mentoring engagements that leverage `Agent-Marketer` capabilities for decision support |
+
 ## Platform Architecture at a Glance
 
 ```mermaid

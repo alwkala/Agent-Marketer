@@ -14,6 +14,7 @@ Need help with **Agent-Marketer**? Choose the right channel below:
 ## Security Issues
 - Please review [`SECURITY.md`](SECURITY.md) and use GitHub Private Vulnerability Reporting rather than public discussions.
 
-## Commercial, Agency OEM & Educational Ecosystem
-- **Commercial / OEM Licensing & Implementation:** [Alwkala Digital Agency](https://alwkala.com) (`COMMERCIAL_LICENSE.md`)
-- **Educational & Community Partners:** [digital360.work](https://digital360.work) · [ePlusWeb.com](https://eplusweb.com)
+## Commercial, Agency Operations & Educational Ecosystem
+- **Product Developer, Operator & Commercial Licensing:** [Alwkala Digital Agency](https://alwkala.com) (`COMMERCIAL_LICENSE.md`)
+- **Educational Track (`Community & Education`):** [digital360.work](https://digital360.work)
+- **Technical Partner (Educational & Applied Ecosystem):** [ePlusWeb.com](https://eplusweb.com)
