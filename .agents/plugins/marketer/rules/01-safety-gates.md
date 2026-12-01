@@ -15,3 +15,7 @@
 In every audit and growth roadmap (`QAHERA-PRINT-001`), separate recommendations into two distinct tracks:
 1. **Immediate Technical Ad Controls:** Negative keywords, `Presence` geo-targeting, UTM/pixel fixes, broken canonical/title tags, ad-schedule adjustments, pausing high-CPA waste.
 2. **Commercial & Organizational Change Track:** Sales/WhatsApp response SLA changes, pricing/offer restructuring, team training, and landing-page checkout redesigns.
+
+## 5. Model Routing & Google/MCP Discipline
+- Route high-volume extraction, classification, and batch SEO checks to fast/lightweight models (`flash` / `flash_lite`), reserving `pro` / primary models for architecture, planning, and approval-gated ad mutations.
+- Keep `adspirer-analytics`, `google_analytics`, and `google_search_console` as read-only intelligence sources; require explicit user confirmation before any `google-ads-mcp` or `pipeboard-ads` write call.
