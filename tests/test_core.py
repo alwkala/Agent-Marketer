@@ -108,4 +108,4 @@ def test_safety_gate_blocks_destructive_commands_and_tokens() -> None:
     assert gate.validate_command("pytest -q tests/")["safe"] is True
     assert gate.validate_command("git push --force origin main")["safe"] is False
     assert gate.validate_command("git add .env")["safe"] is False
-    assert gate.validate_command("echo pipeboard_1234567890abcdef")["safe"] is False
+    assert gate.validate_command("echo pipeboard_" + "1234567890abcdef")["safe"] is False
