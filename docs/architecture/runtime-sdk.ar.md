@@ -15,6 +15,17 @@
 
 ---
 
+## التهيئة والتشخيص لأول مرة (`doctor` و`onboard`)
+
+افحص جاهزية البيئة (إصدار بايثون، الحزم الاختيارية، ملف `.env`، المهارات، وقاعدة SQLite) قبل بدء التشغيل:
+
+```powershell
+agent-marketer doctor
+agent-marketer onboard --init-env --install --profile web
+```
+
+---
+
 ## مثال سريع: Python SDK
 
 ```python

@@ -111,3 +111,21 @@ def test_http_sidecar_and_mcp_dispatcher(tmp_path: Path) -> None:
     mcp_tools = build_mcp_dispatcher(ctx)
     assert mcp_tools["skills_list"]()["ok"] is True
     assert mcp_tools["safety_validate_command"]("pytest -q tests/")["data"]["safe"] is True
+
+
+def test_doctor_and_init_env(tmp_path: Path) -> None:
+    from agent_marketer.core.doctor import init_env_file
+
+    (tmp_path / ".env.example").write_text("GOOGLE_CLOUD_PROJECT=\n", encoding="utf-8")
+    runtime = MarketingRuntime.from_path(tmp_path, skills_dir=ROOT / ".agents" / "skills")
+    report = runtime.doctor(project_root=tmp_path)
+
+    assert report["ready_for_core"] is True
+    assert report["skills"]["count"] >= 8
+    assert report["env"]["env_file_present"] is False
+
+    created = init_env_file(tmp_path)
+    assert created["created"] is True
+    assert (tmp_path / ".env").is_file()
+    second = init_env_file(tmp_path)
+    assert second["created"] is False

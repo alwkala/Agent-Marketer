@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from agent_marketer.core.context import WorkspaceContext
+from agent_marketer.core.doctor import INSTALL_PROFILES, init_env_file, install_profile
 from agent_marketer.runtime import MarketingRuntime
 
 
@@ -49,12 +50,51 @@ def main(argv: list[str] | None = None) -> int:
     serve_p.add_argument("--api-token", default=None)
     serve_p.add_argument("--allow-local-urls", action="store_true")
 
+    # doctor & onboard
+    sub.add_parser("doctor", help="Check Python, optional extras, .env, DB, and skills readiness")
+    onboard_p = sub.add_parser("onboard", help="Interactive/guided first-run setup and capability tour")
+    onboard_p.add_argument("--profile", choices=sorted(INSTALL_PROFILES.keys()), default="web")
+    onboard_p.add_argument("--install", action="store_true", help="Install the selected pyproject.toml extras profile")
+    onboard_p.add_argument("--init-env", action="store_true", help="Create .env from .env.example if missing")
+    onboard_p.add_argument("--project-root", default=".", help="Repository root containing pyproject.toml / .env.example")
+
     # export-openapi
     openapi_p = sub.add_parser("export-openapi", help="Export OpenAPI JSON schema for any host client")
     openapi_p.add_argument("--out", default="openapi.json")
 
     args = parser.parse_args(argv)
     runtime = MarketingRuntime(_ctx_from_args(args))
+
+    if args.group == "doctor":
+        print(json.dumps(runtime.envelope(runtime.doctor()), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.group == "onboard":
+        root = Path(args.project_root).resolve()
+        summary: dict[str, object] = {
+            "capabilities": [
+                "Market Research & Competitor Teardowns (market-research)",
+                "Google Ads & Meta Ads Audits (google-ads-performance, meta-ads-performance)",
+                "Technical SEO & Schema JSON-LD Preflight (tidyfactor-seo)",
+                "B2B Prospecting Pipeline & CRM Export (prospect-pipeline, prospect-list-builder)",
+                "QAHERA-PRINT-001 Bilingual A4 Executive Reports (tidyfactor-marketing)",
+                "Embeddable Runtime SDK, HTTP/OpenAPI Sidecar & MCP Server",
+            ],
+            "doctor": runtime.doctor(project_root=root),
+        }
+        if args.init_env:
+            summary["env_init"] = init_env_file(root)
+        if args.install:
+            res = install_profile(args.profile, root)
+            summary["install"] = res
+            print(json.dumps(runtime.envelope(summary, ok=res["returncode"] == 0), ensure_ascii=False, indent=2))
+            return int(res["returncode"])
+        summary["next_steps"] = [
+            f"Run: agent-marketer onboard --init-env --install --profile {args.profile}",
+            "Or inspect skills: agent-marketer skills list",
+        ]
+        print(json.dumps(runtime.envelope(summary), ensure_ascii=False, indent=2))
+        return 0
 
     if args.group == "skills":
         if args.action == "list":

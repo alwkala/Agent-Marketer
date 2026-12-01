@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from agent_marketer.core.context import ApprovalHook, EventHook, RuntimeMode, WorkspaceContext
+from agent_marketer.core.doctor import run_doctor
 from agent_marketer.core.safety import SafetyManager
 from agent_marketer.core.skills import SkillsRegistry
 from agent_marketer.core.storage import DatabaseManager
@@ -48,6 +49,12 @@ class MarketingRuntime:
             event_hook=event_hook,
         )
         return cls(ctx)
+
+    def doctor(self, *, project_root: Path | None = None) -> dict[str, Any]:
+        """Runs read-only environment, dependency, skills, and config readiness checks."""
+        report = run_doctor(self.context, project_root=project_root)
+        self.context.emit("runtime.doctor", {"ready_for_core": report["ready_for_core"]})
+        return report
 
     def envelope(self, data: Any, *, ok: bool = True, error: dict[str, Any] | None = None) -> dict[str, Any]:
         return {

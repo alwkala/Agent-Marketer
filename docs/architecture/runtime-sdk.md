@@ -15,6 +15,17 @@
 
 ---
 
+## First-Run Onboarding & Diagnostics
+
+Check environment readiness (Python version, optional extras, `.env`, skills, and SQLite DB) before running workflows:
+
+```powershell
+agent-marketer doctor
+agent-marketer onboard --init-env --install --profile web
+```
+
+---
+
 ## Quick Start: Python SDK
 
 ```python
