@@ -10,7 +10,8 @@
 
 - **منظومة المجتمع والدعم والاختبارات (`tidyfactor-github`):**
   - تفعيل **GitHub Discussions** (الإعلانات والمجتمع)، إضافة [`SUPPORT.md`](SUPPORT.md)، إغلاق طلب الاعتماديات المتعارض `#15`، وإضافة فحص `pip install --dry-run -r requirements.txt` في [`ci-security.yml`](.github/workflows/ci-security.yml).
-- **منظومة التوثيق الشاملة (`MkDocs Material` + GitHub Pages):**
+- **منظومة التوثيق الشاملة (`MkDocs Material` + GitHub Pages) والهوية البصرية (`Qahera UI` + `TidyFactor Styler`):**
+  - إضافة الشعار الرئيسي [`docs/assets/agent-marketer-hero.jpg`](docs/assets/agent-marketer-hero.jpg) وأيقونة SVG [`docs/assets/logo.svg`](docs/assets/logo.svg) وتطبيق متغيرات `--qhr-*` وتنسيقات CSS المنطقية للغة العربية RTL في [`docs/assets/extra.css`](docs/assets/extra.css) و[`mkdocs.yml`](mkdocs.yml).
   - إنشاء بوابة التوثيق الثنائية اللغة ([`mkdocs.yml`](mkdocs.yml)، [`requirements-docs.txt`](requirements-docs.txt)، [`docs/`](docs/index.md) و[`docs/index.ar.md`](docs/index.ar.md)) عبر 15 قسماً تغطي المنتج، استخبارات التسويق، الإعلانات المدفوعة، التنقيب، الأمان، الترخيص المزدوج، التعليم (`digital360.work` و`ePlusWeb.com`)، والمعمارية والمرجع التقني، مع سير عمل النشر [`.github/workflows/docs.yml`](.github/workflows/docs.yml).
 
 - **إضافة مهارة [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) ومدقق [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py):**

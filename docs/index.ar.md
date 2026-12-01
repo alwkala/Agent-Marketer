@@ -1,4 +1,8 @@
-# وكيل التسويق الذكي — Agent-Marketer
+# وكيل التسويق الذكي — <bdi dir="ltr">Agent-Marketer</bdi>
+
+<div class="qhr-hero-frame">
+  <img src="assets/agent-marketer-hero.jpg" alt="Agent-Marketer — منصة استخبارات التسويق وعمليات النمو">
+</div>
 
 **منصة ذكاء تسويقي وعمليات نمو مدعومة بالذكاء الاصطناعي تربط أبحاث السوق، والاستحواذ الإعلاني المدفوع، والتنقيب التجاري B2B، وصناعة القرار التنفيذي في مسار عمل واحد قابل للتدقيق.**
 
@@ -8,6 +12,29 @@
 - **من بيانات التسويق إلى القرارات التجارية.**
 - **من الأدوات المتفرقة إلى مسارات عمل مترابطة.**
 - **من مخرجات الذكاء الاصطناعي العامة إلى التنفيذ المدعوم بالأدلة.**
+
+<div class="qhr-pillar-grid">
+  <a class="qhr-pillar-card" href="marketing-intelligence/market-research/">
+    <span class="qhr-pillar-title">استخبارات السوق</span>
+    <span class="qhr-pillar-desc">أبحاث السوق، تحليل المنافسين، تحديد ICP، وفحص الـ SEO.</span>
+  </a>
+  <a class="qhr-pillar-card" href="paid-acquisition/google-ads/">
+    <span class="qhr-pillar-title">الاستحواذ المدفوع</span>
+    <span class="qhr-pillar-desc">تدقيق وتحسين Google Ads وMeta Ads وتصدير Editor CSV.</span>
+  </a>
+  <a class="qhr-pillar-card" href="prospecting/prospecting-overview/">
+    <span class="qhr-pillar-title">التنقيب التجاري B2B</span>
+    <span class="qhr-pillar-desc">اكتشاف ثلاثي الطبقات، توثيق SQLite، إثراء Scout، وتصدير CRM.</span>
+  </a>
+  <a class="qhr-pillar-card" href="operations/daily-workflows/">
+    <span class="qhr-pillar-title">عمليات التسويق</span>
+    <span class="qhr-pillar-desc">وكلاء بالأدوار، بوابات الأمان، ومسارات الموافقة البشرية.</span>
+  </a>
+  <a class="qhr-pillar-card" href="executive-intelligence/reporting/">
+    <span class="qhr-pillar-title">الذكاء التنفيذي</span>
+    <span class="qhr-pillar-desc">تقارير QAHERA-PRINT-001 A4 ومحرك مستندات doc-craft.</span>
+  </a>
+</div>
 
 تم تطوير المنظومة وإدارتها بواسطة **[شركة الوكالة للحلول الرقمية — Alwkala](https://alwkala.com)** بالتعاون مع شركاء المنظومة التعليمية والتقنية **[digital360.work](https://digital360.work)** و**[ePlusWeb.com](https://eplusweb.com)**.
 

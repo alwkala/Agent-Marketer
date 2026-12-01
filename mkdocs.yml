@@ -8,6 +8,8 @@ edit_uri: edit/main/docs/
 theme:
   name: material
   language: en
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   features:
     - navigation.tabs
     - navigation.tabs.sticky
@@ -21,14 +23,14 @@ theme:
     - content.tabs.link
   palette:
     - scheme: default
-      primary: deep purple
-      accent: teal
+      primary: custom
+      accent: deep orange
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - scheme: slate
-      primary: deep purple
-      accent: teal
+      primary: custom
+      accent: deep orange
       toggle:
         icon: material/brightness-4
         name: Switch to light mode

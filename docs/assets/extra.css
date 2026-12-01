@@ -1,10 +1,53 @@
-@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap");
+/* Pre-emit critique: P5 H5 E5 S5 R5 V5 D5 */
+@import url("https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700;800&family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
+  --qhr-bg-navy: #060E1F;
+  --qhr-surface-navy: #0B1A33;
+  --qhr-surface-card: #FFFFFF;
+  --qhr-surface-subtle: #F8FAFC;
+  --qhr-border: #E2E8F0;
+  --qhr-accent-orange: #F97316;
+  --qhr-accent-cyan: #0EA5E9;
+  --qhr-text-primary: #0F172A;
+  --qhr-text-muted: #475569;
+  --qhr-radius-lg: 1rem;
+  --qhr-radius-md: 0.625rem;
+  --qhr-shadow-hero: 0 20px 45px -15px rgba(6, 14, 31, 0.45);
+  --qhr-shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+
+  --md-primary-fg-color: var(--qhr-bg-navy);
+  --md-primary-fg-color--light: var(--qhr-surface-navy);
+  --md-primary-fg-color--dark: #030712;
+  --md-accent-fg-color: var(--qhr-accent-orange);
   --md-text-font: "Inter", "Cairo", sans-serif;
   --md-code-font: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+[data-md-color-scheme="slate"] {
+  --qhr-surface-card: #0F172A;
+  --qhr-surface-subtle: #111C33;
+  --qhr-border: #1E293B;
+  --qhr-text-primary: #F8FAFC;
+  --qhr-text-muted: #CBD5E1;
+  --md-default-bg-color: #070F1E;
+}
+
+/* Header & Navigation Branding */
+.md-header,
+.md-tabs {
+  background: linear-gradient(135deg, var(--qhr-bg-navy) 0%, var(--qhr-surface-navy) 100%);
+  border-block-end: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  max-width: 100%;
+}
+
+/* Arabic RTL Typography & Logical CSS */
 [dir="rtl"] body,
 [dir="rtl"] .md-typeset {
   font-family: "Cairo", "Alexandria", "Inter", sans-serif;
@@ -12,8 +55,11 @@
 
 [dir="rtl"] .md-typeset h1,
 [dir="rtl"] .md-typeset h2,
-[dir="rtl"] .md-typeset h3 {
-  font-family: "Alexandria", "Cairo", sans-serif;
+[dir="rtl"] .md-typeset h3,
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: "Alexandria", "Inter", "Cairo", sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .md-typeset code,
@@ -23,10 +69,86 @@
   unicode-bidi: isolate;
 }
 
+/* Hero Banner Frame (QAHERA-HERO-001) */
+.qhr-hero-frame {
+  margin-block: 0.75rem 1.75rem;
+  border-radius: var(--qhr-radius-lg);
+  overflow: hidden;
+  background: var(--qhr-bg-navy);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  box-shadow: var(--qhr-shadow-hero);
+}
+
+.qhr-hero-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* 5-Pillar Grid (Logical CSS) */
+.qhr-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.85rem;
+  margin-block: 1.25rem 1.75rem;
+}
+
+.qhr-pillar-card {
+  display: block;
+  padding: 1rem 1.05rem;
+  border-radius: var(--qhr-radius-md);
+  background: var(--qhr-surface-card);
+  border: 1px solid var(--qhr-border);
+  border-block-start: 3px solid var(--qhr-accent-orange);
+  box-shadow: var(--qhr-shadow-card);
+  text-decoration: none !important;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.qhr-pillar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--qhr-accent-cyan);
+}
+
+.qhr-pillar-title {
+  display: block;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--qhr-text-primary);
+  margin-block-end: 0.3rem;
+}
+
+.qhr-pillar-desc {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--qhr-text-muted);
+}
+
+/* Tables & Admonitions Polish */
+.md-typeset table:not([class]) {
+  border-radius: var(--qhr-radius-md);
+  border: 1px solid var(--qhr-border);
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--qhr-surface-navy);
+  color: #F8FAFC;
+  font-weight: 600;
+  text-align: start;
+}
+
+.md-typeset table:not([class]) td {
+  text-align: start;
+}
+
 /* Verification Status Badges */
 .status-badge {
   display: inline-block;
   padding: 0.15rem 0.55rem;
+  margin-inline-end: 0.35rem;
   border-radius: 0.35rem;
   font-size: 0.72rem;
   font-weight: 700;

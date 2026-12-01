@@ -1,5 +1,9 @@
 # Agent-Marketer
 
+<div class="qhr-hero-frame">
+  <img src="assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Marketing Intelligence & Growth Operations Platform">
+</div>
+
 **An AI-powered Marketing Intelligence and Growth Operations Platform that connects market research, paid acquisition, B2B prospecting, and executive decision-making in one auditable workflow.**
 
 <span class="status-badge status-implemented">IMPLEMENTED v0.15.0</span>
@@ -8,6 +12,29 @@
 - **From marketing data to commercial decisions.**
 - **From disconnected tools to coordinated workflows.**
 - **From generic AI outputs to evidence-backed execution.**
+
+<div class="qhr-pillar-grid">
+  <a class="qhr-pillar-card" href="marketing-intelligence/market-research/">
+    <span class="qhr-pillar-title">Marketing Intelligence</span>
+    <span class="qhr-pillar-desc">Research, competitor teardowns, ICP mapping, and technical SEO.</span>
+  </a>
+  <a class="qhr-pillar-card" href="paid-acquisition/google-ads/">
+    <span class="qhr-pillar-title">Paid Acquisition</span>
+    <span class="qhr-pillar-desc">Google Ads & Meta Ads audits, tracking checks, and Editor CSVs.</span>
+  </a>
+  <a class="qhr-pillar-card" href="prospecting/prospecting-overview/">
+    <span class="qhr-pillar-title">B2B Prospecting</span>
+    <span class="qhr-pillar-desc">3-layer discovery, SQLite deduplication, Scout enrichment, and CRM export.</span>
+  </a>
+  <a class="qhr-pillar-card" href="operations/daily-workflows/">
+    <span class="qhr-pillar-title">Marketing Operations</span>
+    <span class="qhr-pillar-desc">Role-scoped subagents, safety gates, and approval workflows.</span>
+  </a>
+  <a class="qhr-pillar-card" href="executive-intelligence/reporting/">
+    <span class="qhr-pillar-title">Executive Intelligence</span>
+    <span class="qhr-pillar-desc">QAHERA-PRINT-001 A4 HTML dossiers and doc-craft exports.</span>
+  </a>
+</div>
 
 Engineered and maintained by **[Alwkala Digital Agency](https://alwkala.com)** in collaboration with educational and technology ecosystem partners **[digital360.work](https://digital360.work)** and **[ePlusWeb.com](https://eplusweb.com)**.
 

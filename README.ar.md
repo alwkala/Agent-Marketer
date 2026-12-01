@@ -1,5 +1,7 @@
 <div align="center" dir="rtl">
 
+<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — منصة استخبارات التسويق وعمليات النمو" width="100%"/>
+
 # وكيل التسويق الذكي — `Agent-Marketer v0.15.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 

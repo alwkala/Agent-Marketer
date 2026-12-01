@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Marketing Intelligence & Growth Operations Platform" width="100%"/>
+
 # Agent-Marketer `v0.15.0`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 

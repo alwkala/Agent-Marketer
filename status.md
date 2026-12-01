@@ -13,6 +13,7 @@
 - ترقية مهارات إعلانات جوجل وميتا بمجلس السيناريوهات الثلاثة (`±20%`) ومساري التنفيذ التقني والتشغيلي، مع توسيع اختبارات [`tests/test_core.py`](tests/test_core.py).
 - إطلاق منظومة التوثيق الكاملة ثنائية اللغة عبر `MkDocs Material` ([`mkdocs.yml`](mkdocs.yml) و[`docs/`](docs/index.md)) وسير عمل النشر التلقائي على GitHub Pages ([`.github/workflows/docs.yml`](.github/workflows/docs.yml)) دون تغيير رقم الإصدار (`v0.15.0`).
 - تفعيل **GitHub Discussions** وإضافة [`SUPPORT.md`](SUPPORT.md) وإغلاق طلب Dependabot المتعارض `#15` مع إضافة فحص `pip --dry-run` داخل [`ci-security.yml`](.github/workflows/ci-security.yml).
+- تحديث الهوية البصرية للتوثيق والمستودع عبر إضافة [`docs/assets/agent-marketer-hero.jpg`](docs/assets/agent-marketer-hero.jpg) و[`docs/assets/logo.svg`](docs/assets/logo.svg) وتطبيق ألوان وخطوط `Qahera UI Kit` و`TidyFactor Styler` في [`docs/assets/extra.css`](docs/assets/extra.css).
 
 ---
 
