@@ -4,6 +4,19 @@
 
 ---
 
+## [0.13.0] - 2026-12-01
+
+### تجهيز المستودع العام المفتوح المصدر (`Open-Core AGPL-3.0` + ترخيص تجاري مزدوج)
+
+- **إضافة بنية التراخيص والحوكمة والأمان (`tidyfactor-github`):**
+  - اعتماد ترخيص [`LICENSE`](LICENSE) (`AGPL-3.0`) و[`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md) و[`NOTICE`](NOTICE) و[`SECURITY.md`](SECURITY.md) و[`CONTRIBUTING.md`](CONTRIBUTING.md) و[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+  - إضافة ملفات `.github/`: [`CODEOWNERS`](.github/CODEOWNERS)، [`dependabot.yml`](.github/dependabot.yml)، قوالب [`ISSUE_TEMPLATE`](.github/ISSUE_TEMPLATE/bug_report.yml) و[`PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)، وسير عمل [`ci-security.yml`](.github/workflows/ci-security.yml) بصلاحيات مقيدة وSHA pinning.
+- **تنقية تاريخ Git وإدارة التبعيات (`requirements.txt`):**
+  - إعادة كتابة تاريخ المستودع عبر `git filter-repo` لإزالة بيانات العملاء وتقاريرهم وتفادي تضخم الحزم المنسوخة (`crawl4ai` و`scrapegraphai`) عبر ملف [`requirements.txt`](requirements.txt) الجذري، وتوفير أمثلة وهمية آمنة داخل [`data/examples/`](data/examples/sample_prospects.csv).
+  - تحديث [`.gitignore`](.gitignore) و[`agent.md`](agent.md) و[`README.md`](README.md) و[`README.ar.md`](README.ar.md) للفرع الافتراضي `main`.
+
+---
+
 ## [0.12.1] - 2026-12-01
 
 ### تعزيز أمان مفاتيح MCP وكفاءة حصة Pipeboard وبديل بداية الشهر

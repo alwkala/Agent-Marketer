@@ -1,14 +1,14 @@
 <div align="center">
 
-# Agent-Marketer `v0.12.0`
+# Agent-Marketer `v0.13.0`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 
 **Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
 
-[![Version](https://img.shields.io/badge/Version-v0.12.0-6D28D9?style=for-the-badge)](VERSION)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](.env.example)
+[![Version](https://img.shields.io/badge/Version-v0.13.0-6D28D9?style=for-the-badge)](VERSION)
+[![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
-[![Reports](https://img.shields.io/badge/Reports-QAHERA--PRINT--001%20A4-059669?style=for-the-badge)](tools/google_ads/qahera_report_template.html)
 [![RTL & LTR](https://img.shields.io/badge/BiDi-English%20%26%20Arabic%20RTL-4F46E5?style=for-the-badge)](README.ar.md)
 
 [ English ](README.md) • [ العربية ](README.ar.md)
@@ -46,12 +46,11 @@
 - **Iterative SQLite Prospect Pipeline (`tools/prospect_pipeline.py`)**: End-to-end state machine (`Discover -> Store raw evidence -> Normalize -> Deduplicate -> Verify -> Enrich -> Score -> Export`) documented in [`tools/PROSPECT_PIPELINE.md`](tools/PROSPECT_PIPELINE.md).
 - **3-Layer Resilient Discovery (`tools/discover_prospects.py`)**: Combines **Camoufox** stealth browser (anti-fingerprinting/Cloudflare resistance), **Playwright Python**, and a **DuckDuckGo** no-browser fallback.
 - **Multi-Platform Channel & SMTP Verification (`tools/scout/`)**: Discovers official public company channels (LinkedIn, Instagram, TikTok, YouTube, GitHub, Linktree) and verifies email deliverability via DNS/SMTP checks.
-- **AI Crawling & Extraction (`tools/crawl4ai/` & `tools/scrapegraphai/`)**: Clean Markdown conversion and structured entity/pricing extraction powered by local `llama-cpp` (`http://localhost:8080`) with cloud fallback.
+- **AI Crawling & Extraction (`crawl4ai` & `scrapegraphai` via `requirements.txt`)**: Clean Markdown conversion and structured entity/pricing extraction powered by local `llama-cpp` (`http://localhost:8080`) with cloud fallback.
 
-### 3. Vendor Portal Automation & Local Mission Control WebUI
-- **Pre-Qualification & Portal Automation (`tools/vendor_portal_automator.py` & `tools/portal_form_filler.py`)**: Matches bilingual (Arabic/English) supplier registration forms via token-based matching, traverses `iframes`, highlights auto-filled fields visually, and pauses in safe Human-in-the-Loop mode before submission.
+### 3. Local Mission Control WebUI & CRM Export
 - **Local Discovery Dashboard (`web/app.py`)**: FastAPI + Uvicorn RTL web interface (`http://127.0.0.1:8000`) for filtering prospects by country/category/status, running async discovery jobs, and exporting CSVs.
-- **CRM Export Ready (`tools/export_crm.py`)**: Synchronized import packs for **HubSpot**, **Zoho**, **Salesforce**, and **Google Contacts**.
+- **CRM Export Ready (`tools/export_crm.py`)**: Synchronized import packs for **HubSpot**, **Zoho**, **Salesforce**, and **Google Contacts** (all runtime outputs in `data/` remain git-ignored).
 
 ### 4. Executive Print & Document Engineering (`QAHERA-PRINT-001` & `doc-craft`)
 - **`QAHERA-PRINT-001` A4 HTML Standard (`tools/google_ads/qahera_report_template.html`)**: Fixed `210mm × 297mm` `.qhr-print-sheet` layout, dark executive cover with `2×2` TOC, `Alexandria` / `Cairo` / `Inter` typography, `<bdi dir="ltr">` isolation, zero emojis, pure inline SVGs, and floating `A4 PDF` print toolbar hidden on `@media print`.
@@ -73,11 +72,11 @@ flowchart TB
     ADS --> ADSP["Adspirer Analytics (Read-Only Google & Meta)"]
     ADS --> GEDIT["Google Ads Editor CSV + Meta Blueprints"]
 
-    SKILLS --> INTEL["B2B Intelligence & Automation"]
+    SKILLS --> INTEL["B2B Intelligence & Pipeline"]
     INTEL --> DISC["discover_prospects.py (Camoufox / Playwright / DDG)"]
     INTEL --> SCOUT["tools/scout + crawl4ai + scrapegraphai"]
-    INTEL --> PORTAL["vendor_portal_automator.py + portal_form_filler.py"]
-    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3")]
+    INTEL --> CRM["tools/export_crm.py (HubSpot / Zoho / Salesforce)"]
+    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3 (git-ignored)")]
 
     AG --> OUT["Deliverables"]
     OUT --> QAHERA["data/reports/**/*.html (QAHERA-PRINT-001 A4)"]
@@ -91,43 +90,33 @@ flowchart TB
 
 ```text
 Agent-Marketer/
-├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & data integrity
+├── LICENSE                            # AGPL-3.0 open-source license
+├── COMMERCIAL_LICENSE.md              # Commercial / enterprise dual-licensing terms
+├── SECURITY.md                        # Vulnerability disclosure & secret hygiene policy
+├── CONTRIBUTING.md                    # Open-source contribution guidelines
+├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & secret safety
 ├── agent.md                           # Master routing matrix & governance rules
-├── VERSION                            # Authoritative SemVer version (0.11.1)
+├── VERSION                            # Authoritative SemVer version (0.13.0)
 ├── CHANGELOG.md                       # Semantic release history
 ├── ROADMAP.md                         # Project milestones & release tracking
 ├── status.md                          # Operational status snapshot
+├── requirements.txt                   # Root Python dependencies (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # Environment variables template (no secrets)
+├── .github/                           # CI secret hygiene, Dependabot, CODEOWNERS & templates
 ├── .agents/
-│   └── skills/
-│       ├── google-ads-performance/    # Google Ads MCP, GAQL & Editor CSV skill
-│       ├── meta-ads-performance/      # Meta Ads audit, funnel & planning skill
-│       ├── tidyfactor-marketing/      # Direct-response copywriting & 7-Axis CRO suite
-│       ├── market-research/           # Competitor teardowns & pricing intelligence
-│       ├── prospect-list-builder/     # B2B account qualification & enrichment
-│       ├── prospect-pipeline/         # Iterative SQLite discovery pipeline
-│       └── agency-ops/                # Client onboarding, audits & sprint workflows
+│   └── skills/                        # Domain playbooks (google/meta ads, tidyfactor-marketing, scout)
 ├── tools/
-│   ├── google_ads/
-│   │   ├── tools_config.yaml          # Namespace enable/disable policy for google-ads-mcp
-│   │   ├── gaql_library.yaml          # 8 structured GAQL query presets for search_search
-│   │   └── qahera_report_template.html# Reusable QAHERA-PRINT-001 A4 HTML base template
+│   ├── google_ads/                    # tools_config.yaml, gaql_library.yaml & qahera_report_template.html
 │   ├── doc-craft/                     # Multi-format PDF, HTML, DOCX & PPTX engine
-│   ├── crawl4ai/                      # High-speed markdown web crawler
-│   ├── scrapegraphai/                 # LLM-guided structured extraction
 │   ├── scout/                         # Social channel & SMTP email verification
+│   ├── playwright/                    # Visual verification & browser test suite
 │   ├── discover_prospects.py          # Unified Camoufox / Playwright / DDG discovery
 │   ├── prospect_pipeline.py           # SQLite-backed prospect state & dedup pipeline
-│   ├── vendor_portal_automator.py     # Supplier portal registry & auto-fill payloads
-│   └── portal_form_filler.py          # Bilingual DOM form matcher & safe filler
+│   └── export_crm.py                  # HubSpot, Zoho, Salesforce & Google Contacts exporter
 ├── web/
 │   └── app.py                         # Local FastAPI + Uvicorn discovery dashboard
 └── data/
-    ├── prospects/                     # Verified B2B master sheets, SQLite DB & portals
-    ├── vendor_profile/                # Company pre-qualification dossier JSON
-    └── reports/
-        ├── google_ads/                # Google Ads audits, blueprints & Editor CSVs
-        └── meta_ads/                  # Meta Ads performance audits & campaign plans
+    └── examples/                      # Synthetic schema fixtures (runtime client data is git-ignored)
 ```
 
 ---
@@ -136,9 +125,12 @@ Agent-Marketer/
 
 ### 1. Environment Preparation
 ```powershell
-# Clone repository and configure local environment variables
+git clone https://github.com/alwkala/Agent-Marketer.git
+cd Agent-Marketer
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 cp .env.example .env
-# Edit .env with optional local LLM (llama-cpp on port 8080) or search keys
 ```
 
 ### 2. Google Ads MCP (`googleads/google-ads-mcp` `v0.0.6`)
@@ -173,7 +165,7 @@ Open `http://127.0.0.1:8000` in your browser.
 | **Google Ads Growth** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **Meta Ads Growth** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
 | **Direct-Response Copy & CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | CDL Layer + 7-Axis Self-Critique (`P/H/E/S/R/V/D`) | Ad matrices, landing wireframes, email flows |
-| **Market & Competitor Intel** | [market-research](.agents/skills/market-research/SKILL.md) | `tools/crawl4ai/` + `tools/scrapegraphai/` | `data/crawls/*.json`, `data/insights/*.json` |
+| **Market & Competitor Intel** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **B2B Lead Pipeline** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
 | **Executive Documents** | [GEMINI.md](GEMINI.md) | `tools/google_ads/qahera_report_template.html` + `tools/doc-craft/` | `A4 HTML`, `PDF`, `DOCX`, `PPTX` |
 
@@ -187,10 +179,18 @@ Open `http://127.0.0.1:8000` in your browser.
 
 ---
 
+## Licensing (`Open-Core Dual License`)
+
+`Agent-Marketer` is dual-licensed:
+- **Open-Source (`AGPL-3.0`):** Available under [`LICENSE`](LICENSE) for open-source workflows, research, and AGPL-compliant deployments.
+- **Commercial / OEM License:** Required for closed-source SaaS embedding or proprietary white-label agency distribution (see [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).
+
+---
+
 <div align="center">
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.12.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.13.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

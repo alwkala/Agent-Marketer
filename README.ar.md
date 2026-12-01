@@ -1,14 +1,14 @@
 <div align="center" dir="rtl">
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.12.0`
+# وكيل التسويق الذكي — `Agent-Marketer v0.13.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.12.0-6D28D9?style=for-the-badge)](VERSION)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](.env.example)
+[![Version](https://img.shields.io/badge/Version-v0.13.0-6D28D9?style=for-the-badge)](VERSION)
+[![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
-[![Reports](https://img.shields.io/badge/Reports-QAHERA--PRINT--001%20A4-059669?style=for-the-badge)](tools/google_ads/qahera_report_template.html)
 [![RTL Ready](https://img.shields.io/badge/RTL-العربية%20%26%20English-4F46E5?style=for-the-badge)](README.md)
 
 [ English ](README.md) • [ العربية ](README.ar.md)
@@ -48,12 +48,11 @@
 - **خط التنقيب المتكرر (`tools/prospect_pipeline.py`)**: دورة حياة موثقة في قاعدة `SQLite` (`اكتشاف ← حفظ الأدلة ← توحيد ← منع التكرار ← تحقق ← إثراء ← تقييم ← تصدير`) وفق [`tools/PROSPECT_PIPELINE.md`](tools/PROSPECT_PIPELINE.md).
 - **محرك استكشاف ثلاثي الطبقات (`tools/discover_prospects.py`)**: يدعم متصفح التخفي **Camoufox**، و**Playwright Python**، وبديل الاسترداد المرن عبر **DuckDuckGo**.
 - **التحقق من القنوات والبريد (`tools/scout/`)**: استخراج الحسابات الرسمية للشركات عبر المنصات الاجتماعية وفحص صلاحية البريد الإلكتروني عبر `DNS / SMTP`.
-- **الزحف والاستخراج الذكي (`tools/crawl4ai/` و`tools/scrapegraphai/`)**: تحويل صفحات الويب إلى Markdown نظيف واستخراج الأسعار والكيانات محلياً عبر `llama-cpp`.
+- **الزحف والاستخراج الذكي (`crawl4ai` و`scrapegraphai` عبر `requirements.txt`)**: تحويل صفحات الويب إلى Markdown نظيف واستخراج الأسعار والكيانات محلياً عبر `llama-cpp`.
 
-### 3. أتمتة بوابات الموردين ولوحة التحكم المحلية
-- **محرك تأهيل الموردين وتعبئة النماذج (`tools/vendor_portal_automator.py` و`tools/portal_form_filler.py`)**: مطابقة استمارات الموردين باللغتين العربية والإنجليزية عبر تطابق الرموز (`Token-based Matching`)، فحص إطارات `iframes`، التمييز البصري للحقول، ووضع المساعد الآمن قبل الإرسال.
+### 3. لوحة التحكم المحلية والتكامل مع الـ CRM
 - **لوحة التنقيب المحلية (`web/app.py`)**: واجهة FastAPI عربية RTL (`http://127.0.0.1:8000`) لتصفية النتائج حسب الدولة والفئة والحالة وتصدير CSV.
-- **حزم التكامل مع أنظمة CRM (`tools/export_crm.py`)**: تصدير مباشر لـ **HubSpot** و**Zoho** و**Salesforce** و**Google Contacts**.
+- **حزم التكامل مع أنظمة CRM (`tools/export_crm.py`)**: تصدير مباشر لـ **HubSpot** و**Zoho** و**Salesforce** و**Google Contacts** (تظل مخرجات `data/` الفعلية متجاهَلة تماماً في Git).
 
 ### 4. هندسة التقارير والمستندات التنفيذية (`QAHERA-PRINT-001` و`doc-craft`)
 - **قالب التقارير التنفيذية [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html)**: صفحات `A4` قياسية (`210mm × 297mm`)، غلاف داكن بفهرس `2×2`، خطوط `Alexandria / Cairo / Inter`، عزل ثنائي الاتجاه بـ `<bdi>`، أيقونات `SVG` خالية من الإيموجي، وشريط طباعة عائم.
@@ -75,11 +74,11 @@ flowchart TB
     ADS --> ADSP["Adspirer Analytics (قراءة جوجل وميتا)"]
     ADS --> GEDIT["ملفات Google Ads Editor CSV ومخططات ميتا"]
 
-    SKILLS --> INTEL["طبقة استخبارات B2B والأتمتة"]
+    SKILLS --> INTEL["طبقة استخبارات B2B وخطوط الأنابيب"]
     INTEL --> DISC["discover_prospects.py (Camoufox / Playwright / DDG)"]
     INTEL --> SCOUT["tools/scout + crawl4ai + scrapegraphai"]
-    INTEL --> PORTAL["vendor_portal_automator.py + portal_form_filler.py"]
-    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3")]
+    INTEL --> CRM["tools/export_crm.py (HubSpot / Zoho / Salesforce)"]
+    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3 (متجاهَل في Git)")]
 
     AG --> OUT["المخرجات التنفيذية"]
     OUT --> QAHERA["data/reports/**/*.html (معيار QAHERA-PRINT-001 A4)"]
@@ -93,43 +92,33 @@ flowchart TB
 
 ```text
 Agent-Marketer/
-├── GEMINI.md                          # قواعد مساحة العمل: معيار QAHERA-PRINT-001 وسلامة البيانات
+├── LICENSE                            # ترخيص المصادر المفتوحة AGPL-3.0
+├── COMMERCIAL_LICENSE.md              # شروط الترخيص التجاري المزدوج للشركات
+├── SECURITY.md                        # سياسة الإبلاغ الأمني وأمان المفاتيح
+├── CONTRIBUTING.md                    # دليل المساهمة ومعايير الكود
+├── GEMINI.md                          # قواعد مساحة العمل: معيار QAHERA-PRINT-001 وأمان المفاتيح
 ├── agent.md                           # الموجه المركزي ومصفوفة التوجيه والحوكمة
-├── VERSION                            # رقم الإصدار المعتمد (0.11.1)
+├── VERSION                            # رقم الإصدار المعتمد (0.13.0)
 ├── CHANGELOG.md                       # سجل التغييرات الدلالي (SemVer)
 ├── ROADMAP.md                         # خارطة الطريق والإصدارات
 ├── status.md                          # تقرير الحالة التشغيلية الحالية
+├── requirements.txt                   # تبعيات بايثون الجذرية (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # نموذج متغيرات البيئة (بدون بيانات سرية)
+├── .github/                           # فحص الأسرار CI، Dependabot، CODEOWNERS والقوالب
 ├── .agents/
-│   └── skills/
-│       ├── google-ads-performance/    # مهارة Google Ads MCP وGAQL وEditor CSV
-│       ├── meta-ads-performance/      # مهارة تدقيق وتخطيط إعلانات Meta
-│       ├── tidyfactor-marketing/      # نصوص الاستجابة المباشرة ونقد 7-Axis CRO
-│       ├── market-research/           # تحليل المنافسين واستخبارات الأسعار
-│       ├── prospect-list-builder/     # بناء وتأهيل قوائم العملاء
-│       ├── prospect-pipeline/         # خط التنقيب المتكرر بقاعدة SQLite
-│       └── agency-ops/                # إجراءات تشغيل الوكالة والتدقيق الأسبوعي
+│   └── skills/                        # مهارات المجال (جوجل، ميتا، tidyfactor-marketing، التنقيب)
 ├── tools/
-│   ├── google_ads/
-│   │   ├── tools_config.yaml          # ضبط صلاحيات ونطاقات google-ads-mcp
-│   │   ├── gaql_library.yaml          # 8 قوالب GAQL مهيكلة لأداة search_search
-│   │   └── qahera_report_template.html# القالب الأساسي لتقارير QAHERA-PRINT-001 A4
+│   ├── google_ads/                    # tools_config.yaml وgaql_library.yaml وقالب A4 HTML
 │   ├── doc-craft/                     # محرك المستندات المتعدد (PDF, HTML, DOCX, PPTX)
-│   ├── crawl4ai/                      # محرك زحف صفحات الويب
-│   ├── scrapegraphai/                 # استخراج البيانات المنظمة بالذكاء الاصطناعي
 │   ├── scout/                         # اكتشاف القنوات وفحص البريد عبر SMTP
+│   ├── playwright/                    # اختبارات التحقق البصري للمتصفح
 │   ├── discover_prospects.py          # محرك الاكتشاف الموحد بلغة بايثون
 │   ├── prospect_pipeline.py           # إدارة حالة ومنع تكرار العملاء
-│   ├── vendor_portal_automator.py     # أتمتة بوابات الموردين وحزم التعبئة
-│   └── portal_form_filler.py          # تعبئة النماذج الذكية بالمتصفح
+│   └── export_crm.py                  # تصدير متزامن لأنظمة CRM
 ├── web/
 │   └── app.py                         # لوحة التحكم المحلية (FastAPI + Uvicorn)
 └── data/
-    ├── prospects/                     # قواعد البيانات المعتمدة وبوابات التأهيل
-    ├── vendor_profile/                # ملف التعريف التأهيلي للمنشأة
-    └── reports/
-        ├── google_ads/                # تقارير وتخطيط حملات Google Ads وملفات CSV
-        └── meta_ads/                  # تقارير وتخطيط حملات Meta Ads
+    └── examples/                      # أمثلة هيكلية وهمية (بيانات العملاء متجاهَلة في Git)
 ```
 
 ---
@@ -138,8 +127,12 @@ Agent-Marketer/
 
 ### 1. تجهيز البيئة
 ```powershell
+git clone https://github.com/alwkala/Agent-Marketer.git
+cd Agent-Marketer
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 cp .env.example .env
-# أضف إعدادات llama-cpp المحلي (منفذ 8080) أو مفاتيح البحث الاختيارية داخل .env
 ```
 
 ### 2. تثبيت وتشغيل خادم Google Ads MCP (`v0.0.6`)
@@ -174,7 +167,7 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 | **إعلانات جوجل** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
 | **النصوص والـ CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | طبقة القرارات CDL + فحص `P/H/E/S/R/V/D` | إعلانات، صفحات هبوط، سلاسل بريد |
-| **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `tools/crawl4ai/` + `tools/scrapegraphai/` | `data/crawls/*.json`, `data/insights/*.json` |
+| **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **تنقيب B2B** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
 | **التقارير التنفيذية** | [GEMINI.md](GEMINI.md) | `tools/google_ads/qahera_report_template.html` + `tools/doc-craft/` | `A4 HTML`, `PDF`, `DOCX`, `PPTX` |
 
@@ -190,10 +183,18 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 ---
 
+## الترخيص (`Open-Core Dual License`)
+
+يُطرح مشروع `Agent-Marketer` بنموذج **الترخيص المزدوج**:
+- **الترخيص المفتوح (`AGPL-3.0`):** متاح بموجب [`LICENSE`](LICENSE) للاستخدام البحثي والتطويري والمشاريع الملتزمة بشروط `AGPL-3.0`.
+- **الترخيص التجاري (`Commercial License`):** مخصص للشركات والوكالات الراغبة في التضمين التجاري المغلق أو إعادة البيع كخدمة SaaS أو White-Label (انظر [`COMMERCIAL_LICENSE.md`](COMMERCIAL_LICENSE.md)).
+
+---
+
 <div align="center" dir="rtl">
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.12.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.13.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

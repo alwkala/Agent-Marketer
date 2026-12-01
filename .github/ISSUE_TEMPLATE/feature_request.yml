@@ -1,0 +1,24 @@
+name: Feature Request
+description: Propose a new MCP connector, skill enhancement, or reporting capability.
+title: "[Feature]: "
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Problem & Proposed Solution
+      description: Describe the workflow gap and proposed design.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Component Area
+      options:
+        - Paid Ads Skills (Google / Meta)
+        - B2B Prospect Pipeline / Scout
+        - Web Dashboard
+        - Document / Reporting Engine
+        - Governance / CI
+    validations:
+      required: true
