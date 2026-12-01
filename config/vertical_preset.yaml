@@ -1,0 +1,51 @@
+# Default Configurable B2B / Multi-Vertical Preset for WebUI & Discovery Pipeline
+# Customize categories, markets, and query templates for any client vertical.
+
+countries:
+  - code: SA
+    name_ar: السعودية
+    name_en: Saudi Arabia
+  - code: AE
+    name_ar: الإمارات
+    name_en: UAE
+  - code: KW
+    name_ar: الكويت
+    name_en: Kuwait
+  - code: OM
+    name_ar: سلطنة عُمان
+    name_en: Oman
+  - code: LY
+    name_ar: ليبيا
+    name_en: Libya
+  - code: QA
+    name_ar: قطر
+    name_en: Qatar
+  - code: EG
+    name_ar: مصر
+    name_en: Egypt
+
+categories:
+  - code: enterprise_buyers
+    name_ar: المشترون المؤسسيون
+    description: شركات ومؤسسات الشراء المباشر والمناقصات
+  - code: contractors
+    name_ar: المقاولون والتنفيذ
+    description: شركات المقاولات والإنشاءات والتجهيز
+  - code: consultants
+    name_ar: الاستشاريون والمكاتب الهندسية
+    description: مكاتب التصميم والهندسة والاستشارات
+  - code: distributors
+    name_ar: الموزعون والوكلاء
+    description: شركاء التوزيع الإقليميون وتجار الجملة
+  - code: ecommerce_retail
+    name_ar: التجارة الإلكترونية والتجزئة
+    description: متاجر إلكترونية وعلامات تجزئة متعددة القنوات
+  - code: saas_b2b
+    name_ar: البرمجيات والخدمات السحابية
+    description: شركات التقنية وخدمات B2B
+  - code: government
+    name_ar: الجهات الحكومية والعامة
+    description: الهيئات الرسمية وبوابات المشتريات الحكومية
+  - code: charities_endowments
+    name_ar: الجمعيات والأوقاف
+    description: المؤسسات الأهلية والخيرية والمانحة

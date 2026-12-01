@@ -1,11 +1,11 @@
 <div align="center" dir="rtl">
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.13.1`
+# وكيل التسويق الذكي — `Agent-Marketer v0.14.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.13.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.14.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -98,22 +98,26 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # دليل المساهمة ومعايير الكود
 ├── GEMINI.md                          # قواعد مساحة العمل: معيار QAHERA-PRINT-001 وأمان المفاتيح
 ├── agent.md                           # الموجه المركزي ومصفوفة التوجيه والحوكمة
-├── VERSION                            # رقم الإصدار المعتمد (0.13.0)
+├── VERSION                            # رقم الإصدار المعتمد (0.14.0)
 ├── CHANGELOG.md                       # سجل التغييرات الدلالي (SemVer)
 ├── ROADMAP.md                         # خارطة الطريق والإصدارات
 ├── status.md                          # تقرير الحالة التشغيلية الحالية
 ├── requirements.txt                   # تبعيات بايثون الجذرية (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # نموذج متغيرات البيئة (بدون بيانات سرية)
-├── .github/                           # فحص الأسرار CI، Dependabot، CODEOWNERS والقوالب
+├── config/
+│   └── vertical_preset.yaml           # إعدادات القطاعات والأسواق القابلة للتخصيص
+├── .github/                           # فحص الأسرار والروابط CI، Dependabot، CODEOWNERS والقوالب
 ├── .agents/
 │   └── skills/                        # مهارات المجال (جوجل، ميتا، tidyfactor-marketing، التنقيب)
+├── tests/
+│   └── test_core.py                   # حزمة اختبارات pytest الآلية
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml وgaql_library.yaml وقالب A4 HTML
 │   ├── doc-craft/                     # محرك المستندات المتعدد (PDF, HTML, DOCX, PPTX)
 │   ├── scout/                         # اكتشاف القنوات وفحص البريد عبر SMTP
-│   ├── playwright/                    # اختبارات التحقق البصري للمتصفح
 │   ├── discover_prospects.py          # محرك الاكتشاف الموحد بلغة بايثون
 │   ├── prospect_pipeline.py           # إدارة حالة ومنع تكرار العملاء
+│   ├── merge_prospects_master.py      # دمج وإزالة تكرار ملفات العملاء بشكل عام
 │   └── export_crm.py                  # تصدير متزامن لأنظمة CRM
 ├── web/
 │   └── app.py                         # لوحة التحكم المحلية (FastAPI + Uvicorn)
@@ -210,6 +214,6 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.13.1` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.14.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

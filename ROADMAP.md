@@ -6,6 +6,12 @@
 
 ## الإصدارات
 
+### v0.14.0 · تعميم القطاعات، حزمة الاختبارات الآلية، وحماية المستودع [مكتمل]
+
+- [x] تطهير `tools/playwright/` وعناوين IP من سجل Git وإصلاح جميع الروابط النسبية المكسورة.
+- [x] إصلاح تهيئة قاعدة البيانات في [`web/app.py`](web/app.py) وإضافة [`config/vertical_preset.yaml`](config/vertical_preset.yaml) وإصلاح [`merge_prospects_master.py`](tools/merge_prospects_master.py) و[`export_crm.py`](tools/export_crm.py).
+- [x] إضافة [`tests/test_core.py`](tests/test_core.py)، ترقية [`ci-security.yml`](.github/workflows/ci-security.yml)، وتفعيل حماية فرع `main` وتنبيهات الثغرات.
+
 ### v0.13.1 · إسناد المشروعات والمكتبات المفتوحة المصدر [مكتمل]
 
 - [x] إضافة قسم المشاريع والمصادر المعتمدة في [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`NOTICE`](NOTICE) (`Qahera UI Kit` و`TidyFactor` و`TidyFactor/Marketing` وتكاملات المنظومة).
@@ -76,22 +82,22 @@
 
 ### v0.9.0 · أتمتة النماذج [مكتمل]
 
-- [x] بناء محرك أتمتة المتصفح وتعبئة النماذج [`tools/portal_form_filler.py`](tools/portal_form_filler.py).
+- [x] بناء محرك أتمتة المتصفح وتعبئة النماذج ``tools/portal_form_filler.py``.
 - [x] تطبيق مطابقة الحقول الاستدلالية العربية والإنجليزية لحزم التأهيل المسبق.
-- [x] دعم نمط المساعد الآمن وتوليد التقرير التوثيقي [`data/reports/portal_filling_execution_report.md`](data/reports/portal_filling_execution_report.md).
+- [x] دعم نمط المساعد الآمن وتوليد التقرير التوثيقي ``data/reports/portal_filling_execution_report.md``.
 
 ### v0.8.1 · تقرير ومتابعة التأهيل [مكتمل]
 
-- [x] إضافة وضع المعالجة والمتابعة اللحظية `--run-all` بمحرك [`tools/vendor_portal_automator.py`](tools/vendor_portal_automator.py).
-- [x] توليد حزم التعبئة الجاهزة لكافة الـ 110 بوابات في مجلد [`data/prospects/portals/payloads/`](data/prospects/portals/payloads/).
-- [x] توليد وتصدير التقرير التنفيذي الموثق [`data/reports/vendor_portals_execution_report.md`](data/reports/vendor_portals_execution_report.md).
+- [x] إضافة وضع المعالجة والمتابعة اللحظية `--run-all` بمحرك ``tools/vendor_portal_automator.py``.
+- [x] توليد حزم التعبئة الجاهزة لكافة الـ 110 بوابات في مجلد ``data/prospects/portals/payloads/``.
+- [x] توليد وتصدير التقرير التنفيذي الموثق ``data/reports/vendor_portals_execution_report.md``.
 
 ### v0.8.0 · أتمتة التأهيل [مكتمل]
 
-- [x] إعداد ملف التأهيل المسبق ومواصفات المصنع [`data/vendor_profile/company_dossier.json`](data/vendor_profile/company_dossier.json).
-- [x] تطوير محرك أتمتة البوابات وتوليد حزم التعبئة [`tools/vendor_portal_automator.py`](tools/vendor_portal_automator.py).
+- [x] إعداد ملف التأهيل المسبق ومواصفات المصنع ``data/vendor_profile/company_dossier.json``.
+- [x] تطوير محرك أتمتة البوابات وتوليد حزم التعبئة ``tools/vendor_portal_automator.py``.
 - [x] حصر وتصنيف 110 بوابات موردين خليجية معتمدة عبر السعودية والإمارات والكويت.
-- [x] تصدير سجل البوابات الموحد ومصفوفة الحقول التلقائية في [`data/prospects/portals/`](data/prospects/portals).
+- [x] تصدير سجل البوابات الموحد ومصفوفة الحقول التلقائية في ``data/prospects/portals/``.
 
 ### v0.7.0 · توحيد الاكتشاف [مكتمل]
 

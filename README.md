@@ -1,11 +1,11 @@
 <div align="center">
 
-# Agent-Marketer `v0.13.1`
+# Agent-Marketer `v0.14.0`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 
 **Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
 
-[![Version](https://img.shields.io/badge/Version-v0.13.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.14.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -96,22 +96,26 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # Open-source contribution guidelines
 ├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & secret safety
 ├── agent.md                           # Master routing matrix & governance rules
-├── VERSION                            # Authoritative SemVer version (0.13.0)
+├── VERSION                            # Authoritative SemVer version (0.14.0)
 ├── CHANGELOG.md                       # Semantic release history
 ├── ROADMAP.md                         # Project milestones & release tracking
 ├── status.md                          # Operational status snapshot
 ├── requirements.txt                   # Root Python dependencies (WebUI, crawl4ai, doc-craft, scout)
 ├── .env.example                       # Environment variables template (no secrets)
-├── .github/                           # CI secret hygiene, Dependabot, CODEOWNERS & templates
+├── config/
+│   └── vertical_preset.yaml           # Configurable markets & B2B vertical presets
+├── .github/                           # CI secret/link/IP hygiene, Dependabot, CODEOWNERS & templates
 ├── .agents/
 │   └── skills/                        # Domain playbooks (google/meta ads, tidyfactor-marketing, scout)
+├── tests/
+│   └── test_core.py                   # Automated pytest verification suite
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml, gaql_library.yaml & qahera_report_template.html
 │   ├── doc-craft/                     # Multi-format PDF, HTML, DOCX & PPTX engine
 │   ├── scout/                         # Social channel & SMTP email verification
-│   ├── playwright/                    # Visual verification & browser test suite
 │   ├── discover_prospects.py          # Unified Camoufox / Playwright / DDG discovery
 │   ├── prospect_pipeline.py           # SQLite-backed prospect state & dedup pipeline
+│   ├── merge_prospects_master.py      # Generic multi-CSV deduplicator & Excel merger
 │   └── export_crm.py                  # HubSpot, Zoho, Salesforce & Google Contacts exporter
 ├── web/
 │   └── app.py                         # Local FastAPI + Uvicorn discovery dashboard
@@ -206,6 +210,6 @@ Open `http://127.0.0.1:8000` in your browser.
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.13.1` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.14.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

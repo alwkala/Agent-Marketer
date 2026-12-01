@@ -26,12 +26,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install YAML parser
-        run: python -m pip install --quiet pyyaml
+      - name: Install core test dependencies
+        run: python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx
 
-      - name: Check secrets, PII guardrails, and link hygiene
+      - name: Check secrets, broken links, IPs, and schemas
         run: |
           python - << 'EOF'
+          import ipaddress
           import json
           import re
           import subprocess
@@ -47,6 +48,8 @@ jobs:
               ("private_key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
               ("md_file_link", re.compile(r"\]\(file:///")),
           ]
+          md_link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          ipv4_re = re.compile(r"(?<![.\d/])(\d{1,3}(?:\.\d{1,3}){3})(?![.\d])")
 
           for rel in tracked:
               p = Path(rel)
@@ -58,17 +61,35 @@ jobs:
               for label, pat in secret_patterns:
                   if pat.search(txt):
                       raise SystemExit(f"Security/hygiene violation ({label}) in {rel}")
+              if rel.endswith(".md"):
+                  for target in md_link_re.findall(txt):
+                      t = target.split("#")[0].strip()
+                      if not t or t.startswith(("http://", "https://", "mailto:", "#")):
+                          continue
+                      if not (p.parent / t).exists() and not Path(t).exists():
+                          raise SystemExit(f"Broken relative Markdown link in {rel}: {target}")
+              if not rel.endswith((".lock", ".svg")) and "stealth.py" not in rel:
+                  for candidate in ipv4_re.findall(txt):
+                      try:
+                          ip = ipaddress.ip_address(candidate)
+                      except ValueError:
+                          continue
+                      if ip.is_global and not candidate.endswith(".0.0.0") and not str(ip).startswith(("192.0.2.", "198.51.100.", "203.0.113.", "1.2.3.", "8.8.")):
+                          raise SystemExit(f"Unexpected public IPv4 {ip} in {rel}")
               if rel.endswith(".json"):
                   json.loads(txt)
               elif rel.endswith((".yml", ".yaml")):
                   yaml.safe_load(txt)
 
           version = Path("VERSION").read_text(encoding="utf-8").strip()
-          for meta in ("CHANGELOG.md", "ROADMAP.md", "status.md"):
+          for meta in ("CHANGELOG.md", "ROADMAP.md", "status.md", "README.md", "README.ar.md"):
               if version not in Path(meta).read_text(encoding="utf-8"):
                   raise SystemExit(f"Version {version} missing from {meta}")
-          print(f"Hygiene & schema checks passed for {len(tracked)} tracked files (v{version})")
+          print(f"Hygiene, link, IP, & schema checks passed for {len(tracked)} files (v{version})")
           EOF
+
+      - name: Run pytest suite
+        run: pytest -q tests/
 
       - name: Compile Python sources
         run: python -m compileall -q web tools

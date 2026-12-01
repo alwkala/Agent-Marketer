@@ -4,6 +4,20 @@
 
 ---
 
+## [0.14.0] - 2026-12-01
+
+### تعميم الإعدادات، إصلاح تهيئة القاعدة، ترقية فحوصات CI وحزمة الاختبارات (`pytest`)
+
+- **إزالة مخلفات الاختبار غير المرتبطة وتطهير التاريخ:** إزالة مجلد `tools/playwright/` وما يحتويه من عناوين IP وبقايا مشاريع أخرى من تاريخ Git عبر `git filter-repo`، وإصلاح `39` رابطاً نسبياً معطوباً وعلامات الحجب في التوثيق التاريخي.
+- **إصلاح بدء تشغيل [`web/app.py`](web/app.py) وتعميم الأدوات:**
+  - تحديث `ensure_db()` لإنشاء كامل جداول `prospects` و`runs` و`search_log` و`jobs` و`ui_notes` عند أول تشغيل على أي استنساخ جديد مع دعم [`config/vertical_preset.yaml`](config/vertical_preset.yaml) لتخصيص القطاعات والأسواق.
+  - إعادة بناء [`tools/merge_prospects_master.py`](tools/merge_prospects_master.py) كمدمج عام خالٍ من الاستيرادات المحذوفة، وتعميم [`tools/export_crm.py`](tools/export_crm.py) عبر معاملات CLI مرنة.
+- **تحديث المهارات والترخيص والاختبارات الآلية:**
+  - تحديث [`market-research`](.agents/skills/market-research/SKILL.md) و[`prospect-list-builder`](.agents/skills/prospect-list-builder/SKILL.md) لاستخدام حزم `requirements.txt`، وإضافة إسناد `Apache-2.0` الصريح في [`NOTICE`](NOTICE).
+  - إضافة حزمة اختبارات [`tests/test_core.py`](tests/test_core.py) وتوسيع [`ci-security.yml`](.github/workflows/ci-security.yml) لفحص الروابط المكسورة وعناوين IPv4 وتشغيل `pytest`.
+
+---
+
 ## [0.13.1] - 2026-12-01
 
 ### إضافة إسناد المشروعات والمصادر المعتمدة (`Qahera UI Kit` و`TidyFactor`)
@@ -94,8 +108,8 @@
 - **تحديث مهارة [`.agents/skills/google-ads-performance/SKILL.md`](.agents/skills/google-ads-performance/SKILL.md):**
   - إلزام مخرجات تدقيق الأداء بتوليد ملفات `HTML` تنفيذية مطابقة للمعيار `QAHERA-PRINT-001` بجانب تقارير Markdown.
 - **توليد التقارير التنفيذية الجديدة:**
-  - تقرير تدقيق حساب ميتا وخطة ديسمبر 2026 (`data/reports/meta_ads/REDACTED_META_ADS_ID_2026-09-02_to_2026-11-30_audit_and_dec2026_plan.html`).
-  - مخطط حملة Google Ads للخليج وليبيا (`data/reports/google_ads/example-client_gcc_libya_campaign_blueprint.html` + `example-client_gcc_libya_search_editor_import.csv`).
+  - تقرير تدقيق حساب ميتا وخطة ديسمبر 2026 (`data/reports/meta_ads/meta_ads/<account_id>_audit_and_plan.html`).
+  - مخطط حملة Google Ads للخليج وليبيا (`data/reports/google_ads/google_ads/<client>_campaign_blueprint.html` + `google_ads/<client>_editor_import.csv`).
 
 ---
 
@@ -154,7 +168,7 @@
   - تطبيق التمييز البصري للحقول المعبأة تلقائياً بإطار أخضر داكن وخلفية عاجية للمعاينة الواضحة.
 - **إضافة وضع الانتظار التفاعلي والنموذج التجريبي:**
   - إيقاف الإغلاق المفاجئ للمتصفح عبر مؤشر انتظار تفاعلي يتيح للمستخدم مراجعة الحقول والضغط على زر المتابعة في الطرفية.
-  - توفير النموذج التجريبي المعياري المعتمد [`demo_supplier_form.html`](data/prospects/portals/demo_supplier_form.html) عبر الأمر `--demo` لاختبار دقة التعبئة الفورية.
+  - توفير النموذج التجريبي المعياري المعتمد ``demo_supplier_form.html`` عبر الأمر `--demo` لاختبار دقة التعبئة الفورية.
 
 ---
 
@@ -168,8 +182,8 @@
   - دعم النمط المرئي (`--headed`) والنمط الخفي (`--headless`) ومحركي Camoufox و Playwright.
   - تطبيق بروتوكول المساعد الآمن (Human-in-the-Loop) للتعبئة الذكية دون الإرسال غير المعتمد.
 - **توليد التقارير التشغيلية المباشرة:**
-  - حفظ السجل الهيكلي لنتائج التعبئة في [`data/prospects/portals/form_fill_results.json`](data/prospects/portals/form_fill_results.json).
-  - تصدير التقرير التنفيذي لنتائج التعبئة في [`data/reports/portal_filling_execution_report.md`](data/reports/portal_filling_execution_report.md).
+  - حفظ السجل الهيكلي لنتائج التعبئة في ``data/prospects/portals/form_fill_results.json``.
+  - تصدير التقرير التنفيذي لنتائج التعبئة في ``data/reports/portal_filling_execution_report.md``.
 
 ---
 
@@ -179,9 +193,9 @@
 
 - **إضافة وضع التشغيل الكامل والتتبع اللحظي (`--run-all`):**
   - دعم مؤشر التقدم الحي في الطرفية عبر عداد تفاعلي لعمليات تجهيز حزم الـ 110 بوابات.
-  - توليد وتصدير حزم التعبئة التلقائية (Payloads) لكافة البوابات المحصورة في [`data/prospects/portals/payloads/`](data/prospects/portals/payloads/).
+  - توليد وتصدير حزم التعبئة التلقائية (Payloads) لكافة البوابات المحصورة في ``data/prospects/portals/payloads/``.
 - **توليد التقرير التنفيذي لإنجاز بوابات الموردين:**
-  - بناء دالة توليد التقرير التوثيقي التلقائي في [`data/reports/vendor_portals_execution_report.md`](data/reports/vendor_portals_execution_report.md).
+  - بناء دالة توليد التقرير التوثيقي التلقائي في ``data/reports/vendor_portals_execution_report.md``.
   - توثيق جداول التوزيع الجغرافي، أنماط البوابات، وروابط التقديم المباشرة لحزم الشركات الـ 110.
 
 ---
@@ -197,7 +211,7 @@
   - حصر وتصنيف 110 جهات وشركات تمتلك بوابات تأهيل إلكترونية (57 السعودية، 35 الإمارات، 18 الكويت).
   - تصنيف أنماط البوابات إلى: بوابات أنظمة المنشآت (Corporate ERP)، البوابات الحكومية (Government Gateways)، نماذج التأهيل المسبق، ومكاتب المشتريات المباشرة.
   - بناء آلية التوليد الآلي لحزم البيانات المعبأة (Auto-fill Payloads) لربط حقول النماذج بملف المصنع تلقائياً.
-  - تصدير سجل البوابات الموحد في صيغتي CSV و JSON داخل [`data/prospects/portals/`](data/prospects/portals).
+  - تصدير سجل البوابات الموحد في صيغتي CSV و JSON داخل ``data/prospects/portals/``.
 
 ---
 
@@ -233,13 +247,13 @@
     - **دولة الكويت:** 56 جهة (حصة 20.3% من الإجمالي، +19 جهة جديدة).
   - توزيع القطاعات الوظيفية: 109 شركات مقاولات، 52 بيتاً استشارياً هندسياً ومعمارياً، 84 جمعية ومؤسسة وقفية ولجنة مساجد، 31 جهة حكومية وتطوير عقاري وضيافة.
   - مزامنة كافة ملفات العمل:
-    - [`all-gcc-master-prospects-2026.csv`](data/prospects/General/all-gcc-master-prospects-2026.csv) و [`all-gcc-master-prospects-2026.xlsx`](data/prospects/General/all-gcc-master-prospects-2026.xlsx) (276 جهة).
+    - ``all-gcc-master-prospects-2026.csv`` و ``all-gcc-master-prospects-2026.xlsx`` (276 جهة).
     - دفاتر الدول المنفصلة (KSA: 137، UAE: 83، Kuwait: 56).
     - حزمة التصدير لأنظمة إدارة علاقات العملاء (CRM): HubSpot و Zoho و Salesforce و Google Contacts.
 - **إعادة توليد وتحديث حزمة المخرجات التجارية (`GCC_Mosque_Lighting_Commercial`):**
-  - تحديث التقرير التفاعلي [`GCC_Mosque_Lighting_Consolidated_Master_Report.html`](data/reports/GCC_Mosque_Lighting_Commercial/GCC_Mosque_Lighting_Consolidated_Master_Report.html) مع تحديث بطاقات المؤشرات (KPIs) وأزرار التنقل السريع.
-  - إعادة تصدير التقرير المطبوع عالي الدقة [`GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`](data/reports/GCC_Mosque_Lighting_Commercial/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf) بحجم 2.30 ميجابايت.
-  - تحديث العرض التقديمي التنفيذي [`GCC_Mosque_Lighting_Commercial_Deck.pptx`](data/reports/GCC_Mosque_Lighting_Commercial/GCC_Mosque_Lighting_Commercial_Deck.pptx) لمطابقة إحصائيات الـ 276 جهة ومستهدفات المبيعات المحدثة.
+  - تحديث التقرير التفاعلي ``GCC_Mosque_Lighting_Consolidated_Master_Report.html`` مع تحديث بطاقات المؤشرات (KPIs) وأزرار التنقل السريع.
+  - إعادة تصدير التقرير المطبوع عالي الدقة ``GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`` بحجم 2.30 ميجابايت.
+  - تحديث العرض التقديمي التنفيذي ``GCC_Mosque_Lighting_Commercial_Deck.pptx`` لمطابقة إحصائيات الـ 276 جهة ومستهدفات المبيعات المحدثة.
 
 ---
 
@@ -247,7 +261,7 @@
 
 ### ترقية العرض التقديمي التجاري وملحق الضيافة التراثية وتوحيد مسارات التقارير
 
-- **ترقية العرض التقديمي التنفيذي [`GCC_Mosque_Lighting_Commercial_Deck.pptx`](data/reports/GCC_Mosque_Lighting_Commercial/GCC_Mosque_Lighting_Commercial_Deck.pptx):**
+- **ترقية العرض التقديمي التنفيذي ``GCC_Mosque_Lighting_Commercial_Deck.pptx``:**
   - مطابقة العرض بالكامل بنسبة 100% مع قاعدة البيانات الموحدة الحالية (202 جهة معتمدة: 103 السعودية، 62 الإمارات، 37 الكويت).
   - توسيع الشرائح إلى 7 شرائح تنفيذية ذات نسبة أبعاد 16:9 بنمط داكن احترافي (Obsidian Theme).
   - تضمين شريحة مستقلة لأهم 8 فرص استراتيجية حية مفتوحة التوريد لموسم 2026/2027.
@@ -259,7 +273,7 @@
   - حصر وتوثيق 8 مشاريع ومعالم ضيافة كبرى ذات طلب مباشر على الثريات التراثية والإسلامية المصنعة بمصر (فنادق جدة التاريخية، فندق وادي صفار التراثي بالدرعية، بوابة الدرعية، رؤى المدينة، جبل عمر، وكالات Orsini SPI و IHG Brands، وسلسلة فنادق شذا).
   - إضافة زر تنقل سريع مخصص في الشريط العلوي (`الضيافة التراثية`) ملتزم بقاعدة الكلمتين.
 - **توحيد مسار توليد ونشر التقارير:**
-  - تحديث المسار الافتراضي لأدوات التوليد ليتم الحفظ والنشر التلقائي داخل المجلد التجاري الموحد [`data/reports/GCC_Mosque_Lighting_Commercial/`](data/reports/GCC_Mosque_Lighting_Commercial).
+  - تحديث المسار الافتراضي لأدوات التوليد ليتم الحفظ والنشر التلقائي داخل المجلد التجاري الموحد ``data/reports/GCC_Mosque_Lighting_Commercial/``.
   - إعادة توليد ونشر نسختي الـ HTML والـ PDF الرسميتين بحجم متكامل وخلو تام من أي إيموجي (Zero Emojis 100%).
 
 ---
@@ -292,7 +306,7 @@
 - **تطبيق قواعد الإيجاز الصارم (1 إلى 2 كلمة) وخلو تام من الإيموجي:**
   - إعادة صياغة أشرطة التنقل السريع لتلتزم بحرفية تامة بقاعدة الكلمة إلى كلمتين.
   - خلو التقرير البرمجي والملفات المصدرة بنسبة 100% من أي رموز تعبيرية.
-- إعادة توليد ونشر نسختي الـ HTML والـ PDF الرسميتين في [`data/reports/`](data/reports/).
+- إعادة توليد ونشر نسختي الـ HTML والـ PDF الرسميتين في ``data/reports/``.
 
 ---
 
@@ -308,13 +322,13 @@
     - **دولة الإمارات العربية المتحدة:** 62 جهة (حصة 30.7%).
     - **دولة الكويت:** 37 جهة (حصة 18.3%).
 - **مزامنة ملفات البيانات المركزية والإقليمية:**
-  - تحديث وحفظ [`data/prospects/General/all-gcc-master-prospects-2026.csv`](data/prospects/General/all-gcc-master-prospects-2026.csv) ومصنف Excel ليحتويا على 202 جهة وفق المخطط القياسي ذي الـ 21 حقلاً.
+  - تحديث وحفظ ``data/prospects/General/all-gcc-master-prospects-2026.csv`` ومصنف Excel ليحتويا على 202 جهة وفق المخطط القياسي ذي الـ 21 حقلاً.
   - مزامنة وتحديث ملفات ومصنفات الدول المستقلة (`ksa-master`, `uae-master`, `kuwait-master`).
 - **تحديث منصات إدارة علاقات العملاء (CRM Exporter):**
   - إعادة تشغيل `tools/export_crm.py` وتحديث 5 ملفات استيراد فورية تغطي 202 جهة لكل من: HubSpot (Companies & Contacts)، Zoho CRM (Leads)، Salesforce (Leads)، و Google Contacts.
 - **تحديث وتنسيق التقرير التنفيذي المجمع HTML و PDF:**
   - تحديث بطاقات المؤشرات (KPI Tiles) وأزرار التنقل السريع لتعكس الأرقام الدقيقة والنسب المئوية المحسوبة المتطابقة (202 جهة، 103 السعودية، 62 الإمارات، 37 الكويت).
-  - إعادة توليد ملف [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html) وتصدير نسخة الـ PDF الرسمية المحدثة [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf) خالية تماماً من الرموز التعبيرية (Zero Emojis 100%).
+  - إعادة توليد ملف ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`` وتصدير نسخة الـ PDF الرسمية المحدثة ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`` خالية تماماً من الرموز التعبيرية (Zero Emojis 100%).
 
 ---
 
@@ -322,7 +336,7 @@
 
 ### دمج الاستخبارات الاستراتيجية ومسارات الدخول في التقرير المجمع
 
-- **إثراء التقرير المجمع التنفيذي [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html):**
+- **إثراء التقرير المجمع التنفيذي ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html``:**
   - **قائمة أفضل 5 جهات ذات الأولوية القصوى:** إضافة بطاقات مميزة للكيانات الخمس الأعلى جاهزية للتعاقد (شركة القطر، شركة الأفق، جمعية عمارة المساجد بالسليل، شركة العودة، مايلز لمقاولات البناء) موضحاً نطاق العمل ونوافذ الشراء المفتوحة.
   - **تحليل مسارات الدخول والاعتماد الفني:** تفصيل اشتراطات الدخول لمنصة «إحسان» و«اعتماد» وهيئات المقاولين والمهندسين بالسعودية، وجهاز «CAPT» ومناقصات الأوقاف بالكويت، ومبادرة «منابر» (IACAD) بدبي.
   - **جدول العملاء المحتملين عالي التأثير (36 جهة محققة بالأدلة):** إدراج مصفوفة الـ 36 جهة (SA-01 إلى SA-15، KW-01 إلى KW-10، AE-01 إلى AE-11) متضمنة درجات الملاءمة (0-5)، الرتب (A/B/C)، قنوات الاتصال، والخطاف البيعي، ومبررات الاستهداف الموثقة بالروابط.
@@ -331,7 +345,7 @@
   - **التقويم التجاري ومواسم التوريد الخليجية:** حصر 6 نوافذ توريد رئيسية (موسم رمضان 2027، موسم الحج، مناقصات الأوقاف، معارض Big 5 ومعارض الضيافة بدبي).
   - **تحليل الافتراضات وفجوات السوق وسجل الاستعلامات:** توثيق 16 استعلام بحث ومخرجاتها الميدانية.
 - **تحديث نسخة الطباعة A4 والـ PDF التنفيذي:**
-  - تصدير نسخة PDF المحدثة [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf) بحجم 29 صفحة A4 دقيقة خالية تماماً من الرموز التعبيرية (Zero Emojis 100%).
+  - تصدير نسخة PDF المحدثة ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`` بحجم 29 صفحة A4 دقيقة خالية تماماً من الرموز التعبيرية (Zero Emojis 100%).
 - تحديث وثائق الإصدار وخارطة الطريق وحالة المنظومة التشغيلية.
 
 ---
@@ -359,7 +373,7 @@
 
 ### التقرير المجمع والمصنف للطباعة A4 (Consolidated Print-Ready Report & Engine Audit)
 
-- تطوير وتدقيق شامل لمحرك إعداد التقارير المجمعة [`tools/generate_consolidated_report.py`](tools/generate_consolidated_report.py).
+- تطوير وتدقيق شامل لمحرك إعداد التقارير المجمعة ``tools/generate_consolidated_report.py``.
 - **معالجة الثغرات والتسريبات (Audit & Gap Fixes):**
   - **استعادة الفئات المحذوفة:** معالجة إسقاط مقاولي التشطيبات والإنارة التخصصية (Amer Decor بالسعودية و Al Futtaim بالإمارات) وإضافتهما ضمن قسمي 1.5 و 2.5 المستقلين.
   - **تطهير الرموز التعبيرية 100%:** بناء دالة `strip_emojis` لتطهير نصوص النبذة المستخرجة من شبكات التواصل وحذف كافة الرموز التعبيرية والرموز الغريبة بنسبة خلو 100%.
@@ -371,7 +385,7 @@
   - إضافة شريط بحث وتصفية فوري بالمتصفح مع إخفائه التلقائي عند الطباعة (`@media print`).
   - إضافة أزرار تنقل سريع (Pills) بين الأقسام والدول.
   - دعم وسائط سطر الأوامر عبر `argparse` لتحديد مسارات الإدخال والتصدير وعلم `--no-pdf`.
-- تصدير النسخة المحدثة إلى [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html) و [`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf) (23 صفحة A4 دقيقة).
+- تصدير النسخة المحدثة إلى ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`` و ``data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.pdf`` (23 صفحة A4 دقيقة).
 
 ---
 
@@ -428,7 +442,7 @@
   - **المملكة العربية السعودية (165 جهة):** توسعة استراتيجية شاملة شملت 85 شركة مقاولات كبرى في الرياض ومكة والمدينة والشرقية وعسير والقصيم وحائل وتبوك، 22 مكتباً استشارياً عالمياً ومحلياً، 46 وقفاً عائلياً ومؤسسة خيرية مانحة (أفرع جمعية عمارة المساجد، تعظيم، إدامة، مساجد الطرق، أوقاف الراجحي، السبيعي، العليان، المهيدب، الحبيب)، و12 جهة حكومية وهيئة تطويرية (روشن، كدانة، بوابة الدرعية، البحر الأحمر، فروع وزارة الشؤون الإسلامية).
   - **دولة الكويت (95 جهة):** التزام كامل بالتوجيه بحصر الاستهداف في **جمعيات وإدارات ولجان المساجد**؛ شملت إدارات مساجد المحافظات الست التابعة لوزارة الأوقاف (العاصمة، حولي، الفروانية، الأحمدي، مبارك الكبير، الجهراء)، قطاع الشؤون الفنية، مراقبة الصيانة الجذرية، 46 لجنة بناء ورعاية مساجد ومبرات عائلية متخصصة (لجان جمعية إحياء التراث، نماء الخيرية، الهيئة الخيرية الإسلامية العالمية، مبرات العوضي والساير والخرافي ومعرفي)، بالإضافة إلى 25 مقاولاً معتمداً للجان و 12 مكتباً استشارياً مصمماً لنماذج المساجد.
   - **الإمارات العربية المتحدة (90 جهة):** تغطية الإمارات السبع شملت 40 شركة مقاولات متخصصة، 24 مكتباً استشارياً (مكاتب الطراز الأندلسي والتراثي وشارل بارد ودروان)، 16 وقفاً ومؤسسة خيرية (مؤسسة المكتوم، خليفة بن زايد، بيت الخير، الشارقة الخيرية)، و 10 إدارات وهيئات أوقاف (دائرة الشؤون الإسلامية بالشارقة، IACAD دبي، وفروع الهيئة الاتحادية في رأس الخيمة والفجيرة وعجمان وأم القيوين).
-- تطوير مولدات البيانات الدفعية [`tools/generate_batch2_prospects.py`](tools/generate_batch2_prospects.py) و [`tools/generate_batch3_prospects.py`](tools/generate_batch3_prospects.py).
+- تطوير مولدات البيانات الدفعية ``tools/generate_batch2_prospects.py`` و ``tools/generate_batch3_prospects.py``.
 - إعادة بناء وتحديث كافة المصنفات الـ 24 المعتمدة في `data/prospects/ksa/` و `data/prospects/uae/` و `data/prospects/kuwait/` وملفات الأرشيف الموحد في `data/prospects/General/` بـ 350 سجلاً مكتملاً للحقول العشرين.
 - إنشاء وتحديث وثيقة الحالة التشغيلية المركزية [`status.md`](status.md).
 
@@ -439,9 +453,9 @@
 ### إصلاحات العروض ومسارات الاستيراد (Deck Generator & Import Resolution)
 
 - حل تنبيهات فاحص الأنماط لتبعيات `doc_craft` عبر تكوين `.vscode/settings.json` بإضافة `extraPaths` لحزم الأدوات المحلية.
-- إضافة وسوم الحماية `# type: ignore` على استيرادات `doc_craft` في [`tools/generate_executive_deck.py`](tools/generate_executive_deck.py).
+- إضافة وسوم الحماية `# type: ignore` على استيرادات `doc_craft` في ``tools/generate_executive_deck.py``.
 - إصلاح خطأ `TypeError` في استدعاء `draw_card` عبر بناء دالة حاوية `draw_content_card` لإنشاء البطاقات التنفيذية وتنسيق النصوص والقوائم داخل شرائح PowerPoint.
-- نجاح إعادة توليد ملف العرض التقديمي التجاري الشامل [`data/reports/GCC_Mosque_Lighting_Commercial_Deck.pptx`](data/reports/GCC_Mosque_Lighting_Commercial_Deck.pptx).
+- نجاح إعادة توليد ملف العرض التقديمي التجاري الشامل ``data/reports/GCC_Mosque_Lighting_Commercial_Deck.pptx``.
 
 ---
 
@@ -482,7 +496,7 @@
     - الأوقاف والجمعيات: `kwt-mosque-endowments-2026.xlsx` & `csv` (5 جهات).
     - الهيئات والجهات الحكومية: `kwt-mosque-government-2026.xlsx` & `csv` (جهتان).
 - تزويد كل مصنف بـ 6 أوراق عمل تحليلية تخصصية (README مع استراتيجية الفئة، جدول البيانات بالحقول العشرين، مسارات الدخول، القنوات، التقويم الموسمي، وسجل البحث).
-- إضافة سكربت التوليد الفئوي [tools/generate_category_prospects.py](tools/generate_category_prospects.py).
+- إضافة سكربت التوليد الفئوي `tools/generate_category_prospects.py`.
 
 ---
 
@@ -493,7 +507,7 @@
 - توسيع نطاق استخبارات السوق ليشمل أسواق السعودية (60 جهة)، الإمارات (35 جهة)، والكويت (25 جهة) بإجمالي 120 جهة مؤهلة.
 - فصل وتوليد مصنفات مستقلة مخصصة لكل دولة على حدة (Excel و CSV).
 - اعتماد هيكل بيانات موحد يتضمن 20 حقلاً شاملاً لجهات الاتصال، حسابات المنصات، سابقة أعمال المساجد، وسلطة اتخاذ القرار.
-- إضافة سكربت التوليد المنفصل للدول [tools/generate_country_prospects.py](tools/generate_country_prospects.py).
+- إضافة سكربت التوليد المنفصل للدول `tools/generate_country_prospects.py`.
 
 ---
 
@@ -502,7 +516,7 @@
 ### البيانات والتوليد
 
 - توليد قاعدة بيانات استهداف مقاولي المساجد والأوقاف في السعودية (50 جهة مؤهلة) في `data/prospects/` بصيغتي Excel و CSV.
-- إنشاء سكربت التوليد المخصص [tools/generate_prospect_workbook.py](tools/generate_prospect_workbook.py).
+- إنشاء سكربت التوليد المخصص `tools/generate_prospect_workbook.py`.
 
 ---
 

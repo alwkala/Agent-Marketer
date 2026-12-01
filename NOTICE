@@ -12,7 +12,10 @@ without prior written consent.
 
 Upstream & Component Acknowledgments:
 - Qahera UI Kit (https://github.com/alwkala/Qahera-UI-Kit) — Executive A4 visual & RTL design system.
-- TidyFactor & TidyFactor Marketing (https://github.com/TidyFactor, https://github.com/TidyFactor/Marketing) — Marketing intelligence skills & repository governance frameworks.
+- TidyFactor & TidyFactor Marketing (https://github.com/TidyFactor, https://github.com/TidyFactor/Marketing) — Marketing intelligence skills (.agents/skills/tidyfactor-marketing/, Apache License 2.0) & repository governance frameworks.
 - doc-craft (tools/doc-craft, MIT License) — Multi-format document generation engine.
 - googleads/google-ads-mcp (https://github.com/googleads/google-ads-mcp) — Official Google Ads MCP integration.
-- kiryano/Scout (https://github.com/kiryano/Scout), Crawl4AI, and ScrapeGraphAI — Discovery, verification, and crawling ecosystem dependencies.
+- kiryano/Scout (https://github.com/kiryano/Scout, MIT License), Crawl4AI (Apache-2.0), and ScrapeGraphAI (MIT) — Discovery, verification, and crawling ecosystem dependencies.
+
+Third-Party License Note (Apache-2.0 / MIT):
+Portions of `.agents/skills/tidyfactor-marketing/` are distributed under the Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0), and portions of `tools/doc-craft/` and `tools/scout/` are distributed under the MIT License; all original Agent-Marketer code and integrated distribution are governed by AGPL-3.0 (LICENSE) or COMMERCIAL_LICENSE.md.

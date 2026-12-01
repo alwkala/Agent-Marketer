@@ -1,8 +1,16 @@
 # تقرير الحالة التشغيلية للمنظومة
 
 **تاريخ آخر تحديث:** 2026-12-01  
-**الإصدار الحالي:** v0.13.1  
+**الإصدار الحالي:** v0.14.0  
 **طبيعة المنظومة:** وكيل استخبارات تسويقية وبناء قوائم استهداف B2B وتسويق الأداء عبر Google Ads و Meta Ads (`Open-Core AGPL-3.0`).
+
+---
+
+## 0.9 إصلاحات التدقيق الشامل، الاختبارات، وتعميم المنظومة (`v0.14.0`)
+
+- إزالة مخلفات وعناوين IP داخل `tools/playwright/` من كامل سجل Git، وإصلاح الروابط المعطوبة في التوثيق التاريخي.
+- إصلاح تهيئة الجداول في [`web/app.py`](web/app.py) ودعم [`config/vertical_preset.yaml`](config/vertical_preset.yaml)، وإصلاح [`merge_prospects_master.py`](tools/merge_prospects_master.py) و[`export_crm.py`](tools/export_crm.py).
+- إضافة [`tests/test_core.py`](tests/test_core.py) وتوسيع [`ci-security.yml`](.github/workflows/ci-security.yml) لفحص الروابط النسبية وعناوين IP وتشغيل `pytest`.
 
 ---
 
@@ -54,8 +62,8 @@
 ## 0.1 اعتماد معيار تقارير A4 التنفيذية (v0.10.1)
 
 - إضافة القالب المعياري [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html) وتحديث [`.agents/skills/google-ads-performance/SKILL.md`](.agents/skills/google-ads-performance/SKILL.md).
-- إصدار الدوسيه التنفيذي `A4 HTML` لحساب ميتا (`REDACTED_META_ADS_ID`) وخطة ديسمبر 2026 في `data/reports/meta_ads/`.
-- إصدار الدوسيه التنفيذي `A4 HTML` وملف استيراد `Google Ads Editor CSV` لحساب جوجل (`REDACTED_GOOGLE_ADS_ID`) في `data/reports/google_ads/`.
+- إصدار الدوسيه التنفيذي `A4 HTML` لحساب ميتا (محلي، مستبعد من المستودع العام) وخطة ديسمبر 2026 في `data/reports/meta_ads/`.
+- إصدار الدوسيه التنفيذي `A4 HTML` وملف استيراد `Google Ads Editor CSV` لحساب جوجل (محلي، مستبعد من المستودع العام) في `data/reports/google_ads/`.
 
 ---
 
@@ -83,7 +91,7 @@
 
 ## 2. ملخص تحديث الحزمة التجارية المتكاملة (Commercial Assets Synchronization)
 
-تم بنجاح تنفيذ خطة التحسينات الشاملة ومزامنة مجلد التقارير التجارية الموحد ([GCC_Mosque_Lighting_Commercial](data/reports/GCC_Mosque_Lighting_Commercial)):
+تم بنجاح تنفيذ خطة التحسينات الشاملة ومزامنة مجلد التقارير التجارية الموحد (GCC_Mosque_Lighting_Commercial (`data/reports/GCC_Mosque_Lighting_Commercial`)):
 - **العرض التقديمي التجاري (PPTX Deck):** إعادة توليد العرض كاملاً (7 شرائح بنمط 16:9 داكن) متطابقاً 100% مع قاعدة البيانات المعتمدة (202 جهة: 103 السعودية، 62 الإمارات، 37 الكويت)، وإدراج شريحة الـ 8 مشاريع الحية، ومسار وكالات تجهيز الفنادق FF&E، ومواعيد إغلاق يناير 2027.
 - **التقرير الرئيس المجمع (HTML + PDF):** إضافة القسم الاستراتيجي `0.8 محور الضيافة التراثية والمعالم الفاخرة`، وتحديث زر التنقل السريع (`الضيافة التراثية`)، وتوحيد مسار التصدير التلقائي.
 - **حوكمة البيانات والامتثال:** خلو تام وشامل من الإيموجي (Zero Emojis 100%)، والالتزام الصارم بقاعدة الكلمتين في القوائم والعناوين، ومنع المصطلحات المحظورة.
@@ -92,7 +100,7 @@
 
 ## 2. ملخص التحديث الاستراتيجي (Strategic Intelligence & Buying System)
 
-تم بنجاح استخلاص وتنفيذ مخرجات تقارير الوكلاء الباحثين الأربعة وتحديث التقرير المجمع الرئيسي ([GCC_Mosque_Lighting_Consolidated_Master_Report.html](data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html)):
+تم بنجاح استخلاص وتنفيذ مخرجات تقارير الوكلاء الباحثين الأربعة وتحديث التقرير المجمع الرئيسي (GCC_Mosque_Lighting_Consolidated_Master_Report.html (`data/reports/GCC_Mosque_Lighting_Consolidated_Master_Report.html`)):
 - **خريطة نظام الشراء:** تفصيل الأدوار الأربعة واعتماد تكتيك الحقن الهندسي المبكر لمواصفات الثريات بنماذج BIM/CAD في جداول الكميات.
 - **الفرص التنفيذية الرائدة (8 مشاريع حية):** تغطية أوقاف الراجحي، فنادق جدة التاريخية، مساجد مجتمعات إعمار بدبي، بناء 10 مساجد بالكويت، ومسجد حكومة الشارقة سعة 2,300 مصلٍ.
 - **مسارات الدخول (11 مساراً):** إضافة قنوات تجهيز الفنادق FF&E وسجل صندوق البنية التحتية وسجل الأشغال الكويتي.

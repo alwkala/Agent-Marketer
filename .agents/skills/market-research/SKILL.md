@@ -9,8 +9,8 @@ Dispatches market intelligence, competitive teardowns, pricing intelligence, and
 
 ## Tooling Matrix
 
-- **Web Crawling:** `tools/crawl4ai/crawler.py` (Clean markdown extraction).
-- **Entity & Price Extraction:** `tools/scrapegraphai/scraper.py` (Powered by local llama-cpp on port 8080).
+- **Web Crawling:** `crawl4ai` (`requirements.txt` Python API / `crwl` CLI for clean Markdown extraction).
+- **Entity & Price Extraction:** `scrapegraphai` (`requirements.txt`, powered by local `llama-cpp` on port `8080`).
 - **Channel Discovery:** `tools/scout/run_scout.py` (Public presence and platform tracking).
 - **Executive Output:** `tools/doc-craft/` (Generates formatted `.docx` reports and `.pptx` presentations).
 
@@ -18,13 +18,13 @@ Dispatches market intelligence, competitive teardowns, pricing intelligence, and
 
 ### 1. Competitor Teardown
 
-- Crawl target competitor domains with `tools/crawl4ai/crawler.py --url <URL> --analyze`.
+- Crawl target competitor domains with Python `crawl4ai` (`AsyncWebCrawler`) or `crwl <URL> -o markdown`.
 - Extract core value propositions, feature sets, target segments, and messaging angles.
 - Map strengths, weaknesses, and differentiation opportunities.
 
 ### 2. Pricing Intelligence
 
-- Run `tools/scrapegraphai/scraper.py --url <URL>/pricing --prompt "Extract all pricing plans, monthly/annual fees, and feature limits"`.
+- Run a `scrapegraphai` (`SmartScraperGraph`) extraction script against `<URL>/pricing` targeting `http://localhost:8080` (`llama-cpp`) to extract pricing plans, monthly/annual fees, and feature limits.
 - Store extracted structured JSON in `data/insights/`.
 - Build comparative pricing tables across direct competitors.
 

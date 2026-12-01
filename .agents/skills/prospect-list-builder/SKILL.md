@@ -11,7 +11,7 @@ Tooling scope:
 
 - Web search and fetch for research.
 - Scout CLI (`tools/scout/run_scout.py`) for multi-platform profile extraction and public business email enrichment.
-- Crawl4AI (`tools/crawl4ai/crawler.py`) for website content and evidence verification.
+- `crawl4ai` (`requirements.txt`) for website content and evidence verification.
 - Python (`openpyxl` / `csv`) to write workbooks to `data/prospects/`.
 
 ## 1. Read the brief
@@ -31,8 +31,8 @@ For each geography, find the entry routes: supplier pre-qualification lists, ten
 - Use web search in standard mode. Run separate searches per segment and country. For Arab markets search in Arabic and English. Start broad, then narrow with names and places.
 - For repeated discovery or lists above 40 rows, use the staging workflow in [prospect-pipeline](../prospect-pipeline/SKILL.md). Save raw search output before normalization; never treat a search snippet as final verification.
 - For Oman and Libya, include local variants such as جمعية، مؤسسة، وقف، مبرة، مسجد، عمارة المساجد، رعاية المساجد, plus English equivalents.
-- Use Playwright for public result pages and Scout for public social profiles. LinkedIn may require an existing authorized session; do not bypass login or CAPTCHA and record blocked sources.
-- Verify websites with `tools/crawl4ai/crawler.py --url <URL>` to inspect offerings and claims.
+- Use Playwright (`tools/discover_prospects.py`) for public result pages and Scout for public social profiles. LinkedIn may require an existing authorized session; do not bypass login or CAPTCHA and record blocked sources.
+- Verify websites with Python `crawl4ai` (`AsyncWebCrawler`) or `crwl <URL> -o markdown` to inspect offerings and claims.
 - For verified accounts with known official social profiles (LinkedIn, YouTube, Instagram, GitHub), enrich public organization channels using:
 
   ```bash

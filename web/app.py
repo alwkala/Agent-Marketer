@@ -9,10 +9,12 @@ import sys
 import threading
 import uuid
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import yaml
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -20,8 +22,10 @@ from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "prospects" / "prospect_pipeline.sqlite3"
+PRESET_PATH = ROOT / "config" / "vertical_preset.yaml"
 WEB = Path(__file__).resolve().parent
-COUNTRIES = [
+
+DEFAULT_COUNTRIES = [
     {"code": "SA", "name_ar": "السعودية", "name_en": "Saudi Arabia"},
     {"code": "AE", "name_ar": "الإمارات", "name_en": "UAE"},
     {"code": "KW", "name_ar": "الكويت", "name_en": "Kuwait"},
@@ -30,23 +34,44 @@ COUNTRIES = [
     {"code": "QA", "name_ar": "قطر", "name_en": "Qatar"},
     {"code": "EG", "name_ar": "مصر", "name_en": "Egypt"},
 ]
-CATEGORIES = [
-    ("mosque_care", "رعاية وتشغيل المساجد", "رعاية، تنظيف، تكييف وصيانة"),
-    ("mosque_construction", "عمارة وبناء المساجد", "بناء وتطوير المساجد والجوامع"),
-    ("mosque_maintenance", "صيانة وترميم المساجد", "ترميم وتجديد وتشغيل"),
-    ("endowments", "الأوقاف والمبرات", "أوقاف ومؤسسات مانحة"),
-    ("charities", "الجمعيات الخيرية", "جمعيات أهلية وخيرية"),
-    ("mosque_admin", "إدارات ولجان المساجد", "إدارات ولجان ومجالس المساجد"),
-    ("government", "الجهات الحكومية", "وزارات وهيئات الشؤون الإسلامية"),
-    ("contractors", "المقاولون", "مقاولو البناء والتشطيبات وMEP"),
-    ("consultants", "الاستشاريون", "المكاتب المعمارية والهندسية"),
-    ("suppliers", "الموردون", "الإنارة والتجهيزات والأثاث"),
+DEFAULT_CATEGORIES = [
+    ("enterprise_buyers", "المشترون المؤسسيون", "شركات ومؤسسات الشراء المباشر والمناقصات"),
+    ("contractors", "المقاولون والتنفيذ", "شركات المقاولات والإنشاءات والتجهيز"),
+    ("consultants", "الاستشاريون والمكاتب الهندسية", "مكاتب التصميم والهندسة والاستشارات"),
+    ("distributors", "الموزعون والوكلاء", "شركاء التوزيع الإقليميون وتجار الجملة"),
+    ("ecommerce_retail", "التجارة الإلكترونية والتجزئة", "متاجر إلكترونية وعلامات تجزئة"),
+    ("saas_b2b", "البرمجيات والخدمات السحابية", "شركات التقنية وخدمات B2B"),
+    ("government", "الجهات الحكومية والعامة", "الهيئات الرسمية وبوابات المشتريات"),
+    ("charities_endowments", "الجمعيات والأوقاف", "المؤسسات الأهلية والخيرية والمانحة"),
 ]
+
+
+def load_preset() -> tuple[list[dict[str, str]], list[tuple[str, str, str]]]:
+    if not PRESET_PATH.exists():
+        return DEFAULT_COUNTRIES, DEFAULT_CATEGORIES
+    data = yaml.safe_load(PRESET_PATH.read_text(encoding="utf-8")) or {}
+    countries = data.get("countries") or DEFAULT_COUNTRIES
+    raw_cats = data.get("categories") or []
+    categories = [
+        (c["code"], c["name_ar"], c.get("description", ""))
+        for c in raw_cats if isinstance(c, dict) and c.get("code") and c.get("name_ar")
+    ] or DEFAULT_CATEGORIES
+    return countries, categories
+
+
+COUNTRIES, CATEGORIES = load_preset()
 POOL = ThreadPoolExecutor(max_workers=3)
 JOBS: dict[str, dict[str, Any]] = {}
 LOCK = threading.Lock()
 
-app = FastAPI(title="Marketing Intelligence Console", version="0.1.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    ensure_db()
+    yield
+
+
+app = FastAPI(title="Marketing Intelligence Console", version="0.14.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 
@@ -59,6 +84,21 @@ def db() -> sqlite3.Connection:
 
 def ensure_db() -> None:
     with db() as conn:
+        conn.execute("""CREATE TABLE IF NOT EXISTS prospects (
+            entity_key TEXT PRIMARY KEY, name TEXT NOT NULL, country TEXT, city TEXT,
+            category TEXT, segment TEXT, website TEXT, email TEXT, phone TEXT, social TEXT,
+            description TEXT, evidence_url TEXT, source TEXT, status TEXT,
+            confidence TEXT, first_seen TEXT, last_seen TEXT, http_status INTEGER,
+            final_url TEXT, attempts INTEGER DEFAULT 0)""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS runs (
+            run_id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, finished_at TEXT,
+            countries TEXT, requested_results INTEGER, discovered INTEGER DEFAULT 0,
+            new_records INTEGER DEFAULT 0, duplicates INTEGER DEFAULT 0,
+            verified_live INTEGER DEFAULT 0, rejected INTEGER DEFAULT 0, notes TEXT,
+            categories TEXT DEFAULT '', source TEXT DEFAULT 'pipeline')""")
+        conn.execute("""CREATE TABLE IF NOT EXISTS search_log (
+            run_id INTEGER, country TEXT, query TEXT, source TEXT, fetched_at TEXT,
+            result_count INTEGER, status TEXT)""")
         conn.execute("""CREATE TABLE IF NOT EXISTS ui_notes (
             id INTEGER PRIMARY KEY AUTOINCREMENT, entity_key TEXT NOT NULL,
             note TEXT NOT NULL, created_at TEXT NOT NULL)""")
@@ -66,10 +106,9 @@ def ensure_db() -> None:
             job_id TEXT PRIMARY KEY, run_id INTEGER, status TEXT, progress INTEGER DEFAULT 0,
             message TEXT, request_json TEXT, stdout TEXT, stderr TEXT,
             created_at TEXT, updated_at TEXT)""")
-        if conn.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='runs'").fetchone():
-            run_cols = {row[1] for row in conn.execute("PRAGMA table_info(runs)").fetchall()}
-            if "categories" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN categories TEXT DEFAULT ''")
-            if "source" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN source TEXT DEFAULT 'pipeline'")
+        run_cols = {row[1] for row in conn.execute("PRAGMA table_info(runs)").fetchall()}
+        if "categories" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN categories TEXT DEFAULT ''")
+        if "source" not in run_cols: conn.execute("ALTER TABLE runs ADD COLUMN source TEXT DEFAULT 'pipeline'")
         conn.commit()
 
 
@@ -100,11 +139,6 @@ class JobRequest(BaseModel):
     batch_size: int = Field(default=100, ge=100, le=500)
 
 
-@app.on_event("startup")
-def startup() -> None:
-    ensure_db()
-
-
 @app.get("/", response_class=HTMLResponse)
 def index() -> str:
     return (WEB / "templates" / "index.html").read_text(encoding="utf-8")
@@ -117,6 +151,7 @@ def meta() -> dict[str, Any]:
 
 @app.get("/api/dashboard")
 def dashboard() -> dict[str, Any]:
+    ensure_db()
     with db() as conn:
         stats = conn.execute("SELECT status, COUNT(*) count FROM prospects GROUP BY status").fetchall()
         runs = conn.execute("SELECT * FROM runs WHERE countries IS NOT NULL AND countries<>'' AND (notes IS NULL OR notes NOT LIKE 'Database initialized%') ORDER BY run_id DESC LIMIT 8").fetchall()
@@ -126,6 +161,7 @@ def dashboard() -> dict[str, Any]:
 
 @app.get("/api/prospects")
 def prospects(country: list[str] | None = Query(default=None), category: list[str] | None = Query(default=None), status: list[str] | None = Query(default=None), search: str = "", limit: int = Query(default=100, ge=1, le=5000), offset: int = Query(default=0, ge=0)) -> dict[str, Any]:
+    ensure_db()
     clauses, params = [], []
     if country:
         translated = [country_sql(c)[0] for c in country]
@@ -175,11 +211,7 @@ def run_job(job_id: str, request: JobRequest) -> None:
             local_message, local_status = message, status
         if "google_playwright" in request.sources:
             py_disc = ROOT / "tools" / "discover_prospects.py"
-            js = ROOT / "tools" / "playwright" / "discover_prospects.js"
-            if py_disc.exists():
-                cmd = [sys.executable, str(py_disc), f"--limit={request.batch_size}", f"--countries={','.join(selected)}", f"--categories={','.join(request.categories)}", f"--out={out}"]
-            else:
-                cmd = ["node", str(js), f"--limit={request.batch_size}", f"--countries={','.join(selected)}", f"--categories={','.join(request.categories)}", f"--out={out}"]
+            cmd = [sys.executable, str(py_disc), f"--limit={request.batch_size}", f"--countries={','.join(selected)}", f"--categories={','.join(request.categories)}", f"--out={out}"]
             discovery = subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
             raw_rows = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
             valid_rows = [row for row in raw_rows if row.get("status") != "error" and row.get("name")]
