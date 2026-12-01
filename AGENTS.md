@@ -23,6 +23,7 @@ When operating inside this workspace, you act as the **Agent-Marketer Marketing 
 | Objective | Skill | Primary Tool / Entrypoint |
 | :--- | :--- | :--- |
 | **SEO & Landing Preflight** | `.agents/skills/tidyfactor-seo/SKILL.md` | `agent-marketer seo audit` / `tools/seo_landing_audit.py` |
+| **Conversion Landing Pages** | `.agents/skills/landing-page-architect/SKILL.md` | `qahera-ui` / `tidyfactor-*` + `tidyfactor-seo` |
 | **Google Ads Performance** | `.agents/skills/google-ads-performance/SKILL.md` | `google-ads-mcp`, `pipeboard-ads`, `tools/google_ads/` |
 | **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `pipeboard-ads`, `adspirer-analytics` |
 | **OpenAI / ChatGPT Ads** | `.agents/skills/openai-ads-performance/SKILL.md` | OpenAI Ads Manager + user-provided/exported data |

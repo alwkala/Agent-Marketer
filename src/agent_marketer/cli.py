@@ -76,6 +76,7 @@ def main(argv: list[str] | None = None) -> int:
                 "Market Research & Competitor Teardowns (market-research)",
                 "Google Ads, Meta Ads & OpenAI Ads Planning (google-ads-performance, meta-ads-performance, openai-ads-performance)",
                 "Technical SEO & Schema JSON-LD Preflight (tidyfactor-seo)",
+                "Conversion Landing Page Architecture (landing-page-architect)",
                 "B2B Prospecting Pipeline & CRM Export (prospect-pipeline, prospect-list-builder)",
                 "QAHERA-PRINT-001 Bilingual A4 Executive Reports (tidyfactor-marketing)",
                 "Embeddable Runtime SDK, HTTP/OpenAPI Sidecar & MCP Server",

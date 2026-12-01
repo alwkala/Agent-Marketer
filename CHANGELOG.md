@@ -12,6 +12,8 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 - **OpenAI / ChatGPT Ads Skill ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
   - Added `openai-ads-performance` skill for Ads Manager and user-provided/exported data workflows (no verified public API/MCP) and updated [cli.py](src/agent_marketer/cli.py) and [tests/test_runtime.py](tests/test_runtime.py).
+- **Landing Page Architect Skill ([.agents/skills/landing-page-architect/](.agents/skills/landing-page-architect/)):**
+  - Added `landing-page-architect` orchestrator skill connecting `market-research` and paid acquisition skills to host UI design engines (`qahera-ui`, `tidyfactor-design`, `tidyfactor-styler`, `tidyfactor-cinematic`) with standalone fallback and mandatory `tidyfactor-seo` preflight.
 - **MCP Tool Validation ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
   - Added tool docstrings and stricter input validation for `seo_audit_landing_page` (mutually exclusive `url`/`html`/`file`), `prospects_query` (`1 <= limit <= 500`), and `reports_render_qahera` (`lang in {"en", "ar"}`).
 - **Bilingual Documentation & Host Adapters (`docs/`, [mkdocs.yml](mkdocs.yml)):**

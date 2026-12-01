@@ -12,6 +12,8 @@
 
 - **مهارة OpenAI / ChatGPT Ads ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
   - إضافة مهارة `openai-ads-performance` لتدفقات Ads Manager والبيانات المصدّرة (بدون API/MCP عام موثق)، وتحديث [cli.py](src/agent_marketer/cli.py) و [tests/test_runtime.py](tests/test_runtime.py).
+- **مهارة مهندس صفحات الهبوط ([.agents/skills/landing-page-architect/](.agents/skills/landing-page-architect/)):**
+  - إضافة مهارة `landing-page-architect` المنسّقة لربط `market-research` ومهارات الإعلانات بمحركات التصميم (`qahera-ui`، `tidyfactor-design`، `tidyfactor-styler`، `tidyfactor-cinematic`) مع مرجع مستقل وبوابة فحص `tidyfactor-seo`.
 - **التحقق من مدخلات MCP ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
   - إضافة توثيق للأدوات والتحقق الصارم من المدخلات في `seo_audit_landing_page` و `prospects_query` و `reports_render_qahera`.
 - **التوثيق ثنائي اللغة ومحولات المضيفين (`docs/`، [mkdocs.yml](mkdocs.yml)):**

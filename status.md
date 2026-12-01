@@ -15,6 +15,7 @@ This file summarizes the public operational status of **Agent-Marketer** compone
 | :--- | :--- | :--- | :--- |
 | **Marketing Intelligence & Research** | `.agents/skills/market-research/SKILL.md`, `crawl4ai`, `scrapegraphai` | `IMPLEMENTED` | `pytest -q tests/` |
 | **Technical SEO & GEO Preflight** | `tools/seo_landing_audit.py`, `.agents/skills/tidyfactor-seo/SKILL.md` | `IMPLEMENTED` | `tests/test_core.py` |
+| **Conversion Landing Page Architect** | `.agents/skills/landing-page-architect/SKILL.md` | `IMPLEMENTED` | Orchestrates `qahera-ui` / `tidyfactor-*` + `tidyfactor-seo` |
 | **Google Ads Performance & GAQL** | `tools/google_ads/`, `.agents/skills/google-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `google-ads-mcp`, `pipeboard-ads`, `adspirer-analytics` |
 | **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `pipeboard-ads`, `adspirer-analytics` |
 | **OpenAI / ChatGPT Ads** | `.agents/skills/openai-ads-performance/SKILL.md` | `MANUAL / EXPORT WORKFLOW` | No verified public Ads API/MCP; user-provided/exported data only |

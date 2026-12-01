@@ -15,6 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | **استخبارات السوق والأبحاث** | `.agents/skills/market-research/SKILL.md`، `crawl4ai`، `scrapegraphai` | `IMPLEMENTED` | `pytest -q tests/` |
 | **تدقيق SEO وGEO التقني** | `tools/seo_landing_audit.py`، `.agents/skills/tidyfactor-seo/SKILL.md` | `IMPLEMENTED` | `tests/test_core.py` |
+| **مهندس صفحات الهبوط والتحويل** | `.agents/skills/landing-page-architect/SKILL.md` | `IMPLEMENTED` | ينسّق `qahera-ui` / `tidyfactor-*` + `tidyfactor-seo` |
 | **تسويق الأداء Google Ads** | `tools/google_ads/`، `.agents/skills/google-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `google-ads-mcp`، `pipeboard-ads`، `adspirer-analytics` |
 | **تسويق الأداء Meta Ads** | `.agents/skills/meta-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `pipeboard-ads`، `adspirer-analytics` |
 | **إعلانات OpenAI / ChatGPT** | `.agents/skills/openai-ads-performance/SKILL.md` | `MANUAL / EXPORT WORKFLOW` | لا يوجد API/MCP عام متحقق؛ بيانات يقدّمها المستخدم أو يصدّرها فقط |
