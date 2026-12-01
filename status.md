@@ -1,8 +1,16 @@
 # تقرير الحالة التشغيلية للمنظومة
 
 **تاريخ آخر تحديث:** 2026-12-01  
-**الإصدار الحالي:** v0.14.0  
+**الإصدار الحالي:** v0.15.0  
 **طبيعة المنظومة:** وكيل استخبارات تسويقية وبناء قوائم استهداف B2B وتسويق الأداء عبر Google Ads و Meta Ads (`Open-Core AGPL-3.0`).
+
+---
+
+## 0.10 دمج `tidyfactor-seo` وبنية الإضافة ومجلس الميزانيات (`v0.15.0`)
+
+- إضافة مهارة [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) ومدقق [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py) لفحص صفحات الهبوط و`JSON-LD` و`TTFB`.
+- إضافة [`.agents/plugins/marketer/`](.agents/plugins/marketer/plugin.json) وبوابة [`tools/safety_gate.py`](tools/safety_gate.py) وتصنيف تأثيرات الأدوات وبوابات `DoD` في [`agent.md`](agent.md).
+- ترقية مهارات إعلانات جوجل وميتا بمجلس السيناريوهات الثلاثة (`±20%`) ومساري التنفيذ التقني والتشغيلي، مع توسيع اختبارات [`tests/test_core.py`](tests/test_core.py).
 
 ---
 

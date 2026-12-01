@@ -4,6 +4,20 @@
 
 ---
 
+## [0.15.0] - 2026-12-01
+
+### حوكمة الإضافات وبوابات الأمان، مهارة `tidyfactor-seo` وفحص صفحات الهبوط، ومجلس الميزانيات
+
+- **إضافة مهارة [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) ومدقق [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py):**
+  - استيراد وتنقية بنية `Dispatcher -> Commands -> Workflows -> Memory + tools-manifest` مع فحص حتمي (`Read-Only`) لعناصر `<title>` و`meta description` و`canonical` و`hreflang` و`OpenGraph` و`Schema JSON-LD` وزمن `TTFB` قبل إنفاق الميزانية الإعلانية.
+- **حزمة الإضافة والحوكمة [`.agents/plugins/marketer/`](.agents/plugins/marketer/plugin.json) وبوابة [`tools/safety_gate.py`](tools/safety_gate.py):**
+  - تسجيل [`.agents/plugins.json`](.agents/plugins.json)، خطافات [`hooks.json`](.agents/plugins/marketer/hooks.json) لمنع أوامر الهدم وكشف الأسرار، ملفات الوكلاء (`auditor` / `guardian` / `operator`)، وبوابات التحقق الإلزامية (`DoD`) وتصنيف تأثيرات الأدوات في [`agent.md`](agent.md).
+- **تطوير مهارات الأداء (`google-ads-performance` و`meta-ads-performance`):**
+  - إضافة مجلس توزيع الميزانيات (`3` سيناريوهات + اختبار إجهاد `±20%`) وفصل الإصلاحات التقنية الفورية عن مسار التغيير التجاري والتشغيلي.
+- **الاختبارات والتوثيق:** توسيع [`tests/test_core.py`](tests/test_core.py) لاختبارات `seo_landing_audit` و`safety_gate` وتحديث [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`ROADMAP.md`](ROADMAP.md) و[`status.md`](status.md).
+
+---
+
 ## [0.14.0] - 2026-12-01
 
 ### تعميم الإعدادات، إصلاح تهيئة القاعدة، ترقية فحوصات CI وحزمة الاختبارات (`pytest`)

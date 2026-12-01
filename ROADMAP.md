@@ -6,6 +6,12 @@
 
 ## الإصدارات
 
+### v0.15.0 · مهارة `tidyfactor-seo`، حزمة `plugins/marketer`، ومجلس توزيع الميزانيات [مكتمل]
+
+- [x] دمج وتعميم [`tidyfactor-seo`](.agents/skills/tidyfactor-seo/SKILL.md) وبناء [`tools/seo_landing_audit.py`](tools/seo_landing_audit.py) لفحص صفحات الهبوط والـ `JSON-LD` قبل الإنفاق.
+- [x] إنشاء محول الإضافة [`.agents/plugins/marketer/`](.agents/plugins/marketer/plugin.json) مع `auditor` / `guardian` / `operator` وبوابة [`tools/safety_gate.py`](tools/safety_gate.py) وتصنيف الأدوات في [`agent.md`](agent.md).
+- [x] دمج مجلس توزيع الميزانيات (`3` سيناريوهات واختبار `±20%`) والفصل بين المسار التقني والإداري في مهارات الإعلانات، وتحديث [`README.md`](README.md) و[`README.ar.md`](README.ar.md) و[`CHANGELOG.md`](CHANGELOG.md).
+
 ### v0.14.0 · تعميم القطاعات، حزمة الاختبارات الآلية، وحماية المستودع [مكتمل]
 
 - [x] تطهير `tools/playwright/` وعناوين IP من سجل Git وإصلاح جميع الروابط النسبية المكسورة.

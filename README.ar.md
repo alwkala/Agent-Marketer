@@ -1,11 +1,11 @@
 <div align="center" dir="rtl">
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.14.0`
+# وكيل التسويق الذكي — `Agent-Marketer v0.15.0`
 ### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
 
 **من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.14.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.15.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -31,7 +31,7 @@
 |---|---|---|
 | **مرن لأي نموذج أعمال**: يتكيف تلقائياً مع **التجارة الإلكترونية (`ROAS / AOV`)**، **الخدمات وB2B (`CPL / SQL`)**، **البرمجيات (`SaaS CAC`)**، و**التطبيقات (`CPI`)** دون قوالب جامدة. | **إعلانات مدفوعة بأقل هدر**: يفصل الأسواق مرتفعة النقرة عن منخفضة التكلفة، يبني قوائم كلمات سلبية استباقية، ويفكك أحداث القمع دون تكرار العدّ. | **توجيه معياري بالمهارات**: تحميل انتقائي للمهارات (`google-ads-performance`، `meta-ads-performance`، `tidyfactor-marketing`، `market-research`، `prospect-pipeline`). |
 | **قوائم عملاء موثقة بالأدلة**: كل كيان يخضع لفحص HTTP حي، إزالة التكرار في قاعدة `SQLite`، وإثراء القنوات الرسمية مع تصدير جاهز لأنظمة HubSpot وZoho وSalesforce. | **أمان تشغيلي صارم**: بوابة تأكيد ثنائية الخطوات (`Propose & Confirm`) لتعديلات `google-ads-mcp`، وتصدير حملات `Google Ads Editor` في وضع `Paused` افتراضياً. | **معالجة محلية أولاً**: تشغيل الزحف واستخراج الكيانات عبر `llama-cpp` المحلي (منفذ `8080`) لحماية سرية بيانات العملاء وتقليل تكلفة التوكنز. |
-| **إخراج تنفيذي بمعيار `QAHERA-PRINT-001`**: تقارير `HTML A4` (`210mm × 297mm`) جاهزة للطباعة والتصدير إلى `PDF` مع عزل `<bdi>` وأيقونات `SVG` خالية من الإيموجي. | **تدقيق التتبع قبل الصرف**: يكشف أخطاء التحويلات (مثل الاعتماد على `PAGE_VIEW`)، غياب `Enhanced Conversions / CAPI`، وسقوط الاحتفاظ بالفيديو قبل زيادة الميزانية. | **حوكمة إصدارات متزامنة**: ربط إلزامي بين الكود وملفات `VERSION` و`CHANGELOG.md` و`ROADMAP.md` و`status.md` بالمسارات النسبية فقط. |
+| **إخراج تنفيذي بمعيار `QAHERA-PRINT-001` وفحص SEO المسبق**: تقارير `HTML A4` مع فحص آلي لجاهزية صفحة الهبوط (`tools/seo_landing_audit.py`) للوسوم والـ `JSON-LD` و`hreflang` و`TTFB` قبل إطلاق الإعلانات. | **مجلس توزيع الميزانيات (`3` سيناريوهات واختبار `±20%`)**: يقارن سيناريوهات الميزانية، ويفصل الإصلاحات التقنية الفورية عن مسار تشغيل المبيعات وتعديلات المتجر. | **بنية إضافة محصّنة (`plugins/marketer`)**: وكلاء فرعيون بالأدوار (`auditor` و`guardian` و`operator`)، وبوابة أوامر `safety_gate.py`، والتحقق الإلزامي (`DoD`). |
 
 ---
 
@@ -98,7 +98,7 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # دليل المساهمة ومعايير الكود
 ├── GEMINI.md                          # قواعد مساحة العمل: معيار QAHERA-PRINT-001 وأمان المفاتيح
 ├── agent.md                           # الموجه المركزي ومصفوفة التوجيه والحوكمة
-├── VERSION                            # رقم الإصدار المعتمد (0.14.0)
+├── VERSION                            # رقم الإصدار المعتمد (0.15.0)
 ├── CHANGELOG.md                       # سجل التغييرات الدلالي (SemVer)
 ├── ROADMAP.md                         # خارطة الطريق والإصدارات
 ├── status.md                          # تقرير الحالة التشغيلية الحالية
@@ -108,13 +108,16 @@ Agent-Marketer/
 │   └── vertical_preset.yaml           # إعدادات القطاعات والأسواق القابلة للتخصيص
 ├── .github/                           # فحص الأسرار والروابط CI، Dependabot، CODEOWNERS والقوالب
 ├── .agents/
-│   └── skills/                        # مهارات المجال (جوجل، ميتا، tidyfactor-marketing، التنقيب)
+│   ├── plugins/marketer/              # محول الإضافة، خطاف الأمان ووكلاء auditor/guardian/operator
+│   └── skills/                        # مهارات المجال (جوجل، ميتا، tidyfactor-seo، tidyfactor-marketing)
 ├── tests/
 │   └── test_core.py                   # حزمة اختبارات pytest الآلية
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml وgaql_library.yaml وقالب A4 HTML
 │   ├── doc-craft/                     # محرك المستندات المتعدد (PDF, HTML, DOCX, PPTX)
 │   ├── scout/                         # اكتشاف القنوات وفحص البريد عبر SMTP
+│   ├── seo_landing_audit.py           # فحص حتمي لـ SEO وJSON-LD وOpenGraph وTTFB
+│   ├── safety_gate.py                 # بوابة حماية ما قبل تنفيذ الأوامر والأسرار
 │   ├── discover_prospects.py          # محرك الاكتشاف الموحد بلغة بايثون
 │   ├── prospect_pipeline.py           # إدارة حالة ومنع تكرار العملاء
 │   ├── merge_prospects_master.py      # دمج وإزالة تكرار ملفات العملاء بشكل عام
@@ -173,6 +176,8 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 | **النصوص والـ CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | طبقة القرارات CDL + فحص `P/H/E/S/R/V/D` | إعلانات، صفحات هبوط، سلاسل بريد |
 | **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **تنقيب B2B** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
+| **SEO التقني وصفحات الهبوط** | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `tools/seo_landing_audit.py` + Search Console MCP | تقارير الجاهزية، `JSON-LD`، خرائط `Sitemap XML` |
+| **بنية الإضافة والأمان** | [`plugins/marketer`](.agents/plugins/marketer/plugin.json) | `auditor` · `guardian` · `operator` + `safety_gate.py` | فحوصات DoD الإلزامية ومنع أوامر الخطر |
 | **التقارير التنفيذية** | [GEMINI.md](GEMINI.md) | `tools/google_ads/qahera_report_template.html` + `tools/doc-craft/` | `A4 HTML`, `PDF`, `DOCX`, `PPTX` |
 
 ---
@@ -214,6 +219,6 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.14.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.15.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

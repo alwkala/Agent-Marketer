@@ -76,3 +76,36 @@ def test_google_ads_assets_valid() -> None:
     assert "presets" in gaql and len(gaql["presets"]) >= 8
     html_tpl = (ROOT / "tools" / "google_ads" / "qahera_report_template.html").read_text(encoding="utf-8")
     assert ".qhr-print-sheet" in html_tpl
+
+
+def test_seo_landing_audit_parses_metadata_and_jsonld() -> None:
+    """Verify seo_landing_audit scores valid landing HTML cleanly and catches malformed JSON-LD."""
+    seo = _load_module("seo_landing_audit", "tools/seo_landing_audit.py")
+    valid_html = """<!doctype html><html lang="en" dir="ltr"><head>
+    <title>Enterprise Growth Marketing Platform For B2B Teams Here</title>
+    <meta name="description" content="Audit paid campaigns, validate bilingual landing pages, and launch B2B acquisition workflows with verifiable telemetry and zero guesswork for modern teams.">
+    <link rel="canonical" href="https://example.com/en/">
+    <link rel="alternate" hreflang="ar" href="https://example.com/ar/">
+    <meta property="og:title" content="Enterprise Growth Platform">
+    <meta property="og:image" content="https://example.com/og.png">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Acme"}</script>
+    </head><body><h1>Enterprise Growth Marketing</h1></body></html>"""
+    res = seo.audit_html(valid_html, status_code=200, ttfb_ms=180.0)
+    assert res["score"] == 100
+    assert res["h1_count"] == 1
+    assert res["jsonld_types"] == ["Organization"]
+    assert res["hreflang"]["ar"] == "https://example.com/ar/"
+
+    bad_html = "<html><head><script type='application/ld+json'>{bad json</script></head><body></body></html>"
+    bad_res = seo.audit_html(bad_html)
+    assert bad_res["score"] < 70
+    assert any(i["severity"] == "HIGH" for i in bad_res["issues"])
+
+
+def test_safety_gate_blocks_destructive_commands_and_tokens() -> None:
+    """Verify tools/safety_gate.py blocks force pushes, secret staging, and inline tokens."""
+    gate = _load_module("safety_gate", "tools/safety_gate.py")
+    assert gate.validate_command("pytest -q tests/")["safe"] is True
+    assert gate.validate_command("git push --force origin main")["safe"] is False
+    assert gate.validate_command("git add .env")["safe"] is False
+    assert gate.validate_command("echo pipeboard_1234567890abcdef")["safe"] is False

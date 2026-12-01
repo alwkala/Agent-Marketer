@@ -1,11 +1,11 @@
 <div align="center">
 
-# Agent-Marketer `v0.14.0`
+# Agent-Marketer `v0.15.0`
 ### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
 
 **Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
 
-[![Version](https://img.shields.io/badge/Version-v0.14.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.15.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -29,7 +29,7 @@
 |---|---|---|
 | **Built for Any Business Model**: Adapts KPI scorecards, campaign architectures, and bidding logic across **E-Commerce (`ROAS / AOV`)**, **B2B & High-Ticket Services (`CPL / SQL`)**, **SaaS (`CAC / Trial-to-Paid`)**, and **Mobile Apps (`CPI`)**. | **Zero-Waste Paid Acquisition**: Separates high-CPC and low-CPC geos, blocks retail curiosity traps with validated negative keyword lists, and deduplicates overlapping Meta/Google funnel events before reporting. | **Modular Skill Routing**: Progressive skill loading across `google-ads-performance`, `meta-ads-performance`, `tidyfactor-marketing`, `market-research`, `prospect-pipeline`, and `agency-ops`. |
 | **Evidence-Backed B2B Pipeline**: Every prospect record is HTTP-verified, deduplicated in SQLite, enriched across public company channels, and exported directly for HubSpot, Zoho, Salesforce, and Google Contacts. | **Guarded Account Safety**: Enforces two-step `Propose & Confirm` checksums on `google-ads-mcp` mutations, `Paused` defaults on Google Ads Editor CSVs, and strict Read-Only separation on reporting connectors. | **Local-First & Cost-Controlled**: Runs content crawling and entity extraction against local `llama-cpp` (`port 8080`) first, keeping sensitive client data private and token costs predictable. |
-| **Executive `QAHERA-PRINT-001` Dossiers**: Produces exact `210mm × 297mm` `A4` HTML print packages, Word specs, PowerPoint decks, and PDFs with zero emojis and crisp inline SVGs. | **Real-Time Conversion Audits**: Flags broken `PAGE_VIEW`-only goals, missing Enhanced Conversions/CAPI, mid-video retention drops, and audience overlap before scaling spend. | **Full Release Governance**: Synchronized `VERSION`, `CHANGELOG.md`, `ROADMAP.md`, `status.md`, and relative-path discipline enforced across every update. |
+| **Executive `QAHERA-PRINT-001` & Technical SEO Preflight (`tools/seo_landing_audit.py`)**: Produces `A4` HTML print packages alongside deterministic landing-page SEO checks (`<title>`, meta, canonical, bilingual `hreflang`, OpenGraph, JSON-LD, and `TTFB`) before ad spend scales. | **3-Scenario Council & Two-Track Remediation**: Evaluates `As-Is / Optimize / Hybrid Scale` budgets under `±20%` stress testing, separating immediate technical ad controls from sales/operations changes. | **Harness & Plugin Safety (`plugins/marketer`)**: Role-scoped subagents (`auditor`, `guardian`, `operator`), `PreToolUse` command safety gate (`tools/safety_gate.py`), and verified `DoD` gates. |
 
 ---
 
@@ -96,7 +96,7 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # Open-source contribution guidelines
 ├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & secret safety
 ├── agent.md                           # Master routing matrix & governance rules
-├── VERSION                            # Authoritative SemVer version (0.14.0)
+├── VERSION                            # Authoritative SemVer version (0.15.0)
 ├── CHANGELOG.md                       # Semantic release history
 ├── ROADMAP.md                         # Project milestones & release tracking
 ├── status.md                          # Operational status snapshot
@@ -106,13 +106,16 @@ Agent-Marketer/
 │   └── vertical_preset.yaml           # Configurable markets & B2B vertical presets
 ├── .github/                           # CI secret/link/IP hygiene, Dependabot, CODEOWNERS & templates
 ├── .agents/
-│   └── skills/                        # Domain playbooks (google/meta ads, tidyfactor-marketing, scout)
+│   ├── plugins/marketer/              # Plugin adapter, safety hooks & auditor/guardian/operator agents
+│   └── skills/                        # Domain playbooks (google/meta ads, tidyfactor-seo, tidyfactor-marketing)
 ├── tests/
 │   └── test_core.py                   # Automated pytest verification suite
 ├── tools/
 │   ├── google_ads/                    # tools_config.yaml, gaql_library.yaml & qahera_report_template.html
 │   ├── doc-craft/                     # Multi-format PDF, HTML, DOCX & PPTX engine
 │   ├── scout/                         # Social channel & SMTP email verification
+│   ├── seo_landing_audit.py           # Deterministic HTML SEO, Schema JSON-LD & TTFB preflight
+│   ├── safety_gate.py                 # PreToolUse destructive-command & secret blocker
 │   ├── discover_prospects.py          # Unified Camoufox / Playwright / DDG discovery
 │   ├── prospect_pipeline.py           # SQLite-backed prospect state & dedup pipeline
 │   ├── merge_prospects_master.py      # Generic multi-CSV deduplicator & Excel merger
@@ -171,6 +174,8 @@ Open `http://127.0.0.1:8000` in your browser.
 | **Direct-Response Copy & CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | CDL Layer + 7-Axis Self-Critique (`P/H/E/S/R/V/D`) | Ad matrices, landing wireframes, email flows |
 | **Market & Competitor Intel** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **B2B Lead Pipeline** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |
+| **Technical SEO & Landing Preflight** | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `tools/seo_landing_audit.py` + Search Console MCP | SEO scorecards, Schema JSON-LD, XML sitemaps |
+| **Plugin Harness & Safety Gates** | [`plugins/marketer`](.agents/plugins/marketer/plugin.json) | `auditor` · `guardian` · `operator` + `safety_gate.py` | Verified DoD checks & guarded tool execution |
 | **Executive Documents** | [GEMINI.md](GEMINI.md) | `tools/google_ads/qahera_report_template.html` + `tools/doc-craft/` | `A4 HTML`, `PDF`, `DOCX`, `PPTX` |
 
 ---
@@ -210,6 +215,6 @@ Open `http://127.0.0.1:8000` in your browser.
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.14.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.15.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

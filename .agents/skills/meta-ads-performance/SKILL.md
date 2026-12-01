@@ -57,6 +57,9 @@ Adapt objectives, tracking checks, and KPI scorecards strictly to the business m
 4. **Video Funnel & Creative Fatigue Diagnostics:**
    - Track retention across `25% -> 50% -> 75% -> 100%` and `ThruPlay`. A steep drop between `25%` and `50%` indicates a weak post-hook body (move proof, product demonstration, or before/after payoff into seconds `3–10`).
    - Apply fatigue thresholds: cold traffic warning at `Frequency > 4.0x` (retargeting `> 7.0x`) or `CTR` decline `> 20%` vs. launch week.
+5. **Landing-Page Preflight (`tidyfactor-seo`) & Two-Track Council:**
+   - Run `python tools/seo_landing_audit.py --url <LANDING_URL>` before scaling link/conversion campaigns to confirm `og:title`, `og:image` (`1200x630`), and `TTFB < 800ms`.
+   - Model budget reallocations across `3` scenarios (**As-Is / Optimize / Hybrid Scale**) with a `±20%` CPA/ROAS stress test, separating **Immediate Technical Ad Controls** from **Sales/CRM Operations Changes**.
 
 ---
 

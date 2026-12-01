@@ -56,10 +56,13 @@ Operational playbook connecting `google-ads-mcp` (`v0.0.6`) with `Agent-Marketer
    - Default exported campaigns to `Paused` for safe user review.
    - Programmatically validate character caps (`Headline <= 30`, `Description <= 90`, `Sitelink <= 25 / 35`, `Callout <= 25`) before writing CSVs.
    - Instruct the user to verify `EU political ads = No`, set `AI Max = Off` when using `Maximize clicks` (avoids `AI Max with wrong bidding`), and attach Audience Segments in **`Observation`** mode (never `Targeting`) unless intentionally building an audience-restricted campaign.
-8. **Data-Driven Audit & KPI Disambiguation:**
+8. **Data-Driven Audit, Council & Two-Track Optimization:**
    - Report conversion counts, conversion values, `CPA`, and `ROAS` separately by primary vs. secondary conversion actions (never judge a non-value lead campaign by `0.00x ROAS`, and never blend incompatible currencies).
+   - **Landing-Page Preflight (`tidyfactor-seo`):** Run `python tools/seo_landing_audit.py --url <FINAL_URL>` (read-only) before scaling spend to verify HTTP `200`, `TTFB < 800ms`, unique `<h1>`, and canonical health.
+   - **Budget Council (`3` Scenarios + `±20%` Stress Test):** Compare **As-Is**, **Optimize** (negative pruning + `Presence` tightening), and **Hybrid Scale** (Google Search + Meta retargeting) with a `±20%` CPC/conversion sensitivity check.
+   - **Two-Track Remediation:** Separate **Immediate Technical Ad Controls** (negative keywords, geo `Presence`, ad schedule, UTM/conversion fixes) from **Commercial/Operations Changes** (sales response SLAs, pricing, checkout redesign).
    - **Empirical Pruning (No Hardcoded Bias):** Evaluate keywords, search terms, geo locations, and observation audiences strictly by downstream `CPA / Qualified Rate / ROAS`—flagging high-CTR / poor-conversion curiosity traps before adding exclusions.
-   - *(For Meta Ads audits and Facebook/Instagram campaign planning, use `.agents/skills/meta-ads-performance/SKILL.md`.)*
+   - *(For Meta Ads audits and Facebook/Instagram campaign planning, use `.agents/skills/meta-ads-performance/SKILL.md`; for on-page SEO/Schema, use `.agents/skills/tidyfactor-seo/SKILL.md`.)*
 
 ---
 

@@ -34,6 +34,8 @@ workspace: ./
 | **التقارير والعروض** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
 | **إعلانات جوجل والأداء** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` + `pipeboard-ads` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **إعلانات ميتا والأداء** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
+| **SEO التقني وصفحات الهبوط** | [tools/seo_landing_audit.py](tools/seo_landing_audit.py) + Search Console MCP | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `JSON Preflight`, `Schema JSON-LD`, `Sitemap XML` |
+| **حوكمة الإضافة والأمان** | [.agents/plugins/marketer](.agents/plugins/marketer/plugin.json) + [tools/safety_gate.py](tools/safety_gate.py) | `auditor` · `guardian` · `operator` | التحقق الإلزامي (DoD) ومنع أوامر الهدم والأسرار |
 
 ---
 
@@ -66,6 +68,20 @@ workspace: ./
 ### 7. تسويق الأداء وإعلانات ميتا (`meta-ads-performance`)
 
 تدقيق وتخطيط وإدارة حملات Facebook وInstagram عبر الرابط الموحد `pipeboard-ads` (`https://ads.mcp.pipeboard.co/` — قراءة وكتابة بموافقة مسبقة وفي وضع `PAUSED`) وموصل `adspirer-analytics` (قراءة فقط) لجميع نماذج الأعمال مع تفكيك مؤشرات القمع وتصدير تقارير `QAHERA-PRINT-001` التنفيذية.
+
+### 8. تدقيق SEO التقني وصفحات الهبوط (`tidyfactor-seo` و`tools/seo_landing_audit.py`)
+
+فحص حتمي (`Read-Only`) لجاهزية صفحات الهبوط قبل الإنفاق الإعلاني: ميزانيات `<title>` و`meta description`، روابط `canonical` و`hreflang` ثنائية اللغة، بطاقات `OpenGraph`، صحة كتل `Schema.org JSON-LD`، وزمن الاستجابة (`TTFB`).
+
+### 9. تصنيف تأثيرات الأدوات وبوابة التحقق (Harness Governance)
+
+| التصنيف | الأدوات والنطاق | الضابط الإلزامي |
+| :--- | :--- | :--- |
+| **قراءة وفحص (`Read-Only`)** | `seo_landing_audit.py`، `adspirer-analytics`، `search_search`، `meta_ads_get_*`، `google_ads_get_*` | التنفيذ أولاً لتثبيت خط الأساس قبل أي توصية تعديل |
+| **زحف وفحص خارجي (`External`)** | `discover_prospects.py`، `tools/scout`، `crawl4ai` | احترام حدود المصادر العامة دون تجاوز CAPTCHA أو تسجيلات دخول |
+| **تغيير حالة (`State-Changing`)** | `google_ads_create_*`، `meta_ads_create_*`، `assets_create_asset`، `labels_manage_*` | وضع `PAUSED` افتراضياً + بوابة موافقة صريحة من المستخدم وفحص `safety_gate.py` |
+
+- **إلزامية التحقق (Definition of Done):** لا يُعلن عن اكتمال أي تعديل برمجي أو تصدير إعلاني دون اجتياز `pytest -q tests/` أو مدققات الصياغة المرتبطة (`02-verification-dod.md`).
 
 ## خط التشغيل المعتمد للتنقيب
 

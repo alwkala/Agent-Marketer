@@ -1,0 +1,27 @@
+{
+  "name": "marketer",
+  "version": "0.15.0",
+  "displayName": "Agent-Marketer Growth & Paid Acquisition Plugin",
+  "description": "Multi-vertical Paid Ads (Google Ads, Meta Ads), Technical SEO preflight, B2B Lead Pipeline, and QAHERA-PRINT-001 executive reporting harness.",
+  "author": {
+    "name": "alwkala",
+    "url": "https://alwkala.com"
+  },
+  "license": "AGPL-3.0",
+  "compatibility": {
+    "antigravity": ">=2.0.0",
+    "mcpVersion": "2024-11-05"
+  },
+  "capabilities": {
+    "skills": true,
+    "rules": true,
+    "subagents": true,
+    "hooks": true
+  },
+  "entrypoints": {
+    "skillsDir": "../../skills",
+    "rulesDir": "rules",
+    "agentsDir": "agents",
+    "hooksConfig": "hooks.json"
+  }
+}
