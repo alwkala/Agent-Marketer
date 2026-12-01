@@ -13,9 +13,15 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
     runtime = MarketingRuntime(context)
 
     def skills_list() -> dict[str, Any]:
+        """List available Agent-Marketer skills with concise descriptions and supported domains."""
         return runtime.envelope(runtime.skills.list_skills())
 
     def skills_resolve(query: str, slug: str | None = None, ref: str | None = None) -> dict[str, Any]:
+        """Resolve a marketing request to relevant skills, inspect one skill by slug, or load its relative reference file.
+
+        Use query for intent matching, slug to inspect a skill, and slug plus ref to load a file within that skill.
+        References are constrained to the selected skill directory.
+        """
         if slug and ref:
             return runtime.envelope({"slug": slug, "ref": ref, "content": runtime.skills.load_reference(slug, ref)})
         if slug:
@@ -23,19 +29,31 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
         return runtime.envelope(runtime.skills.resolve_intent(query))
 
     def seo_audit_landing_page(url: str | None = None, html: str | None = None, file: str | None = None) -> dict[str, Any]:
-        if html:
+        """Run a read-only technical SEO preflight on exactly one public URL, HTML string, or workspace-relative file.
+
+        Local and private network URLs are blocked unless the host explicitly enables them. File paths must remain
+        inside the configured workspace. The result includes findings and source details, not remediation changes.
+        """
+        supplied = sum(value is not None for value in (url, html, file))
+        if supplied != 1:
+            raise ValueError("Supply exactly one of url, html, or file")
+        if html is not None:
             return runtime.envelope(runtime.seo.audit_html_text(html))
-        if file:
+        if file is not None:
             return runtime.envelope(runtime.seo.audit_file(file))
-        if url:
+        if url is not None:
             return runtime.envelope(runtime.seo.audit_url(url))
         raise ValueError("Supply one of url, html, or file")
 
     def prospects_query(status: str | None = None, country: str | None = None, limit: int = 100) -> dict[str, Any]:
+        """Read prospect records from the local workspace database; this tool never discovers or exports records."""
+        if not 1 <= limit <= 500:
+            raise ValueError("limit must be between 1 and 500")
         rows = runtime.prospects.query(status=status, country=country, limit=limit)
         return runtime.envelope({"items": rows, "count": len(rows)})
 
     def safety_validate_command(command: str) -> dict[str, Any]:
+        """Check a proposed shell command against Agent-Marketer's safety patterns; this is advisory, not a sandbox."""
         return runtime.envelope(runtime.safety.validate_command(command))
 
     def reports_render_qahera(
@@ -45,6 +63,12 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
         summary: str = "",
         output_filename: str | None = None,
     ) -> dict[str, Any]:
+        """Render a bilingual QAHERA A4 report into the configured workspace reports directory.
+
+        Rendering writes a local artifact. It does not publish, email, or transmit the report.
+        """
+        if lang not in {"en", "ar"}:
+            raise ValueError("lang must be 'en' or 'ar'")
         return runtime.envelope(
             runtime.reports.render_qahera_html(
                 title=title,

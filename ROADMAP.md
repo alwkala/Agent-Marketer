@@ -1,54 +1,56 @@
 # Agent-Marketer Product & Engineering Roadmap
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
-> **Changelog:** [CHANGELOG.md](CHANGELOG.md)  
-> **Current Version:** `v0.16.0`
+> **Product strategy:** [docs/product/product-roadmap.md](docs/product/product-roadmap.md)  
+> **Current release:** `v0.16.0`
 
-This document tracks the forward-looking product and engineering roadmap for **Agent-Marketer**. Completed release history is maintained in [CHANGELOG.md](CHANGELOG.md).
+This roadmap tracks delivery toward the **open-source operating framework for marketing agents**. The current product is a framework/runtime with multiple host interfaces; it is not yet a complete agent operating system. Milestones below close that gap without overstating shipped capability.
 
----
+## Shipped foundation (`v0.10`–`v0.16`)
 
-## Status Legend
+- Paid acquisition skills and external MCP workflows for Google Ads and Meta Ads; guarded Google Ads Editor exports and QAHERA reporting.
+- Public-source B2B discovery, SQLite prospect pipeline, channel checks, and CRM-format exports.
+- Technical SEO preflight, marketing/research skills, report/document workflows, and local web UI.
+- Python `MarketingRuntime`, `WorkspaceContext`, CLI, MCP `stdio`, HTTP/OpenAPI Sidecar, SQLite storage, skills discovery, and safety primitives.
+- Codex and Claude Code MCP guides, bilingual OpenAI Ads planning/export boundary, host strategy, expanded contributor documentation.
 
-- **Completed** — Shipped and verified in `main`.
-- **In Progress** — Actively under development.
-- **Planned** — Scoped for an upcoming release.
-- **Postponed / Cancelled** — Explicitly deferred or superseded.
+## In progress (`v0.16.x` — Product and capability alignment)
 
----
+- [ ] Structured local audit logging and lifecycle summaries for runtime operations.
+- [ ] Strict docs and governance-link checks in CI.
+- [x] Unified product category: open-source operating framework/runtime for marketing agents; reserve “Marketing Agent Operating System” as long-term direction.
+- [x] Bilingual capability maturity matrix distinguishes native code, external provider access, manual/export workflows, and planned services.
+- [x] OpenAI Ads classified as planning and export analysis until an official API/MCP contract is verified.
 
-## Completed Foundation (`v0.10.0` – `v0.15.0`)
+## Planned (`v0.17.0` — Versioned Runtime Contracts)
 
-- **Paid Acquisition & MCP Integrations (`v0.10.0` – `v0.12.1`):** Integrated `google-ads-mcp`, `pipeboard-ads`, and `adspirer-analytics` with read-only audit discipline, `PAUSED` campaign defaults, and `QAHERA-PRINT-001` A4 HTML reporting.
-- **Open-Source Release (`v0.13.0` – `v0.14.0`):** Published under `AGPL-3.0` + [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md), scrubbed repository history, added `config/vertical_preset.yaml`, `tests/test_core.py`, and CI security checks.
-- **SEO Auditing, Plugin Harness & Bilingual Docs (`v0.15.0`):** Added `tidyfactor-seo` (`tools/seo_landing_audit.py`), `.agents/plugins/marketer/` (`auditor`, `guardian`, `operator`, `tools/safety_gate.py`), budget scenario stress-testing, and the 15-section bilingual MkDocs Material documentation portal.
+- [ ] **Capability manifest:** versioned schemas, effects, permissions, provider needs, host compatibility, and limits for each runtime operation.
+- [ ] **Skills/runtime reconciliation:** remove stale inferred routes and make callable actions explicit and verifiable.
+- [ ] **Adapter contract tests:** prove MCP, CLI, and HTTP share behavior; standardize provenance, errors, pagination, and partial results.
+- [ ] **Compatibility matrix:** dated host/provider versions; distinguish tested support from documented setup.
 
----
+## Planned (`v0.18.0` — Governed Runs & Durable Audit)
 
-## Completed (`v0.16.0` — Embeddable Runtime, Skills Bridge & Governance Hardening)
+- [ ] **Run lifecycle:** IDs, state transitions, timeout/cancellation, bounded retry, and idempotency where appropriate.
+- [ ] **Persistent redacted audit:** record host/actor, capability, effect, approval, source references, and outcome without secrets or raw client payloads.
+- [ ] **Policy hooks:** enforce workspace/provider scopes and human approval in the runtime, independent of host UX.
+- [ ] **Preview/commit separation:** explicit dry-run and approval boundaries before supported external writes.
+- [ ] **Retention/export controls:** allow operators to inspect and manage local audit history.
 
-- [x] **Embeddable Python SDK & Packaging (`pyproject.toml`):** Created `src/agent_marketer/` with `MarketingRuntime`, `WorkspaceContext`, `importlib.resources` packaged assets, and modular extras (`[web]`, `[crawl]`, `[browser]`, `[reports]`, `[mcp]`).
-- [x] **Skills & Agent Workflow Bridge:** Added `SkillsRegistry` (`list`, `get`, `load_reference`, `resolve_intent`) + normalized `.agents/skills/` dispatchers.
-- [x] **Host-Agnostic Sidecar & MCP Adapters:** Built headless FastAPI Sidecar (`/v1/skills*`, `/v1/seo/audit`, `/v1/prospects*`, `/v1/reports/qahera`, `/v1/jobs*`), MCP `stdio` adapter, unified SQLite WAL `DatabaseManager`, and SSRF/path-containment guards.
-- [x] **Governance Language Standardization & Safety Gates:** Unified English root governance files with `.ar.md` translations and expanded `tools/safety_gate.py` + `tests/test_safety_gate.py` + `tests/test_runtime.py`.
+## Planned (`v0.19.0` — Workflow & Connector Services)
 
-## In Progress (`v0.16.x` — CI & Audit Log Polishing)
+- [ ] **Connector registry:** discover configured providers, capabilities, health, scope needs, and manual/API boundaries.
+- [ ] **Workflow manifests:** versioned inputs, steps, checkpoints, outputs, and approval gates reusable across hosts.
+- [ ] **Resumable bounded runs:** resume local multi-step workflows with visible checkpoints and controlled async execution.
+- [ ] **Evaluation scenarios:** synthetic tests for evidence quality, workflow correctness, and approval/refusal behavior.
+- [ ] **Cross-channel analysis and vertical packs:** add only where official provider access and comparable measurement semantics are verified.
 
-- [ ] **Structured Audit Logging:** Persist read-only vs. approval-gated MCP execution summaries in local gitignored `data/logs/` for agency review.
-- [ ] **CI Docs Strictness:** Enforce `mkdocs build --strict` and governance link checks in `.github/workflows/ci-security.yml`.
+## Planned (`v1.0.0` — Marketing Agent Operating Framework)
 
----
+- [ ] **Stable public runtime APIs:** compatibility policy, migration guidance, and provider-neutral contracts based on demonstrated shared needs.
+- [ ] **Workspace lifecycle:** repeatable setup, upgrade, backup, recovery, and local/self-hosted deployment profiles.
+- [ ] **Evaluated reference workflows:** tested end-to-end marketing workflows and vertical skills with explicit capability boundaries.
+- [ ] **Optional native host packages:** ship only where native commands, hooks, discovery, marketplace installation, or lifecycle support justify maintenance cost.
+- [ ] **Operations and community readiness:** observability, security disclosure, release discipline, contributor onboarding, and compatibility support.
 
-## Planned (`v0.17.0` — Cross-Channel Intelligence & Vertical Packs)
-
-- [ ] **Search Console & GA4 Correlation:** Automated cross-referencing between `google_search_console`, `google_analytics`, and `google-ads-mcp` search term reports.
-- [ ] **Multi-Vertical Preset Packs:** Ready-to-use `config/vertical_preset.yaml` templates for E-commerce, B2B Services, SaaS, and Local Clinics.
-- [ ] **Extended Test Coverage:** Add integration test suites for `discover_prospects.py`, `export_crm.py`, and `doc-craft` report builders using synthetic fixtures.
-
----
-
-## Planned (`v1.0.0` — Production Agency & Educational Ecosystem)
-
-- [ ] **Unified CLI Entrypoint:** Single `agent-marketer` CLI wrapper for research, SEO audits, prospecting runs, and `QAHERA-PRINT-001` report generation.
-- [ ] **Containerized Self-Hosted Profile:** Optional Docker Compose setup for agencies running `web/app.py` and local LLM endpoints (`llama-cpp`).
-- [ ] **Educational Lab Curriculum:** Hands-on workshop labs aligned with **digital360.work** and **ePlusWeb** for community training.
+The `v1.0` framework coordinates marketing capabilities; it does not replace foundation models, agent hosts, ad platforms, CRMs, analytics, or human budget owners. Do not call a provider fully integrated without tested official access and end-to-end verification.

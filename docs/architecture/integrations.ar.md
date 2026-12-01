@@ -2,4 +2,6 @@
 
 <span class="status-badge status-external">EXTERNAL INTEGRATION</span>
 
-تُفصل التكاملات الخارجية بين طبقة MCP (`google-ads-mcp`، `pipeboard-ads`، `adspirer`) وطبقة مكتبات بايثون والنماذج المحلية (`llama-cpp` على المنفذ `8080`).
+يعتمد النظام نواة Runtime مشتركة تتصل بها واجهات المضيف عبر محولات MCP وCLI وHTTP/SDK. تتصل مزودات الإعلانات والتحليلات الخارجية من خلال عقود موثقة منفصلة؛ أما مكتبات Python والنماذج المحلية (`llama-cpp` على المنفذ `8080`) فتعمل داخل بيئة المشروع.
+
+لا تنشئ محولاً أصلياً لكل وكيل ما لم يضف قيمة خاصة بالمضيف. استخدم MCP للأدوات والموارد، وCLI للعمليات الحتمية وCI، وHTTP/OpenAPI للتطبيقات، والمهارات لتوجيه سير العمل. راجع [استراتيجية تكامل وكلاء البرمجة](../integrations/agent-hosts.ar.md) و[إضافة تكامل](../development/adding-integrations.ar.md).

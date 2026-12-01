@@ -74,7 +74,7 @@ def main(argv: list[str] | None = None) -> int:
         summary: dict[str, object] = {
             "capabilities": [
                 "Market Research & Competitor Teardowns (market-research)",
-                "Google Ads & Meta Ads Audits (google-ads-performance, meta-ads-performance)",
+                "Google Ads, Meta Ads & OpenAI Ads Planning (google-ads-performance, meta-ads-performance, openai-ads-performance)",
                 "Technical SEO & Schema JSON-LD Preflight (tidyfactor-seo)",
                 "B2B Prospecting Pipeline & CRM Export (prospect-pipeline, prospect-list-builder)",
                 "QAHERA-PRINT-001 Bilingual A4 Executive Reports (tidyfactor-marketing)",

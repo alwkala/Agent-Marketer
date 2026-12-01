@@ -2,7 +2,7 @@
 
 <span class="status-badge status-implemented">IMPLEMENTED</span>
 
-Agent-Marketer never hardcodes a single business model. Per `GEMINI.md` and the paid-acquisition skills, KPIs and campaign structures adapt automatically:
+The reporting and paid-acquisition playbooks support several business models. They guide the host agent to select suitable KPIs and campaign patterns; recommendations still depend on platform support and supplied account evidence:
 
 | Business Model | Primary Conversion Goal | Core KPIs | Recommended Ad Strategy |
 | :--- | :--- | :--- | :--- |

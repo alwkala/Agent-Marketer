@@ -79,6 +79,7 @@ plugins:
             Home: الرئيسية
             Getting Started: البداية السريعة
             Product: المنتج والقيمة
+            Adoption & Community: التبني والمجتمع
             Marketing Intelligence: استخبارات السوق
             Paid Acquisition: الإعلانات المدفوعة
             B2B Prospecting: التنقيب عن العملاء
@@ -109,6 +110,7 @@ nav:
       - product/use-cases.md
       - product/business-models.md
       - product/product-roadmap.md
+      - product/adoption-and-community.md
   - Marketing Intelligence:
       - marketing-intelligence/market-research.md
       - marketing-intelligence/competitor-analysis.md
@@ -147,6 +149,10 @@ nav:
       - architecture/integrations.md
       - architecture/repository-structure.md
   - Integrations:
+      - integrations/agent-hosts.md
+      - integrations/codex.md
+      - integrations/claude-code.md
+      - integrations/openai-ads.md
       - integrations/google-ads-mcp.md
       - integrations/meta-ads.md
       - integrations/pipeboard.md
@@ -183,6 +189,7 @@ nav:
       - development/testing.md
       - development/adding-skills.md
       - development/adding-integrations.md
+      - development/host-adapters.md
       - development/release-process.md
   - Reference:
       - reference/configuration-reference.md

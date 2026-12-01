@@ -17,12 +17,14 @@ This file summarizes the public operational status of **Agent-Marketer** compone
 | **Technical SEO & GEO Preflight** | `tools/seo_landing_audit.py`, `.agents/skills/tidyfactor-seo/SKILL.md` | `IMPLEMENTED` | `tests/test_core.py` |
 | **Google Ads Performance & GAQL** | `tools/google_ads/`, `.agents/skills/google-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `google-ads-mcp`, `pipeboard-ads`, `adspirer-analytics` |
 | **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `pipeboard-ads`, `adspirer-analytics` |
+| **OpenAI / ChatGPT Ads** | `.agents/skills/openai-ads-performance/SKILL.md` | `MANUAL / EXPORT WORKFLOW` | No verified public Ads API/MCP; user-provided/exported data only |
 | **B2B Prospecting Pipeline** | `tools/discover_prospects.py`, `tools/prospect_pipeline.py`, `tools/scout/` | `IMPLEMENTED` | SQLite + synthetic fixtures in `data/examples/` |
 | **CRM Export & Master Merge** | `tools/export_crm.py`, `tools/merge_prospects_master.py` | `IMPLEMENTED` | `tests/test_core.py` |
 | **Web Workspace UI** | `web/app.py` | `IMPLEMENTED` | `python -m compileall -q web tools` |
 | **Executive Reporting (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`, `tools/doc-craft/` | `IMPLEMENTED` | Bilingual A4 HTML / DOCX / PPTX |
-| **Plugin Harness & Safety Gate** | `.agents/plugins/marketer/`, `tools/safety_gate.py` | `IMPLEMENTED` | `tests/test_safety_gate.py`, `tests/test_core.py` |
+| **Antigravity Host Package & Safety Gate** | `.agents/plugins/marketer/`, `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`, `tests/test_core.py` |
 | **Embeddable Runtime SDK & Sidecar** | `src/agent_marketer/`, `pyproject.toml`, `agent-marketer` CLI | `IMPLEMENTED` | `tests/test_runtime.py` |
+| **Marketing Agent Operating Framework** | Runtime + skills + MCP/CLI/HTTP interfaces | `FOUNDATION / IN PROGRESS` | `docs/product/capabilities.md`, `ROADMAP.md` |
 | **Bilingual Documentation Portal** | `mkdocs.yml`, `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 
 ---

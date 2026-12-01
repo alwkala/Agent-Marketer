@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "agent-marketer"
 version = "0.16.0"
-description = "Host-agnostic AI Marketing Intelligence, Paid Acquisition Audit, B2B Prospecting & Executive Reporting Runtime."
+description = "Open-source operating framework and runtime that equips coding agents with specialized marketing skills, tools, integrations, and safeguards."
 readme = "README.md"
 license = { text = "AGPL-3.0-or-later" }
 requires-python = ">=3.11"

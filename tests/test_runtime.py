@@ -28,7 +28,10 @@ def test_runtime_isolation_and_skills_discovery(tmp_path: Path) -> None:
     assert runtime.db.db_path.is_file()
     skills = runtime.skills.list_skills()
     slugs = {s["slug"] for s in skills}
-    assert {"tidyfactor-seo", "google-ads-performance", "meta-ads-performance", "prospect-pipeline"}.issubset(slugs)
+    assert {"tidyfactor-seo", "google-ads-performance", "meta-ads-performance", "prospect-pipeline", "openai-ads-performance"}.issubset(slugs)
+    openai_skill = next(item for item in skills if item["slug"] == "openai-ads-performance")
+    assert openai_skill["safety_tier"] == "external"
+    assert openai_skill["runtime_actions"] == ["reports.render_qahera_html"]
 
     resolved = runtime.skills.resolve_intent("technical seo audit json-ld")
     assert any(m["slug"] == "tidyfactor-seo" for m in resolved["matches"])
@@ -111,6 +114,13 @@ def test_http_sidecar_and_mcp_dispatcher(tmp_path: Path) -> None:
     mcp_tools = build_mcp_dispatcher(ctx)
     assert mcp_tools["skills_list"]()["ok"] is True
     assert mcp_tools["safety_validate_command"]("pytest -q tests/")["data"]["safe"] is True
+    assert "read-only" in mcp_tools["seo_audit_landing_page"].__doc__
+    with pytest.raises(ValueError, match="exactly one"):
+        mcp_tools["seo_audit_landing_page"]()
+    with pytest.raises(ValueError, match="between 1 and 500"):
+        mcp_tools["prospects_query"](limit=501)
+    with pytest.raises(ValueError, match="lang must"):
+        mcp_tools["reports_render_qahera"](title="Test", lang="fr")
 
 
 def test_doctor_and_init_env(tmp_path: Path) -> None:

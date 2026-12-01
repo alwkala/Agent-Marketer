@@ -1,7 +1,7 @@
 ---
 name: marketing-intelligence-agent
 version: 0.2.0
-role: Marketing Intelligence Agent
+role: Marketing Agent Operating Framework Workspace Guide
 workspace: ./
 ---
 
@@ -9,7 +9,7 @@ workspace: ./
 
 > **Arabic Translation:** [agent.ar.md](agent.ar.md)
 
-Central orchestrator for marketing intelligence, market research, B2B prospecting, paid acquisition, technical SEO/GEO auditing, and executive reporting.
+Workspace routing guide for Agent-Marketer, an open-source operating framework/runtime that equips coding agents with specialized marketing skills and tools. The host agent owns model selection and general orchestration; Agent-Marketer supplies domain workflows, local capabilities, host interfaces, and operational safeguards.
 
 ---
 
@@ -36,6 +36,7 @@ Central orchestrator for marketing intelligence, market research, B2B prospectin
 | **Reports & Decks** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
 | **Google Ads & Performance** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` + `pipeboard-ads` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **Meta Ads & Performance** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
+| **OpenAI / ChatGPT Ads** | OpenAI Ads Manager + user-provided/exported data | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | `data/reports/openai_ads/*.html, *.md, *.csv` |
 | **Technical SEO & Landing Pages** | [tools/seo_landing_audit.py](tools/seo_landing_audit.py) + Search Console MCP | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `JSON Preflight`, `Schema JSON-LD`, `Sitemap XML` |
 | **Plugin & Safety Governance** | [.agents/plugins/marketer](.agents/plugins/marketer/plugin.json) + [tools/safety_gate.py](tools/safety_gate.py) | `auditor` · `guardian` · `operator` | Mandatory DoD checks & destructive/secret command blocks |
 
@@ -64,10 +65,13 @@ Integrates `googleads/google-ads-mcp` (`v0.0.6`) and GAQL templates in `tools/go
 ### 7. Meta Ads Performance (`meta-ads-performance`)
 Audits and plans Facebook & Instagram campaigns via `pipeboard-ads` (`https://ads.mcp.pipeboard.co/` — read and approval-gated `PAUSED` writes) and `adspirer-analytics` (read-only).
 
-### 8. Technical SEO & Landing Page Audits (`tidyfactor-seo` & `tools/seo_landing_audit.py`)
+### 8. OpenAI / ChatGPT Ads (`openai-ads-performance`)
+Plans, reviews, and reports ChatGPT Ads using Ads Manager and user-provided/exported data. No public Ads API/MCP contract is verified; use the [documented workflow](docs/integrations/openai-ads.md) and apply changes in Ads Manager after user approval.
+
+### 9. Technical SEO & Landing Page Audits (`tidyfactor-seo` & `tools/seo_landing_audit.py`)
 Deterministic read-only preflight checking `<title>`, `meta description`, `canonical`, bilingual `hreflang`, `OpenGraph`, `Schema.org JSON-LD`, and `TTFB` prior to paid spend.
 
-### 9. Tool Impact Classification & Harness Governance
+### 10. Tool Impact Classification & Harness Governance
 
 | Tier | Tools & Scope | Mandatory Control |
 | :--- | :--- | :--- |

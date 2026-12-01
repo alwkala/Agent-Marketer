@@ -36,6 +36,7 @@ workspace: ./
 | **التقارير والعروض** | [tools/doc-craft](tools/doc-craft) | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | `data/reports/*.docx, *.pptx` |
 | **إعلانات جوجل والأداء** | [tools/google_ads](tools/google_ads) + `google-ads-mcp` + `pipeboard-ads` | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **إعلانات ميتا والأداء** | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `data/reports/meta_ads/*.html, *.md` |
+| **إعلانات OpenAI / ChatGPT** | OpenAI Ads Manager + بيانات يقدّمها المستخدم أو يصدّرها | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | `data/reports/openai_ads/*.html, *.md, *.csv` |
 | **SEO التقني وصفحات الهبوط** | [tools/seo_landing_audit.py](tools/seo_landing_audit.py) + Search Console MCP | [tidyfactor-seo](.agents/skills/tidyfactor-seo/SKILL.md) | `JSON Preflight`, `Schema JSON-LD`, `Sitemap XML` |
 | **حوكمة الإضافة والأمان** | [.agents/plugins/marketer](.agents/plugins/marketer/plugin.json) + [tools/safety_gate.py](tools/safety_gate.py) | `auditor` · `guardian` · `operator` | التحقق الإلزامي (DoD) ومنع أوامر الهدم والأسرار |
 

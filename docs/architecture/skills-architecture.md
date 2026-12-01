@@ -2,4 +2,8 @@
 
 <span class="status-badge status-implemented">IMPLEMENTED</span>
 
-Agent-Marketer follows progressive disclosure: only skill names and descriptions load upfront; full `SKILL.md` and `references/` files (`commands -> workflows -> memory + tools-manifest`) load on demand for the active task (`google-ads-performance`, `meta-ads-performance`, `tidyfactor-seo`, `tidyfactor-marketing`, `market-research`, `prospect-list-builder`, `prospect-pipeline`, `agency-ops`).
+Agent-Marketer skills are domain playbooks, not autonomous agents. They supply task selection guidance, evidence rules, operating procedures, and output expectations to a host agent.
+
+The repository currently contains skills for Google Ads, Meta Ads, OpenAI Ads planning/export analysis, technical SEO, marketing strategy/copy, market research, prospect list building, prospect pipeline operations, and agency operations. `SkillsRegistry` discovers skill folders and can list/read references/resolve intent; intent resolution is lexical/metadata-based and does not orchestrate or execute a multi-step agent plan.
+
+Use progressive disclosure: load names and descriptions first, then the relevant `SKILL.md`, followed by `references/commands/`, `references/workflows/`, and stable `references/memory/` or tool manifests only when needed. Keep external provider access and manual workflows explicit in each skill.

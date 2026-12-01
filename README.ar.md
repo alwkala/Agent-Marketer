@@ -1,11 +1,11 @@
 <div align="center" dir="rtl">
 
-<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — منصة استخبارات التسويق وعمليات النمو" width="100%"/>
+<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — إطار تشغيل لوكلاء التسويق" width="100%"/>
 
-# وكيل التسويق الذكي — `Agent-Marketer v0.16.0`
-### منظومة استخبارات التسويق، وهندسة الحملات الإعلانية المدفوعة، وأتمتة الاستحواذ التجاري (B2B)
+# إطار تشغيل وكلاء التسويق — `Agent-Marketer v0.16.0`
+### إطار تشغيل مفتوح المصدر لوكلاء التسويق
 
-**من تطوير شركة الوكالة للحلول الرقمية (`Alwkala Digital Agency`) — مصمّم لتعظيم العائد الإعلاني، وخفض تكلفة الاستحواذ، وإصدار التقارير التنفيذية الجاهزة للطباعة.**
+**مهارات تسويقية قابلة لإعادة الاستخدام وأدوات Runtime محلية ومسارات مزودين وضوابط تشغيل لوكلاء البرمجة.**
 
 [![Version](https://img.shields.io/badge/Version-v0.16.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
@@ -20,8 +20,8 @@
 ---
 
 > [!NOTE]
-> **ودّع الجداول المبعثرة، وهدر الميزانيات الإعلانية، ومحتوى الذكاء الاصطناعي الإنشائي.**
-> يحوّل **Agent-Marketer** وكلاء الذكاء الاصطناعي إلى فريق نمو وتسويق رقمي متكامل؛ يجمع بين **هندسة حملات Google Ads وMeta Ads**، و**استكشاف والتحقق من عملاء B2B**، و**زحف واستخراج بيانات المنافسين محلياً**، و**أتمتة بوابات الموردين**، وإنتاج **دوسيهات A4 التنفيذية** في بيئة عمل موحدة وقابلة للتدقيق.
+> **Agent-Marketer هو إطار التشغيل المحيط بوكيلك التسويقي.**
+> يربط وكلاء مثل Codex وClaude Code بمهارات تسويقية وأدوات Runtime محلية عبر MCP وCLI وPython SDK وHTTP/OpenAPI. استخدمه لمسارات محددة في SEO والتنقيب عن شركات B2B وتحليل الحملات وإعداد التقارير، مع حدود واضحة بين الأدوات المحلية والمزودين الخارجيين والإجراءات التي تتطلب موافقة بشرية.
 
 ---
 
@@ -29,38 +29,40 @@
 
 ## لماذا Agent-Marketer؟
 
-| لمؤسسي الشركات ومديري النمو | لمديري الإعلانات وتسويق الأداء | لوكلاء الذكاء الاصطناعي والمهندسين |
+| لمشغلي التسويق والوكالات | لمطوري الوكلاء | للمساهمين |
 |---|---|---|
-| **مرن لأي نموذج أعمال**: يتكيف تلقائياً مع **التجارة الإلكترونية (`ROAS / AOV`)**، **الخدمات وB2B (`CPL / SQL`)**، **البرمجيات (`SaaS CAC`)**، و**التطبيقات (`CPI`)** دون قوالب جامدة. | **إعلانات مدفوعة بأقل هدر**: يفصل الأسواق مرتفعة النقرة عن منخفضة التكلفة، يبني قوائم كلمات سلبية استباقية، ويفكك أحداث القمع دون تكرار العدّ. | **توجيه معياري بالمهارات**: تحميل انتقائي للمهارات (`google-ads-performance`، `meta-ads-performance`، `tidyfactor-marketing`، `market-research`، `prospect-pipeline`). |
-| **قوائم عملاء موثقة بالأدلة**: كل كيان يخضع لفحص HTTP حي، إزالة التكرار في قاعدة `SQLite`، وإثراء القنوات الرسمية مع تصدير جاهز لأنظمة HubSpot وZoho وSalesforce. | **أمان تشغيلي صارم**: بوابة تأكيد ثنائية الخطوات (`Propose & Confirm`) لتعديلات `google-ads-mcp`، وتصدير حملات `Google Ads Editor` في وضع `Paused` افتراضياً. | **معالجة محلية أولاً**: تشغيل الزحف واستخراج الكيانات عبر `llama-cpp` المحلي (منفذ `8080`) لحماية سرية بيانات العملاء وتقليل تكلفة التوكنز. |
-| **إخراج تنفيذي بمعيار `QAHERA-PRINT-001` وفحص SEO المسبق**: تقارير `HTML A4` مع فحص آلي لجاهزية صفحة الهبوط (`tools/seo_landing_audit.py`) للوسوم والـ `JSON-LD` و`hreflang` و`TTFB` قبل إطلاق الإعلانات. | **مجلس توزيع الميزانيات (`3` سيناريوهات واختبار `±20%`)**: يقارن سيناريوهات الميزانية، ويفصل الإصلاحات التقنية الفورية عن مسار تشغيل المبيعات وتعديلات المتجر. | **بنية إضافة محصّنة (`plugins/marketer`)**: وكلاء فرعيون بالأدوار (`auditor` و`guardian` و`operator`)، وبوابة أوامر `safety_gate.py`، والتحقق الإلزامي (`DoD`). |
+| **مسارات عمل قابلة للتكرار**: استخدم أدلة لـSEO والتنقيب ومراجعة الحملات والتقارير. يتطلب وصول الحسابات موصلاً خارجياً معدّاً على حدة. | **Runtime واحد ومضيفون متعددون**: اربط عبر MCP أو CLI أو Python SDK أو HTTP/OpenAPI دون نسخ منطق التسويق لكل وكيل. | **وسّع طبقة واحدة في كل مرة**: أضف مهارة أو قدرة Runtime حتمية أو محول مزود أو حزمة مضيف وفق حدود المساهمة الموثقة. |
+| **راجع قبل التنفيذ**: ميّز النتائج المرتبطة بالمصادر والتوصيات عن الإجراءات التي تحتاج وصول المزود وموافقة المستخدم. | **حدود قدرات واضحة**: اكتشف الأدوات ومخططاتها وآثارها ومزوديها المدعومين دون الإيحاء بوصول حي غير متاح. | **توثيق ثنائي اللغة وقابل للتحقق**: اتبع المعمارية والأمثلة الاصطناعية وبوابات التحقق وإرشادات الإصدار. |
 
 ---
 
-## المميزات والقدرات الرئيسية للوكيل
+## قدرات إطار تشغيل وكلاء التسويق
 
 ### 1. تسويق الأداء وإدارة الحملات (`Google Ads` و`Meta Ads`)
 - **التكامل الرسمي مع Google Ads MCP (`googleads/google-ads-mcp` `v0.0.6`)**: استعلامات GAQL مهيكلة عبر [`tools/google_ads/gaql_library.yaml`](tools/google_ads/gaql_library.yaml)، فحص حقول الموارد (`metadata_get_resource_metadata`)، اكتشاف الحسابات والـ MCC، وإدارة الأصول والتصنيفات عبر آلية **Propose & Confirm** المحكومة بملف [`tools/google_ads/tools_config.yaml`](tools/google_ads/tools_config.yaml).
-- **الرابط الموحد Pipeboard All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: اتصال واحد عبر `OAuth 2.0` يوفر قراءة وكتابة كاملة عبر Google Ads (`google_ads_*`) وMeta Ads (`meta_ads_*`) وGA4 وSearch Console (تُنشأ الحملات بوضع `PAUSED` افتراضياً مع بوابة موافقة مسبقة و`30` استدعاءً أسبوعياً على الباقة المجانية).
+- **موصل Pipeboard All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: موصل OAuth اختياري يعرض أدوات Google Ads وMeta Ads وGA4 وSearch Console المتاحة لديه. يعتمد الوصول والكتابة على نطاقات المزود وإعداد الحساب والخطة الحالية وبوابات الموافقة؛ ولا يتحكم Agent-Marketer في توفر الموصل أو حصصه.
 - **طبقة التحليل القرائي (`Adspirer`)**: فحص أسعار النقرات وحجم البحث من `Keyword Planner`، ترجمة المعرفات الجغرافية (`geoTargetConstants`)، تقييم صحة تتبع التحويلات (`A–F`)، كشف الهدر الإعلاني، وتحليل حملات وإعلانات ومواضع ميتا مع الحفاظ على حصة الاستدعاءات.
 - **جسر `Google Ads Editor v2.14.2`**: توليد ملفات CSV متكاملة ومحققة الأحرف برمجياً (15 عنوان RSA، 4 أوصاف، روابط أقسام، مزايا، كلمات `Exact/Phrase`، وقوائم سلبية) مع إغلاق `AI Max` وتأكيد `EU political ads = No` ووضع الجمهور `Observation`.
 - **تحسين قائم على البيانات الفعلية**: تفكيك تكلفة بدء المحادثة والرد والعميل المؤهل في ميتا دون جمع الأحداث المتداخلة، قياس قمع الفيديو (`25% -> 50% -> 75% -> 100%`)، كشف الإجهاد الإعلاني، وقواعد الإيقاف والتوسيع (`+20% / 48h`).
 
 ### 2. التنقيب عن العملاء واستخبارات الأسواق (`B2B Intelligence`)
 - **خط التنقيب المتكرر (`tools/prospect_pipeline.py`)**: دورة حياة موثقة في قاعدة `SQLite` (`اكتشاف ← حفظ الأدلة ← توحيد ← منع التكرار ← تحقق ← إثراء ← تقييم ← تصدير`) وفق [`tools/PROSPECT_PIPELINE.md`](tools/PROSPECT_PIPELINE.md).
-- **محرك استكشاف ثلاثي الطبقات (`tools/discover_prospects.py`)**: يدعم متصفح التخفي **Camoufox**، و**Playwright Python**، وبديل الاسترداد المرن عبر **DuckDuckGo**.
+- **اكتشاف متدرج من الويب العام (`tools/discover_prospects.py`)**: يستخدم أدوات البحث/المتصفح المهيأة مثل Camoufox أو Playwright أو بديل DuckDuckGo لأبحاث الأعمال العامة، مع احترام ضوابط الوصول وعدم تجاوز المصادقة أو CAPTCHA.
 - **التحقق من القنوات والبريد (`tools/scout/`)**: استخراج الحسابات الرسمية للشركات عبر المنصات الاجتماعية وفحص صلاحية البريد الإلكتروني عبر `DNS / SMTP`.
 - **الزحف والاستخراج الذكي (`crawl4ai` و`scrapegraphai` عبر `requirements.txt`)**: تحويل صفحات الويب إلى Markdown نظيف واستخراج الأسعار والكيانات محلياً عبر `llama-cpp`.
 
 ### 3. لوحة التحكم المحلية والتكامل مع الـ CRM
 - **لوحة التنقيب المحلية (`web/app.py`)**: واجهة FastAPI عربية RTL (`http://127.0.0.1:8000`) لتصفية النتائج حسب الدولة والفئة والحالة وتصدير CSV.
-- **حزم التكامل مع أنظمة CRM (`tools/export_crm.py`)**: تصدير مباشر لـ **HubSpot** و**Zoho** و**Salesforce** و**Google Contacts** (تظل مخرجات `data/` الفعلية متجاهَلة تماماً في Git).
+- **ملفات استيراد CRM (`tools/export_crm.py`)**: توليد CSV بصيغ HubSpot وZoho وSalesforce وGoogle Contacts لمراجعتها واستيرادها يدوياً؛ لا تمثل مزامنة حية عبر API. تبقى مخرجات التشغيل في `data/` مستبعدة من Git.
 
 ### 4. هندسة التقارير والمستندات التنفيذية (`QAHERA-PRINT-001` و`doc-craft`)
 - **قالب التقارير التنفيذية [`tools/google_ads/qahera_report_template.html`](tools/google_ads/qahera_report_template.html)**: صفحات `A4` قياسية (`210mm × 297mm`)، غلاف داكن بفهرس `2×2`، خطوط `Alexandria / Cairo / Inter`، عزل ثنائي الاتجاه بـ `<bdi>`، أيقونات `SVG` خالية من الإيموجي، وشريط طباعة عائم.
 - **محرك المستندات المتعدد (`tools/doc-craft/`)**: توليد متزامن لتقارير `PDF` و`HTML` و`DOCX` وعروض `PPTX` (16:9).
 
-### 5. مكتبة وقت التشغيل القابلة للتضمين وخدمة `Sidecar` وخادم `MCP` (`v0.16.0`)
+### 5. Runtime التسويق وواجهات المضيفين (`v0.16.0`)
+- **دليل Codex وقناة ChatGPT Ads:** راجع [دليل تكامل Codex](docs/integrations/codex.ar.md) لربط خادم MCP المحلي. يدعم Agent-Marketer تخطيط إعلانات ChatGPT وتحليل البيانات المصدّرة والتقارير عبر [دليل OpenAI Ads Manager](docs/integrations/openai-ads.ar.md)؛ ولا يوجد عقد API/MCP عام موثّق حتى الآن.
+- **Runtime واحد ووكلاء متعددون:** استخدم [استراتيجية تكامل الوكلاء](docs/integrations/agent-hosts.ar.md) لـCodex وClaude Code وعملاء MCP وCLI وHTTP. الإضافات الأصلية محولات اختيارية تضيف قيمة خاصة بالمضيف؛ لا يوجد منتج مستقل لإنشاء الإضافات.
+- **نمو المجتمع والمساهمة:** راجع [خطة التبني والمجتمع](docs/product/adoption-and-community.ar.md) و[دليل المساهمة](docs/development/contributing.ar.md) و[قائمة محولات الوكلاء](docs/development/host-adapters.ar.md).
 - **حزمة Python SDK وأمر `agent-marketer` ([`pyproject.toml`](pyproject.toml))**: تثبيت معياري بتبعيات اختيارية (`[web]`، `[crawl]`، `[browser]`، `[reports]`، `[mcp]`) وتضمين `MarketingRuntime` مع عزل `WorkspaceContext` و`SQLite WAL`.
 - **جسر المهارات والتكامل العام ([`docs/architecture/runtime-sdk.ar.md`](docs/architecture/runtime-sdk.ar.md))**: تشغيل `agent-marketer serve --mode http` (مخطط `OpenAPI` وطابور `/v1/jobs`) أو `agent-marketer serve --mode mcp` مع استكشاف مهارات `.agents/skills/` عبر `SkillsRegistry`.
 
@@ -70,21 +72,15 @@
 
 ```mermaid
 flowchart TB
-    U["المستخدم / مدير النمو"] --> AG["وكيل Antigravity + Agent-Marketer"]
-    AG --> RULES["القواعد: GEMINI.md + agent.md"]
-    AG --> SKILLS["المهارات: google-ads-performance · meta-ads-performance · tidyfactor-marketing · market-research · prospect-pipeline"]
-
-    SKILLS --> ADS["طبقة الإعلانات المدفوعة"]
-    ADS --> GMCP["google-ads-mcp v0.0.6 (استعلام GAQL، أصول، تصنيفات)"]
-    ADS --> PB["Pipeboard All Ads (ads.mcp.pipeboard.co)"]
-    ADS --> ADSP["Adspirer Analytics (قراءة جوجل وميتا)"]
-    ADS --> GEDIT["ملفات Google Ads Editor CSV ومخططات ميتا"]
-
-    SKILLS --> INTEL["طبقة استخبارات B2B وخطوط الأنابيب"]
-    INTEL --> DISC["discover_prospects.py (Camoufox / Playwright / DDG)"]
-    INTEL --> SCOUT["tools/scout + crawl4ai + scrapegraphai"]
-    INTEL --> CRM["tools/export_crm.py (HubSpot / Zoho / Salesforce)"]
-    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3 (متجاهَل في Git)")]
+    User["مشغل تسويق / مطور وكيل"] --> Host["مضيف الوكيل: Codex أو Claude Code أو MCP أو CI"]
+    Host --> Interfaces["MCP / CLI / Python SDK / HTTP"]
+    Host --> Skills["مهارات التسويق وإرشادات المستودع"]
+    Interfaces --> Runtime["MarketingRuntime"]
+    Skills --> Runtime
+    Runtime --> Modules["SEO / التنقيب / التقارير / الأمان"]
+    Modules --> Workspace[("مساحة محلية: SQLite وملفات مخرجات")]
+    Modules --> External["مزودون خارجيون: إعداد مستقل"]
+    Modules --> Outputs["QAHERA / CSV استيراد CRM / واجهة محلية"]
 
     AG --> OUT["المخرجات التنفيذية"]
     OUT --> QAHERA["data/reports/**/*.html (معيار QAHERA-PRINT-001 A4)"]
@@ -179,6 +175,7 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 |---|---|---|---|
 | **إعلانات جوجل** | [google-ads-performance](.agents/skills/google-ads-performance/SKILL.md) | `google-ads-mcp` + `pipeboard-ads` + Editor CSV | `data/reports/google_ads/*.html, *.md, *.csv` |
 | **إعلانات ميتا** | [meta-ads-performance](.agents/skills/meta-ads-performance/SKILL.md) | `pipeboard-ads` + `adspirer-analytics` + Meta Ads Manager | `data/reports/meta_ads/*.html, *.md` |
+| **إعلانات OpenAI / ChatGPT** | [openai-ads-performance](.agents/skills/openai-ads-performance/SKILL.md) | Ads Manager + بيانات المستخدم المصدّرة | `data/reports/openai_ads/*.html, *.md, *.csv` |
 | **النصوص والـ CRO** | [tidyfactor-marketing](.agents/skills/tidyfactor-marketing/SKILL.md) | طبقة القرارات CDL + فحص `P/H/E/S/R/V/D` | إعلانات، صفحات هبوط، سلاسل بريد |
 | **أبحاث السوق** | [market-research](.agents/skills/market-research/SKILL.md) | `crawl4ai` + `scrapegraphai` (`requirements.txt`) | `data/crawls/*.json`, `data/insights/*.json` |
 | **تنقيب B2B** | [prospect-pipeline](.agents/skills/prospect-pipeline/SKILL.md) | `tools/prospect_pipeline.py` + `tools/scout/` | `data/prospects/*.xlsx, *.sqlite3` |

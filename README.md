@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Marketing Intelligence & Growth Operations Platform" width="100%"/>
+<img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Operating Framework for Marketing Agents" width="100%"/>
 
 # Agent-Marketer `v0.16.0`
-### Autonomous Marketing Intelligence, Paid Performance Growth & B2B Acquisition Suite
+### Open-Source Operating Framework for Marketing Agents
 
-**Built by Alwkala Digital Agency (`الوكالة للحلول الرقمية`) — Engineered for Measurable Pipeline, Lower Acquisition Costs, and Print-Ready Executive Reporting.**
+**Reusable marketing skills, local runtime tools, provider workflows, and operational safeguards for coding agents.**
 
 [![Version](https://img.shields.io/badge/Version-v0.16.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
@@ -20,18 +20,17 @@
 ---
 
 > [!NOTE]
-> **Stop Running Disconnected Spreadsheets, Blind Ad Spend, and Generic AI Fluff.**
-> **Agent-Marketer** turns autonomous coding and growth agents into a full-stack commercial growth operator—unifying **Google Ads & Meta Ads performance engineering**, **verified B2B account discovery**, **stealth web intelligence**, **vendor portal automation**, and **boardroom-ready A4 PDF/HTML dossiers** inside one auditable workspace.
+> **Agent-Marketer is the operating framework around your marketing agent.**
+> It connects host agents such as Codex and Claude Code to specialized marketing skills and local runtime capabilities through MCP, CLI, Python SDK, and HTTP/OpenAPI. Use it for defined workflows across SEO, B2B prospecting, campaign analysis, and reporting, with explicit boundaries between local tools, external providers, and human-approved actions.
 
 ---
 
 ## Why Agent-Marketer
 
-| For Founders & Commercial Directors | For Performance Marketers | For AI Agents & Growth Engineers |
+| For Marketing Operators & Agencies | For Agent Developers | For Contributors |
 |---|---|---|
-| **Built for Any Business Model**: Adapts KPI scorecards, campaign architectures, and bidding logic across **E-Commerce (`ROAS / AOV`)**, **B2B & High-Ticket Services (`CPL / SQL`)**, **SaaS (`CAC / Trial-to-Paid`)**, and **Mobile Apps (`CPI`)**. | **Zero-Waste Paid Acquisition**: Separates high-CPC and low-CPC geos, blocks retail curiosity traps with validated negative keyword lists, and deduplicates overlapping Meta/Google funnel events before reporting. | **Modular Skill Routing**: Progressive skill loading across `google-ads-performance`, `meta-ads-performance`, `tidyfactor-marketing`, `market-research`, `prospect-pipeline`, and `agency-ops`. |
-| **Evidence-Backed B2B Pipeline**: Every prospect record is HTTP-verified, deduplicated in SQLite, enriched across public company channels, and exported directly for HubSpot, Zoho, Salesforce, and Google Contacts. | **Guarded Account Safety**: Enforces two-step `Propose & Confirm` checksums on `google-ads-mcp` mutations, `Paused` defaults on Google Ads Editor CSVs, and strict Read-Only separation on reporting connectors. | **Local-First & Cost-Controlled**: Runs content crawling and entity extraction against local `llama-cpp` (`port 8080`) first, keeping sensitive client data private and token costs predictable. |
-| **Executive `QAHERA-PRINT-001` & Technical SEO Preflight (`tools/seo_landing_audit.py`)**: Produces `A4` HTML print packages alongside deterministic landing-page SEO checks (`<title>`, meta, canonical, bilingual `hreflang`, OpenGraph, JSON-LD, and `TTFB`) before ad spend scales. | **3-Scenario Council & Two-Track Remediation**: Evaluates `As-Is / Optimize / Hybrid Scale` budgets under `±20%` stress testing, separating immediate technical ad controls from sales/operations changes. | **Harness & Plugin Safety (`plugins/marketer`)**: Role-scoped subagents (`auditor`, `guardian`, `operator`), `PreToolUse` command safety gate (`tools/safety_gate.py`), and verified `DoD` gates. |
+| **Run repeatable workflows**: Use playbooks for SEO, prospecting, campaign review, and executive reporting. External account access depends on separately configured providers. | **One runtime, multiple hosts**: Connect through MCP, CLI, Python SDK, or HTTP/OpenAPI instead of forking marketing logic per agent. | **Extend one layer at a time**: Add a skill, a deterministic runtime capability, a provider adapter, or a host package using documented contribution boundaries. |
+| **Review before acting**: Distinguish sourced findings and recommendations from actions that require provider access and human approval. | **Clear capability boundaries**: Discover tools, schemas, safety effects, and supported providers without implying unsupported live access. | **Bilingual and testable docs**: Follow the architecture, synthetic examples, verification gates, and release guidance. |
 
 ---
 
@@ -39,28 +38,31 @@
 
 ### 1. Paid Performance Marketing (`Google Ads` & `Meta Ads`)
 - **Official Google Ads MCP Integration (`googleads/google-ads-mcp` `v0.0.6`)**: Structured GAQL querying via [`tools/google_ads/gaql_library.yaml`](tools/google_ads/gaql_library.yaml), resource schema inspection (`metadata_get_resource_metadata`), accessible/MCC account discovery, and guarded asset/label mutations (`Propose -> Checksum -> Confirm`) governed by [`tools/google_ads/tools_config.yaml`](tools/google_ads/tools_config.yaml).
-- **Pipeboard Unified All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: Single OAuth 2.0 Streamable HTTP connection providing full read+write management across Google Ads (`google_ads_*`), Meta Ads (`meta_ads_*`), GA4, and Search Console (`PAUSED` by default, with mandatory user confirmation gates and `30` executions/week across `2` ad account slots on Free).
+- **Pipeboard All Ads MCP (`https://ads.mcp.pipeboard.co/`)**: Optional OAuth Streamable HTTP provider exposing its available Google Ads, Meta Ads, GA4, and Search Console tools. Access and write operations depend on the provider's current scopes, account setup, plan, and approval gates; Agent-Marketer does not own that connector's availability or quotas.
 - **Read-Only Fallback & Quota-Aware Analytics (`Adspirer`)**: Supports live Keyword Planner CPC/volume research, geo constant resolution, conversion tracking grading (`A–F`), wasted-spend diagnostics, and Meta Ads campaign/creative/placement/demographic audits.
 - **Google Ads Editor `v2.14.2` Bulk Bridge**: Generates character-validated, multi-campaign CSV build sheets (`Exact`/`Phrase` keywords, 15-headline/4-description RSAs, Sitelinks, Callouts, Negatives) defaulting to `Paused` with `Presence` geo-targeting, `EU political ads = No`, `AI Max = Off` under `Maximize clicks`, and `Observation` audiences.
 - **Business-Model-Agnostic Optimization**: Dedicated playbooks in [`.agents/skills/google-ads-performance/SKILL.md`](.agents/skills/google-ads-performance/SKILL.md) and [`.agents/skills/meta-ads-performance/SKILL.md`](.agents/skills/meta-ads-performance/SKILL.md) for empirical segment pruning, video retention funnels (`25% -> 50% -> 75% -> 100%`), creative fatigue thresholds, and 48h/72h kill-scale rules.
 
 ### 2. B2B Prospecting, Web Crawling & Intelligence
 - **Iterative SQLite Prospect Pipeline (`tools/prospect_pipeline.py`)**: End-to-end state machine (`Discover -> Store raw evidence -> Normalize -> Deduplicate -> Verify -> Enrich -> Score -> Export`) documented in [`tools/PROSPECT_PIPELINE.md`](tools/PROSPECT_PIPELINE.md).
-- **3-Layer Resilient Discovery (`tools/discover_prospects.py`)**: Combines **Camoufox** stealth browser (anti-fingerprinting/Cloudflare resistance), **Playwright Python**, and a **DuckDuckGo** no-browser fallback.
+- **Layered Public-Web Discovery (`tools/discover_prospects.py`)**: Uses configured browser/search tooling (Camoufox, Playwright, or DuckDuckGo fallback) for public business research. Respect access controls; do not bypass authentication or CAPTCHAs.
 - **Multi-Platform Channel & SMTP Verification (`tools/scout/`)**: Discovers official public company channels (LinkedIn, Instagram, TikTok, YouTube, GitHub, Linktree) and verifies email deliverability via DNS/SMTP checks.
 - **AI Crawling & Extraction (`crawl4ai` & `scrapegraphai` via `requirements.txt`)**: Clean Markdown conversion and structured entity/pricing extraction powered by local `llama-cpp` (`http://localhost:8080`) with cloud fallback.
 
 ### 3. Local Mission Control WebUI & CRM Export
 - **Local Discovery Dashboard (`web/app.py`)**: FastAPI + Uvicorn RTL web interface (`http://127.0.0.1:8000`) for filtering prospects by country/category/status, running async discovery jobs, and exporting CSVs.
-- **CRM Export Ready (`tools/export_crm.py`)**: Synchronized import packs for **HubSpot**, **Zoho**, **Salesforce**, and **Google Contacts** (all runtime outputs in `data/` remain git-ignored).
+- **CRM Import Files (`tools/export_crm.py`)**: Generates CSV files formatted for **HubSpot**, **Zoho**, **Salesforce**, and **Google Contacts**. These are user-reviewed imports, not live CRM API synchronization; runtime outputs in `data/` remain git-ignored.
 
 ### 4. Executive Print & Document Engineering (`QAHERA-PRINT-001` & `doc-craft`)
 - **`QAHERA-PRINT-001` A4 HTML Standard (`tools/google_ads/qahera_report_template.html`)**: Fixed `210mm × 297mm` `.qhr-print-sheet` layout, dark executive cover with `2×2` TOC, `Alexandria` / `Cairo` / `Inter` typography, `<bdi dir="ltr">` isolation, zero emojis, pure inline SVGs, and floating `A4 PDF` print toolbar hidden on `@media print`.
 - **Multi-Format `doc-craft` Engine (`tools/doc-craft/`)**: Programmatic synthesis from Python or Markdown into **A4 PDF**, **Interactive HTML**, **Word (`.docx`)**, and **16:9 Widescreen PowerPoint (`.pptx`)**.
 
-### 5. Embeddable Runtime SDK, HTTP Sidecar & MCP Server (`v0.16.0`)
+### 5. Marketing Agent Runtime & Host Interfaces (`v0.16.0`)
 - **Python SDK & `agent-marketer` CLI ([`pyproject.toml`](pyproject.toml))**: Install with modular extras (`[web]`, `[crawl]`, `[browser]`, `[reports]`, `[mcp]`) and embed `MarketingRuntime` with isolated `WorkspaceContext` and `DatabaseManager` (`SQLite WAL`).
 - **Host-Agnostic Sidecar & Skills Bridge ([`docs/architecture/runtime-sdk.md`](docs/architecture/runtime-sdk.md))**: Run `agent-marketer serve --mode http` (OpenAPI 3.1 + async `/v1/jobs`) or `agent-marketer serve --mode mcp` with programmatic discovery over `.agents/skills/` via `SkillsRegistry`.
+- **Codex and ChatGPT Ads:** Configure the local MCP server using the [Codex integration guide](docs/integrations/codex.md). ChatGPT Ads planning and exported-data reporting are supported through [OpenAI Ads Manager workflows](docs/integrations/openai-ads.md); no public account API/MCP is currently verified.
+- **One Runtime, Multiple Agent Hosts:** Use the [host integration strategy](docs/integrations/agent-hosts.md) for Codex, Claude Code, other MCP clients, CLI, and HTTP. Native plugins are thin optional adapters when they add host-specific value; there is no separate Plugin Creator product.
+- **Community Growth & Contributions:** See the [adoption and community plan](docs/product/adoption-and-community.md), [contribution guide](CONTRIBUTING.md), and [host adapter checklist](docs/development/host-adapters.md).
 
 ---
 
@@ -68,26 +70,15 @@
 
 ```mermaid
 flowchart TB
-    U["Growth Operator / User"] --> AG["Antigravity Agent + Agent-Marketer"]
-    AG --> RULES["Workspace Rules: GEMINI.md + agent.md"]
-    AG --> SKILLS["Skills: google-ads-performance · meta-ads-performance · tidyfactor-marketing · market-research · prospect-pipeline"]
-
-    SKILLS --> ADS["Paid Ads Layer"]
-    ADS --> GMCP["google-ads-mcp v0.0.6 (GAQL, Assets, Labels)"]
-    ADS --> PB["Pipeboard All Ads (ads.mcp.pipeboard.co)"]
-    ADS --> ADSP["Adspirer Analytics (Read-Only Google & Meta)"]
-    ADS --> GEDIT["Google Ads Editor CSV + Meta Blueprints"]
-
-    SKILLS --> INTEL["B2B Intelligence & Pipeline"]
-    INTEL --> DISC["discover_prospects.py (Camoufox / Playwright / DDG)"]
-    INTEL --> SCOUT["tools/scout + crawl4ai + scrapegraphai"]
-    INTEL --> CRM["tools/export_crm.py (HubSpot / Zoho / Salesforce)"]
-    INTEL --> SQLITE[("data/prospects/prospect_pipeline.sqlite3 (git-ignored)")]
-
-    AG --> OUT["Deliverables"]
-    OUT --> QAHERA["data/reports/**/*.html (QAHERA-PRINT-001 A4)"]
-    OUT --> DOCCRAFT["tools/doc-craft (.pdf, .docx, .pptx)"]
-    OUT --> WEB["web/app.py (Local FastAPI UI)"]
+    User["Marketing operator / agent developer"] --> Host["Agent host: Codex, Claude Code, MCP client, CI"]
+    Host --> Interfaces["MCP / CLI / Python SDK / HTTP"]
+    Host --> Skills["Marketing skills and repository guidance"]
+    Interfaces --> Runtime["MarketingRuntime"]
+    Skills --> Runtime
+    Runtime --> Modules["SEO / Prospecting / Reports / Safety"]
+    Modules --> Workspace[("Local workspace: SQLite and artifacts")]
+    Modules --> External["External providers: separately configured"]
+    Modules --> Outputs["QAHERA / CRM import CSV / local UI"]
 ```
 
 ---

@@ -17,12 +17,14 @@
 | **تدقيق SEO وGEO التقني** | `tools/seo_landing_audit.py`، `.agents/skills/tidyfactor-seo/SKILL.md` | `IMPLEMENTED` | `tests/test_core.py` |
 | **تسويق الأداء Google Ads** | `tools/google_ads/`، `.agents/skills/google-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `google-ads-mcp`، `pipeboard-ads`، `adspirer-analytics` |
 | **تسويق الأداء Meta Ads** | `.agents/skills/meta-ads-performance/SKILL.md` | `IMPLEMENTED` + `EXTERNAL INTEGRATION` | `pipeboard-ads`، `adspirer-analytics` |
+| **إعلانات OpenAI / ChatGPT** | `.agents/skills/openai-ads-performance/SKILL.md` | `MANUAL / EXPORT WORKFLOW` | لا يوجد API/MCP عام متحقق؛ بيانات يقدّمها المستخدم أو يصدّرها فقط |
 | **مسار التنقيب عن عملاء B2B** | `tools/discover_prospects.py`، `tools/prospect_pipeline.py`، `tools/scout/` | `IMPLEMENTED` | SQLite + أمثلة تجريبية في `data/examples/` |
 | **التصدير للـ CRM والدمج** | `tools/export_crm.py`، `tools/merge_prospects_master.py` | `IMPLEMENTED` | `tests/test_core.py` |
 | **واجهة الويب المحلية** | `web/app.py` | `IMPLEMENTED` | `python -m compileall -q web tools` |
 | **التقارير التنفيذية (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`، `tools/doc-craft/` | `IMPLEMENTED` | HTML A4 ثنائي اللغة / DOCX / PPTX |
-| **حوكمة الإضافة وبوابة الأمان** | `.agents/plugins/marketer/`، `tools/safety_gate.py` | `IMPLEMENTED` | `tests/test_safety_gate.py`، `tests/test_core.py` |
+| **حزمة مضيف Antigravity وبوابة الأمان** | `.agents/plugins/marketer/`، `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`، `tests/test_core.py` |
 | **مكتبة وقت التشغيل وSidecar** | `src/agent_marketer/`، `pyproject.toml`، أمر `agent-marketer` | `IMPLEMENTED` | `tests/test_runtime.py` |
+| **إطار تشغيل وكلاء التسويق** | Runtime + مهارات + واجهات MCP/CLI/HTTP | `FOUNDATION / IN PROGRESS` | `docs/product/capabilities.ar.md`، `ROADMAP.ar.md` |
 | **بوابة التوثيق ثنائية اللغة** | `mkdocs.yml`، `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 
 ---

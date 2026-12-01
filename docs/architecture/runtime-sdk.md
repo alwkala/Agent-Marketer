@@ -1,6 +1,6 @@
 # Embeddable Runtime, SDK & Sidecar Architecture
 
-**Agent-Marketer** (`v0.16.0+`) can be used both as an internal repository toolkit and as a **host-agnostic software component** embedded into external Python services, web applications, desktop clients, or MCP-compatible agent orchestrators.
+**Agent-Marketer** (`v0.16.0+`) is the framework/runtime layer that equips compatible coding-agent hosts with marketing skills and operations. It can also be embedded into Python services, web applications, desktop clients, and MCP-compatible orchestrators. The host still owns general agent orchestration and lifecycle.
 
 ---
 
@@ -12,6 +12,8 @@
 | **Headless HTTP Sidecar** | `agent-marketer serve --mode http` | Any web backend (PHP, Node.js, Go) or Desktop app (Electron, Wails) |
 | **MCP Server** | `agent-marketer serve --mode mcp` | Claude, Antigravity, and any MCP client consuming tools + `skill://` resources |
 | **Unified CLI** | `agent-marketer <group> <action>` | CI pipelines, shell scripts, and deterministic `SKILL.md` tool dispatch |
+
+For Codex setup, exposed tool behavior, and troubleshooting, see [Codex Integration](../integrations/codex.md).
 
 ---
 
@@ -76,3 +78,5 @@ All endpoints return a consistent JSON envelope:
   }
 }
 ```
+
+The local MCP tools also return this envelope. Their descriptions state whether they read workspace data or write a local report. External ad account mutations are not performed by this local server; connect a separately approved ads MCP and follow [approval gates](../security/approval-gates.md). The `safety_validate_command` tool is advisory and is not a replacement for the host's execution sandbox.

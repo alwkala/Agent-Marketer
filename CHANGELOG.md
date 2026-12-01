@@ -6,6 +6,19 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ---
 
+## [Unreleased]
+
+### Operating Framework Positioning, OpenAI Ads Skill & MCP Validation
+
+- **OpenAI / ChatGPT Ads Skill ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
+  - Added `openai-ads-performance` skill for Ads Manager and user-provided/exported data workflows (no verified public API/MCP) and updated [cli.py](src/agent_marketer/cli.py) and [tests/test_runtime.py](tests/test_runtime.py).
+- **MCP Tool Validation ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
+  - Added tool docstrings and stricter input validation for `seo_audit_landing_page` (mutually exclusive `url`/`html`/`file`), `prospects_query` (`1 <= limit <= 500`), and `reports_render_qahera` (`lang in {"en", "ar"}`).
+- **Bilingual Documentation & Host Adapters (`docs/`, [mkdocs.yml](mkdocs.yml)):**
+  - Added bilingual (`en` + `ar`) guides for `agent-hosts`, `codex`, `claude-code`, `openai-ads`, `host-adapters`, and `adoption-and-community`, and updated [pyproject.toml](pyproject.toml), [ROADMAP.md](ROADMAP.md), and [status.md](status.md).
+
+---
+
 ## [0.16.0] - 2026-12-01
 
 ### Embeddable Runtime SDK, Generic HTTP/OpenAPI Sidecar, MCP Server & Skills Bridge

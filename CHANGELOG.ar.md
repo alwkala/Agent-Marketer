@@ -6,6 +6,19 @@
 
 ---
 
+## [Unreleased]
+
+### إطار عمل الوكيل التسويقي ومهارة OpenAI Ads والتحقق من MCP
+
+- **مهارة OpenAI / ChatGPT Ads ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
+  - إضافة مهارة `openai-ads-performance` لتدفقات Ads Manager والبيانات المصدّرة (بدون API/MCP عام موثق)، وتحديث [cli.py](src/agent_marketer/cli.py) و [tests/test_runtime.py](tests/test_runtime.py).
+- **التحقق من مدخلات MCP ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
+  - إضافة توثيق للأدوات والتحقق الصارم من المدخلات في `seo_audit_landing_page` و `prospects_query` و `reports_render_qahera`.
+- **التوثيق ثنائي اللغة ومحولات المضيفين (`docs/`، [mkdocs.yml](mkdocs.yml)):**
+  - إضافة أدلة ثنائية اللغة لـ `agent-hosts` و `codex` و `claude-code` و `openai-ads` و `host-adapters` و `adoption-and-community`، وتحديث [pyproject.toml](pyproject.toml) و [ROADMAP.ar.md](ROADMAP.ar.md) و [status.ar.md](status.ar.md).
+
+---
+
 ## [0.16.0] - 2026-12-01
 
 ### مكتبة وقت التشغيل (`Runtime SDK`) وخدمة `Sidecar` وخادم `MCP` وجسر المهارات
