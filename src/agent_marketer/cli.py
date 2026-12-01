@@ -62,6 +62,13 @@ def main(argv: list[str] | None = None) -> int:
     openapi_p = sub.add_parser("export-openapi", help="Export OpenAPI JSON schema for any host client")
     openapi_p.add_argument("--out", default="openapi.json")
 
+    # sync
+    sync_p = sub.add_parser("sync", help="Safely sync code and skills from a local repo or GitHub URL without overwriting data/ or .env")
+    sync_p.add_argument("--source", default="https://github.com/alwkala/Agent-Marketer", help="Local path or GitHub URL of upstream Agent-Marketer")
+    sync_p.add_argument("--target", default=".", help="Path to target workspace/archive repository (default: current directory)")
+    sync_p.add_argument("--branch", default="main", help="Git branch to clone when --source is a URL (default: main)")
+    sync_p.add_argument("--dry-run", action="store_true", help="Preview files to sync without writing changes")
+
     args = parser.parse_args(argv)
     runtime = MarketingRuntime(_ctx_from_args(args))
 
@@ -132,6 +139,13 @@ def main(argv: list[str] | None = None) -> int:
         app = create_sidecar_app(runtime.context)
         Path(args.out).write_text(json.dumps(app.openapi(), indent=2), encoding="utf-8")
         print(f"Exported OpenAPI schema to {args.out}")
+        return 0
+
+    if args.group == "sync":
+        from agent_marketer.core.sync import safe_sync_workspace
+
+        result = safe_sync_workspace(args.source, Path(args.target), dry_run=args.dry_run, branch=args.branch)
+        print(json.dumps(runtime.envelope(result), ensure_ascii=False, indent=2))
         return 0
 
     return 1

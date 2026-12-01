@@ -143,3 +143,30 @@ def test_doctor_and_init_env(tmp_path: Path) -> None:
     assert (tmp_path / ".env").is_file()
     second = init_env_file(tmp_path)
     assert second["created"] is False
+
+
+def test_safe_sync_preserves_operational_data(tmp_path: Path) -> None:
+    from agent_marketer.core.sync import safe_sync_workspace
+
+    src = tmp_path / "upstream"
+    dst = tmp_path / "private_archive"
+    (src / "src").mkdir(parents=True)
+    (src / "src" / "app.py").write_text("v = '0.16.0'\n", encoding="utf-8")
+    (src / "data").mkdir()
+    (src / "data" / "example.csv").write_text("upstream\n", encoding="utf-8")
+    (src / ".env").write_text("UPSTREAM=1\n", encoding="utf-8")
+
+    (dst / "data").mkdir(parents=True)
+    (dst / "data" / "client.sqlite3").write_text("PRIVATE_DB", encoding="utf-8")
+    (dst / ".env").write_text("CLIENT_SECRET=keep\n", encoding="utf-8")
+
+    dry = safe_sync_workspace(src, dst, dry_run=True)
+    assert dry["dry_run"] is True
+    assert dry["files_synced"] == 1
+    assert not (dst / "src" / "app.py").exists()
+
+    res = safe_sync_workspace(src, dst, dry_run=False)
+    assert res["files_synced"] == 1
+    assert (dst / "src" / "app.py").read_text(encoding="utf-8") == "v = '0.16.0'\n"
+    assert (dst / "data" / "client.sqlite3").read_text(encoding="utf-8") == "PRIVATE_DB"
+    assert (dst / ".env").read_text(encoding="utf-8") == "CLIENT_SECRET=keep\n"
