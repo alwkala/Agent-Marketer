@@ -11,7 +11,7 @@
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
 [![RTL & LTR](https://img.shields.io/badge/BiDi-English%20%26%20Arabic%20RTL-4F46E5?style=for-the-badge)](README.ar.md)
 
-[ English ](README.md) • [ العربية ](README.ar.md) • [ Documentation Portal ](https://alwkala.github.io/Agent-Marketer/) • [ Docs Source (`docs/`) ](docs/index.md)
+[ English ](README.md) • [ العربية ](README.ar.md) • [ Documentation Portal ](https://alwkala.github.io/Agent-Marketer/) • [ Discussions ](https://github.com/alwkala/Agent-Marketer/discussions) • [ Support ](SUPPORT.md)
 
 </div>
 

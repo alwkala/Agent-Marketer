@@ -8,6 +8,8 @@
 
 ### حوكمة الإضافات وبوابات الأمان، مهارة `tidyfactor-seo` وفحص صفحات الهبوط، ومجلس الميزانيات
 
+- **منظومة المجتمع والدعم والاختبارات (`tidyfactor-github`):**
+  - تفعيل **GitHub Discussions** (الإعلانات والمجتمع)، إضافة [`SUPPORT.md`](SUPPORT.md)، إغلاق طلب الاعتماديات المتعارض `#15`، وإضافة فحص `pip install --dry-run -r requirements.txt` في [`ci-security.yml`](.github/workflows/ci-security.yml).
 - **منظومة التوثيق الشاملة (`MkDocs Material` + GitHub Pages):**
   - إنشاء بوابة التوثيق الثنائية اللغة ([`mkdocs.yml`](mkdocs.yml)، [`requirements-docs.txt`](requirements-docs.txt)، [`docs/`](docs/index.md) و[`docs/index.ar.md`](docs/index.ar.md)) عبر 15 قسماً تغطي المنتج، استخبارات التسويق، الإعلانات المدفوعة، التنقيب، الأمان، الترخيص المزدوج، التعليم (`digital360.work` و`ePlusWeb.com`)، والمعمارية والمرجع التقني، مع سير عمل النشر [`.github/workflows/docs.yml`](.github/workflows/docs.yml).
 
