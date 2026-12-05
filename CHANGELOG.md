@@ -12,6 +12,7 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 - **Meta Ads & WhatsApp MCP Routing ([AGENTS.md](AGENTS.md), [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
   - Added Official Meta Ads MCP (`meta-ads` -> `https://mcp.facebook.com/ads`) and WhatsApp Business Tools MCP (`whatsapp-business-tools` -> `https://mcp.facebook.com/whatsapp_business_tools`) to the Meta Ads capability routing matrix and provider fallback order alongside `pipeboard-ads` and `adspirer-analytics`.
+  - Hardened Meta access token (`EAA...`) and `Bearer` secret detection/redaction in [ci-security.yml](.github/workflows/ci-security.yml), [safety.py](src/agent_marketer/core/safety.py), and [audit.py](src/agent_marketer/core/audit.py), and added safe MCP server-name discovery to `doctor` ([doctor.py](src/agent_marketer/core/doctor.py)).
 
 ### Operating Framework Positioning, OpenAI Ads Skill & MCP Validation
 

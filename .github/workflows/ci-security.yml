@@ -45,6 +45,8 @@ jobs:
           tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
           secret_patterns = [
               ("pipeboard_token", re.compile(r"pipeboard_[A-Za-z0-9]{10,}")),
+              ("meta_access_token", re.compile(r"EAA[0-9A-Za-z]{20,}")),
+              ("bearer_token", re.compile(r"Bearer\s+[0-9A-Za-z\-._~+/]{20,}")),
               ("google_api_key", re.compile(r"AIza[0-9A-Za-z\-_]{20,}")),
               ("github_token", re.compile(r"gh[ps]_[A-Za-z0-9]{20,}")),
               ("openai_key", re.compile(r"sk-[A-Za-z0-9]{20,}")),

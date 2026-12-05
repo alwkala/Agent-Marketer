@@ -12,6 +12,7 @@
 
 - **توجيه Meta Ads و WhatsApp MCP ([AGENTS.md](AGENTS.md)، [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
   - إضافة خادم Meta Ads MCP الرسمي (`meta-ads` -> `https://mcp.facebook.com/ads`) وخادم WhatsApp Business Tools MCP (`whatsapp-business-tools` -> `https://mcp.facebook.com/whatsapp_business_tools`) إلى مصفوفة قدرات Meta Ads وترتيب أولوية المزودين بجانب `pipeboard-ads` و `adspirer-analytics`.
+  - تعزيز كشف وحجب رموز Meta (`EAA...`) و`Bearer` في [ci-security.yml](.github/workflows/ci-security.yml) و [safety.py](src/agent_marketer/core/safety.py) و [audit.py](src/agent_marketer/core/audit.py)، وإضافة فحص آمن لأسماء خوادم MCP في `doctor` ([doctor.py](src/agent_marketer/core/doctor.py)).
 
 ### إطار عمل الوكيل التسويقي ومهارة OpenAI Ads والتحقق من MCP
 

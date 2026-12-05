@@ -10,7 +10,7 @@ from typing import Any
 from agent_marketer.core.context import WorkspaceContext
 
 _SECRET_VALUE_RE = re.compile(
-    r"(Bearer\s+[A-Za-z0-9\-._~+/]+=*|pipeboard_[A-Za-z0-9]{8,}|AIza[0-9A-Za-z\-_]{16,}|gh[ps]_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9]{16,})",
+    r"(Bearer\s+[A-Za-z0-9\-._~+/]+=*|EAA[0-9A-Za-z]{20,}|pipeboard_[A-Za-z0-9]{8,}|AIza[0-9A-Za-z\-_]{16,}|gh[ps]_[A-Za-z0-9]{16,}|sk-[A-Za-z0-9]{16,})",
     re.IGNORECASE,
 )
 _SENSITIVE_KEYS = frozenset({"token", "api_key", "apikey", "secret", "password", "authorization", "client_secret"})

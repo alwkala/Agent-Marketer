@@ -15,7 +15,7 @@ BLOCKED_COMMAND_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("destructive_pwsh_remove", re.compile(r"\bRemove-Item\b[^\n]*(-Recurse|-r)\b[^\n]*\b(C:\\|/|\*|~)(?:\s|$|\"|')", re.IGNORECASE)),
     ("force_push_main", re.compile(r"\bgit\s+push\b[^\n]*(--force|-f)\b[^\n]*\b(main|master)\b", re.IGNORECASE)),
     ("stage_secret_file", re.compile(r"\bgit\s+add\b[^\n]*(\.env\b|client_secret|mcp_config\.json)", re.IGNORECASE)),
-    ("inline_secret_token", re.compile(r"(pipeboard_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z\-_]{20,}|gh[ps]_[A-Za-z0-9]{20,})")),
+    ("inline_secret_token", re.compile(r"(EAA[0-9A-Za-z]{20,}|pipeboard_[A-Za-z0-9]{10,}|AIza[0-9A-Za-z\-_]{20,}|gh[ps]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,})")),
     ("hard_reset_workspace", re.compile(r"\bgit\s+reset\s+--hard\b", re.IGNORECASE)),
 )
 

@@ -89,10 +89,10 @@ Adapt objectives, tracking checks, and KPI scorecards strictly to the business m
 
 ### 1. Evaluate (Maximum-History Audit)
 
-1. Run `get_connections_status` and `list_meta_campaigns` (`ad_account_id`) to identify currency, account status, active/paused count, and earliest campaign date.
-2. Run `get_meta_campaign_performance` over the widest stored history (`start_date` / `end_date`), noting any partial-period warning returned by the cache.
-3. Run `analyze_meta_ad_performance` (with `include_video_metrics=true`), `analyze_meta_wasted_spend` (with `include_placements=true`, `include_fatigue=true`), and `get_meta_audience_insights` (`breakdown_type="all"`) over the exact same verified date window.
-4. If tracking anomalies appear (zero conversions or `0.00` value), run `audit_conversion_tracking(platform="meta_ads", account_id=...)`.
+1. Check account readiness and currency: use `meta-ads` (Official Meta Ads MCP) reporting/account tools when authenticated, or `get_connections_status` and `list_meta_campaigns` (`ad_account_id`) via `adspirer-analytics` (falling back to `pipeboard-ads` `meta_ads_get_account_info` / `meta_ads_get_campaigns`).
+2. Pull campaign performance over the widest stored history (`start_date` / `end_date` or `meta-ads` insights), noting any partial-period warning.
+3. Pull ad-level video/creative metrics (`analyze_meta_ad_performance` with `include_video_metrics=true` or `meta-ads` ad insights), wasted spend / placements / fatigue (`analyze_meta_wasted_spend`), and audience breakdowns (`get_meta_audience_insights` with `breakdown_type="all"`) over the exact same verified date window.
+4. If tracking anomalies appear (zero conversions or `0.00` value), inspect Signals/Datasets in `meta-ads` or run `audit_conversion_tracking(platform="meta_ads", account_id=...)`.
 5. **Early-Month Fallback (`Days 1–3`):** When `this_month` returns sparse/zero data at the start of a month, pull `last_30d` as a separate comparison table (never merge date ranges) and surface **Cost per Messaging Conversation / Lead** when `purchase_roas` is empty.
 
 ### 2. Plan & Create (Next-Cycle Campaign Blueprint)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -63,6 +64,21 @@ def _is_importable(module_name: str) -> bool:
     return importlib.util.find_spec(module_name) is not None
 
 
+def _read_configured_mcp_servers(mcp_config_path: Path | None = None) -> dict[str, Any]:
+    """Read configured MCP server names without exposing URLs, headers, or credentials."""
+    path = mcp_config_path or (Path.home() / ".gemini" / "config" / "mcp_config.json")
+    if not path.is_file():
+        return {"config_present": False, "configured": []}
+    try:
+        parsed = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"config_present": True, "configured": []}
+    servers = parsed.get("mcpServers") if isinstance(parsed, dict) else None
+    if not isinstance(servers, dict):
+        return {"config_present": True, "configured": []}
+    return {"config_present": True, "configured": sorted(str(name) for name in servers.keys())}
+
+
 def run_doctor(context: WorkspaceContext, *, project_root: Path | None = None) -> dict[str, Any]:
     """Runs read-only environment, dependency, skills, and config checks."""
     root = (project_root or Path(__file__).resolve().parents[3]).resolve()
@@ -81,6 +97,7 @@ def run_doctor(context: WorkspaceContext, *, project_root: Path | None = None) -
     env_file = root / ".env"
     env_example = root / ".env.example"
     configured_env_keys = [k for k in ENV_KEYS_TO_CHECK if bool(os.environ.get(k, "").strip())]
+    mcp_servers = _read_configured_mcp_servers()
 
     skills = SkillsRegistry(context).list_skills()
     db_exists = context.effective_db_path.is_file()
@@ -119,6 +136,7 @@ def run_doctor(context: WorkspaceContext, *, project_root: Path | None = None) -
             "env_example_present": env_example.is_file(),
             "configured_keys": configured_env_keys,
         },
+        "mcp_servers": mcp_servers,
         "ready_for_core": py_ok and extras_status["core"]["ready"],
         "recommendations": recommendations,
     }

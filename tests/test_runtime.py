@@ -213,3 +213,28 @@ def test_audit_logger_redaction_context_pack_and_cli_envelopes(tmp_path: Path, c
     err_out = json.loads(capsys.readouterr().out)
     assert err_out["ok"] is False
     assert err_out["error"]["type"] == "ValueError"
+
+
+def test_meta_token_redaction_command_block_and_doctor_mcp_names(tmp_path: Path) -> None:
+    from agent_marketer.core.doctor import _read_configured_mcp_servers
+
+    ws = tmp_path / "ws"
+    rt = MarketingRuntime.from_path(ws)
+
+    fake_meta_token = "EAAP" + "A1B2C3D4E5F6G7H8I9J0K1L2"
+    check = rt.safety.validate_command(f"curl -H 'Authorization: Bearer {fake_meta_token}'")
+    assert check["safe"] is False
+    assert check["rule"] == "inline_secret_token"
+
+    rt.context.emit("test.meta_event", {"raw": f"token={fake_meta_token}"})
+    last = rt.audit_tail(limit=1)[0]
+    assert fake_meta_token not in last["payload"]["raw"]
+    assert "[REDACTED]" in last["payload"]["raw"]
+
+    mcp_cfg = tmp_path / "mcp_config.json"
+    mcp_cfg.write_text(
+        '{"mcpServers": {"meta-ads": {"serverUrl": "https://mcp.facebook.com/ads", "headers": {"Authorization": "Bearer secret"}}}}',
+        encoding="utf-8",
+    )
+    info = _read_configured_mcp_servers(mcp_cfg)
+    assert info == {"config_present": True, "configured": ["meta-ads"]}
