@@ -79,13 +79,23 @@ def build_mcp_dispatcher(context: WorkspaceContext) -> dict[str, Callable[..., A
             )
         )
 
+    def skills_references(slug: str) -> dict[str, Any]:
+        """List relative reference markdown paths for a skill without loading their contents."""
+        return runtime.envelope({"slug": slug, "references": runtime.skills.list_references(slug)})
+
+    def audit_summary() -> dict[str, Any]:
+        """Read aggregated, redacted runtime lifecycle summary from the local workspace audit log."""
+        return runtime.envelope(runtime.audit_summary())
+
     return {
         "skills_list": skills_list,
         "skills_resolve": skills_resolve,
+        "skills_references": skills_references,
         "seo_audit_landing_page": seo_audit_landing_page,
         "prospects_query": prospects_query,
         "safety_validate_command": safety_validate_command,
         "reports_render_qahera": reports_render_qahera,
+        "audit_summary": audit_summary,
     }
 
 

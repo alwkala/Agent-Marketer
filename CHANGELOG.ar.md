@@ -8,6 +8,11 @@
 
 ## [Unreleased]
 
+### توجيه خوادم Meta Ads و WhatsApp Business Tools MCP الرسمية
+
+- **توجيه Meta Ads و WhatsApp MCP ([AGENTS.md](AGENTS.md)، [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
+  - إضافة خادم Meta Ads MCP الرسمي (`meta-ads` -> `https://mcp.facebook.com/ads`) وخادم WhatsApp Business Tools MCP (`whatsapp-business-tools` -> `https://mcp.facebook.com/whatsapp_business_tools`) إلى مصفوفة قدرات Meta Ads وترتيب أولوية المزودين بجانب `pipeboard-ads` و `adspirer-analytics`.
+
 ### إطار عمل الوكيل التسويقي ومهارة OpenAI Ads والتحقق من MCP
 
 - **مهارة OpenAI / ChatGPT Ads ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
@@ -16,6 +21,10 @@
   - إضافة مهارة `landing-page-architect` المنسّقة لربط `market-research` ومهارات الإعلانات بمحركات التصميم (`qahera-ui`، `tidyfactor-design`، `tidyfactor-styler`، `tidyfactor-cinematic`) مع مرجع مستقل وبوابة فحص `tidyfactor-seo`.
 - **التحقق من مدخلات MCP ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
   - إضافة توثيق للأدوات والتحقق الصارم من المدخلات في `seo_audit_landing_page` و `prospects_query` و `reports_render_qahera`.
+- **المزامنة الآمنة لمساحة العمل (`agent-marketer sync` — [sync.py](src/agent_marketer/core/sync.py)):**
+  - إضافة أمر `agent-marketer sync` لدعم التحديث عبر روابط GitHub (`--branch`، `--dry-run`) أو المسارات المحلية مع حماية `data/` و`.env` و`*.sqlite3`.
+- **المسار 1 — النواة وهندسة السياق والتدقيق المنقّح (`v0.16.x` — [audit.py](src/agent_marketer/core/audit.py)):**
+  - إضافة `AuditLogger` مع تنقيح تلقائي للأسرار داخل `<workspace_dir>/audit/runtime_audit.jsonl`، ودعم التحميل التدريجي في `SkillsRegistry`، وتوسيع CLI بأوامر `prospects query` و`reports render` و`audit tail|summary` و`--version` و`--format` وأغلفة الأخطاء الموحّدة ([adr-0001-core-and-context.ar.md](docs/architecture/adr-0001-core-and-context.ar.md)).
 - **التوثيق ثنائي اللغة ومحولات المضيفين (`docs/`، [mkdocs.yml](mkdocs.yml)):**
   - إضافة أدلة ثنائية اللغة لـ `agent-hosts` و `codex` و `claude-code` و `openai-ads` و `host-adapters` و `adoption-and-community`، وتحديث [pyproject.toml](pyproject.toml) و [ROADMAP.ar.md](ROADMAP.ar.md) و [status.ar.md](status.ar.md).
 

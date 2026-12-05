@@ -114,8 +114,22 @@ def test_http_sidecar_and_mcp_dispatcher(tmp_path: Path) -> None:
     assert safety_resp.status_code == 200
     assert safety_resp.json()["data"]["safe"] is False
 
+    refs_resp = client.get("/v1/skills/landing-page-architect/references", headers=headers)
+    assert refs_resp.status_code == 200
+    assert "references/conversion-anatomy.md" in refs_resp.json()["data"]["references"]
+
+    compact_resp = client.get("/v1/skills/landing-page-architect?compact=true", headers=headers)
+    assert compact_resp.status_code == 200
+    assert "content" not in compact_resp.json()["data"]
+
+    audit_resp = client.get("/v1/audit/summary", headers=headers)
+    assert audit_resp.status_code == 200
+    assert audit_resp.json()["data"]["total_recent"] >= 1
+
     mcp_tools = build_mcp_dispatcher(ctx)
     assert mcp_tools["skills_list"]()["ok"] is True
+    assert "references/conversion-anatomy.md" in mcp_tools["skills_references"]("landing-page-architect")["data"]["references"]
+    assert mcp_tools["audit_summary"]()["data"]["total_recent"] >= 1
     assert mcp_tools["safety_validate_command"]("pytest -q tests/")["data"]["safe"] is True
     seo_doc = mcp_tools["seo_audit_landing_page"].__doc__
     assert seo_doc is not None and "read-only" in seo_doc
@@ -170,3 +184,32 @@ def test_safe_sync_preserves_operational_data(tmp_path: Path) -> None:
     assert (dst / "src" / "app.py").read_text(encoding="utf-8") == "v = '0.16.0'\n"
     assert (dst / "data" / "client.sqlite3").read_text(encoding="utf-8") == "PRIVATE_DB"
     assert (dst / ".env").read_text(encoding="utf-8") == "CLIENT_SECRET=keep\n"
+
+
+def test_audit_logger_redaction_context_pack_and_cli_envelopes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    import json
+    from agent_marketer import cli
+
+    ws = tmp_path / "ws"
+    rt = MarketingRuntime.from_path(ws)
+    rt.context.emit("test.secret_event", {"token": "super_secret", "note": "Bearer abc1234567890"})
+    summary = rt.audit_summary()
+    assert summary["total_recent"] >= 1
+    last = rt.audit_tail(limit=1)[0]
+    assert last["payload"]["token"] == "[REDACTED]"
+    assert "[REDACTED]" in last["payload"]["note"]
+
+    pack = rt.skills.get_context_pack("landing-page-architect", include_content=False)
+    assert "content" not in pack
+    assert "references/conversion-anatomy.md" in pack["references"]
+
+    rc = cli.main(["--workspace", str(ws), "prospects", "query", "--limit", "10"])
+    assert rc == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["ok"] is True and out["data"]["count"] == 0
+
+    err_rc = cli.main(["--workspace", str(ws), "sync", "--source", str(tmp_path / "missing"), "--target", str(ws)])
+    assert err_rc == 1
+    err_out = json.loads(capsys.readouterr().out)
+    assert err_out["ok"] is False
+    assert err_out["error"]["type"] == "ValueError"

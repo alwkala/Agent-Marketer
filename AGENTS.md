@@ -25,7 +25,7 @@ When operating inside this workspace, you act as the **Agent-Marketer Marketing 
 | **SEO & Landing Preflight** | `.agents/skills/tidyfactor-seo/SKILL.md` | `agent-marketer seo audit` / `tools/seo_landing_audit.py` |
 | **Conversion Landing Pages** | `.agents/skills/landing-page-architect/SKILL.md` | `qahera-ui` / `tidyfactor-*` + `tidyfactor-seo` |
 | **Google Ads Performance** | `.agents/skills/google-ads-performance/SKILL.md` | `google-ads-mcp`, `pipeboard-ads`, `tools/google_ads/` |
-| **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `pipeboard-ads`, `adspirer-analytics` |
+| **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `meta-ads` (Official Meta Ads MCP), `pipeboard-ads`, `adspirer-analytics` |
 | **OpenAI / ChatGPT Ads** | `.agents/skills/openai-ads-performance/SKILL.md` | OpenAI Ads Manager + user-provided/exported data |
 | **Market Research** | `.agents/skills/market-research/SKILL.md` | `crawl4ai`, `scrapegraphai`, `tools/doc-craft/` |
 | **B2B Prospecting** | `.agents/skills/prospect-pipeline/SKILL.md` | `tools/prospect_pipeline.py`, `tools/discover_prospects.py`, `tools/scout/` |
@@ -42,12 +42,18 @@ When a user starts a first-run session, asks you to introduce yourself/capabilit
 3. **Offer Guided Setup (With Confirmation):** If any dependencies or `.env` are missing, offer to run:
    - `agent-marketer onboard --init-env` (creates `.env` from `.env.example` without overwriting existing files)
    - `agent-marketer onboard --install --profile web|research|mcp|full` (installs the needed `pyproject.toml` extras)
-   - Guide MCP configuration (`~/.gemini/config/mcp_config.json`) for `google-ads-mcp`, `pipeboard-ads`, or `adspirer-analytics`.
+   - Guide MCP configuration (`~/.gemini/config/mcp_config.json`) for `meta-ads`, `whatsapp-business-tools`, `google-ads-mcp`, `pipeboard-ads`, or `adspirer-analytics`.
 
 ---
 
 ## 4. Mandatory Guardrails
 
 - **Read-Only First:** Run read-only diagnostics (`adspirer-analytics`, `seo_landing_audit.py`, GAQL queries) before proposing any budget or campaign mutations.
+- **Campaign Follow-up & Provider Fallback Order:** When following up on live campaigns, use this exact order before falling back to local `data/reports/` or manual exports:
+  1. **`adspirer-analytics` (Global Plugin):** Use `adspirer-analytics-*` skills / plugin CLI for read-only cross-channel reporting, attribution, and funnel diagnosis (note: it is a Global Plugin, not an MCP server in `<mcp_servers>`).
+  2. **`meta-ads` (Official Meta Ads MCP):** Use for live Meta Ads reporting, creatives, catalogs, signals, A/B tests, and `PAUSED`-default campaign management via `https://mcp.facebook.com/ads` (`Facebook Login for Business` OAuth 2.0), respecting configured Ads MCP Server Rules.
+  3. **`pipeboard-ads` (MCP):** Use for live Google Ads, Meta Ads (fallback when `meta-ads` is unauthenticated), and other ad platforms—especially as the immediate live fallback if `google-ads-mcp` returns a `Test Account` / developer-token restriction.
+  4. **`google-ads-mcp` (MCP):** Use for direct Google Ads GAQL queries when Explorer/Basic/Standard access is active.
+  5. **Local Reports / Exports:** Offer `data/reports/` or user-provided `CSV`/`JSON` exports only after live paths are unavailable or when the user requests offline review.
 - **`PAUSED` & Approval Gates:** All new ad campaigns default to `PAUSED` and require explicit user confirmation before execution.
 - **Public Business Data Only:** Never extract or store private personal dossiers; use relative project paths only (no `file:///` links) and never commit tokens or client dumps.

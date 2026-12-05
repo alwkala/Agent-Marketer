@@ -25,6 +25,9 @@
 | **التقارير التنفيذية (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`، `tools/doc-craft/` | `IMPLEMENTED` | HTML A4 ثنائي اللغة / DOCX / PPTX |
 | **حزمة مضيف Antigravity وبوابة الأمان** | `.agents/plugins/marketer/`، `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`، `tests/test_core.py` |
 | **مكتبة وقت التشغيل وSidecar** | `src/agent_marketer/`، `pyproject.toml`، أمر `agent-marketer` | `IMPLEMENTED` | `tests/test_runtime.py` |
+| **التدقيق المنقّح وهندسة السياق** | `src/agent_marketer/core/audit.py`، `src/agent_marketer/core/skills.py` | `IMPLEMENTED` | `runtime_audit.jsonl`، التحميل التدريجي، `tests/test_runtime.py` |
+| **المزامنة الآمنة (`agent-marketer sync`)** | `src/agent_marketer/core/sync.py`، `agent-marketer sync` | `IMPLEMENTED` | تحديث الكود مع حماية `data/` و`.env` و`*.sqlite3` |
+| **حوكمة CI والاختبارات والتوثيق الصارم** | `.github/workflows/ci-security.yml`، `.github/workflows/docs.yml` | `IMPLEMENTED` | `ruff`، `pytest`، `mkdocs build --strict`، وتطابق `VERSION` |
 | **إطار تشغيل وكلاء التسويق** | Runtime + مهارات + واجهات MCP/CLI/HTTP | `FOUNDATION / IN PROGRESS` | `docs/product/capabilities.ar.md`، `ROADMAP.ar.md` |
 | **بوابة التوثيق ثنائية اللغة** | `mkdocs.yml`، `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 

@@ -157,6 +157,38 @@ class SkillsRegistry:
             raise FileNotFoundError(f"Skill reference not found: {slug}/{rel_path}")
         return target.read_text(encoding="utf-8", errors="replace")
 
+    def list_references(self, slug: str) -> list[str]:
+        """List relative reference files inside a skill directory without reading their bodies."""
+        root = self._skills_root()
+        if root is None:
+            raise FileNotFoundError("No .agents/skills directory resolved in workspace.")
+        skill_dir = (root / slug).resolve()
+        if not skill_dir.is_relative_to(root.resolve()) or not skill_dir.is_dir():
+            raise FileNotFoundError(f"Unknown skill: {slug!r}")
+        refs_dir = skill_dir / "references"
+        if not refs_dir.is_dir():
+            return []
+        return sorted(
+            p.relative_to(skill_dir).as_posix()
+            for p in refs_dir.rglob("*.md")
+            if p.is_file()
+        )
+
+    def get_context_pack(self, slug: str, *, include_content: bool = False) -> dict[str, Any]:
+        """Return a progressive-disclosure metadata pack for a skill, deferring heavy bodies by default."""
+        root = self._skills_root()
+        if root is None:
+            raise FileNotFoundError("No .agents/skills directory resolved in workspace.")
+        skill_dir = (root / slug).resolve()
+        skill_file = skill_dir / "SKILL.md"
+        if not skill_dir.is_relative_to(root.resolve()) or not skill_file.is_file():
+            raise FileNotFoundError(f"Unknown or invalid skill: {slug!r}")
+        pack = _parse_skill_file(slug, skill_file).to_dict()
+        pack["references"] = self.list_references(slug)
+        if include_content:
+            pack["content"] = skill_file.read_text(encoding="utf-8", errors="replace")
+        return pack
+
     def resolve_intent(self, query: str) -> dict[str, Any]:
         """Matches a free-text intent against skill descriptions and dispatcher commands."""
         q_tokens = {tok for tok in re.split(r"[^a-z0-9\u0600-\u06ff]+", query.lower()) if len(tok) > 1}

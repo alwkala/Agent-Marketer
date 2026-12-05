@@ -35,11 +35,15 @@ from agent_marketer import MarketingRuntime
 
 runtime = MarketingRuntime.from_path("./workspace_data", mode="read_only")
 
-# Discover skills and resolve user intent
+# Discover skills and resolve user intent (progressive disclosure)
 matches = runtime.skills.resolve_intent("audit landing page schema and meta tags")
+pack = runtime.skills.get_context_pack("landing-page-architect", include_content=False)
 
 # Run SSRF-safe HTML/URL SEO preflight
 audit = runtime.seo.audit_html_text("<html><head><title>Example</title></head><body><h1>Hi</h1></body></html>")
+
+# Inspect redacted local lifecycle audit summary
+summary = runtime.audit_summary()
 
 # Render QAHERA-PRINT-001 deliverable
 report = runtime.reports.render_qahera_html(

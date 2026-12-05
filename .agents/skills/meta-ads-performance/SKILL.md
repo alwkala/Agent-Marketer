@@ -1,30 +1,52 @@
 ---
 name: meta-ads-performance
 description: >-
-  Audit, plan, and optimize Meta Ads (Facebook and Instagram) performance marketing across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services, Apps) using Pipeboard All Ads MCP (meta_ads_*), read-only Adspirer Meta analytics, tidyfactor-marketing creative frameworks, and QAHERA-PRINT-001 A4 HTML executive reporting.
+  Audit, plan, and optimize Meta Ads (Facebook and Instagram) performance marketing across any business model (E-Commerce, B2B Lead Gen, SaaS, Local Services, Apps) using Official Meta Ads MCP (meta-ads), Pipeboard All Ads MCP (meta_ads_*), read-only Adspirer Meta analytics, tidyfactor-marketing creative frameworks, and QAHERA-PRINT-001 A4 HTML executive reporting.
 ---
 
 # Meta Ads Performance Marketing
 
-Operational playbook connecting `adspirer-analytics_analytics` (`meta_ads_analytics`, `get_meta_campaign_performance`, `audit_conversion_tracking`, `diagnose_funnel`) with `Agent-Marketer` creative workflows in `.agents/skills/tidyfactor-marketing/references/workflows/paid-acquisition.md` and the workspace `QAHERA-PRINT-001` reporting standard (`GEMINI.md`).
+Operational playbook connecting **Official Meta Ads MCP** (`meta-ads` at `https://mcp.facebook.com/ads`), `adspirer-analytics_analytics` (`meta_ads_analytics`, `get_meta_campaign_performance`, `audit_conversion_tracking`, `diagnose_funnel`), and `pipeboard-ads` (`meta_ads_*`) with `Agent-Marketer` creative workflows in `.agents/skills/tidyfactor-marketing/references/workflows/paid-acquisition.md` and the workspace `QAHERA-PRINT-001` reporting standard (`GEMINI.md`).
 
 ---
 
 ## Capability Boundary & Provider Routing
 
-1. **Read-Only Analytics (`adspirer-analytics_analytics`):**
+1. **Official Meta Ads MCP (`meta-ads` -> `https://mcp.facebook.com/ads`):**
+   - Meta-hosted remote MCP server (`Streamable HTTP` + `Facebook Login for Business` OAuth 2.0) for direct, quota-free read/write access to reporting, campaigns, ad sets, ads, creatives, product catalogs, signals/datasets, A/B tests, conversion lift studies, and activity logs.
+   - **Local Auth (`~/.gemini/config/mcp_config.json`):** Supports interactive OAuth (`"serverUrl"` only) or token auth via `"headers": {"Authorization": "Bearer <META_ACCESS_TOKEN>"}` (kept strictly in local `mcp_config.json`, never in tracked files). System User tokens must have **Employee** role (Admin-role System User tokens are not supported) with `ads_read`, `ads_management`, `business_management`, `catalog_management`, and `pages_*` scopes.
+   - Respect **Ads MCP Server Rules** configured on the account/asset and enforce the **Mandatory Write Gate**: always run read-only diagnostics first, default new campaigns/ad sets to `PAUSED`, and wait for explicit user approval before any mutating call.
+   - Companion developer-setup server: **`whatsapp-business-tools`** (`https://mcp.facebook.com/whatsapp_business_tools`) for WABA onboarding, Cloud API phone registration, message templates, and webhook testing (developer setup only, not a customer live-chat inbox; requires `whatsapp_business_management`, `whatsapp_business_messaging`, `whatsapp_business_manage_events`).
+2. **Read-Only Analytics (`adspirer-analytics_analytics`):**
    - `get_connections_status` & `get_usage_status` (always check connected `act_` / numeric Meta `ad_account_id` and remaining monthly calls first).
    - `meta_ads_analytics` router (`list_meta_campaigns`, `get_meta_campaign_details`, `analyze_meta_ad_performance`, `analyze_meta_wasted_spend`, `get_meta_audience_insights`, `detect_meta_creative_fatigue`, `optimize_meta_placements`, `list_meta_pixels`, `list_meta_lead_forms`, `analyze_meta_catalog_performance`).
    - Direct tools: `get_meta_campaign_performance`, `audit_conversion_tracking(platform="meta_ads")`, `diagnose_funnel`.
-   - **Never claim a campaign, ad set, budget, or status was modified** by Adspirer; instruct the user to apply changes in **Meta Ads Manager** or via a write-enabled provider.
-2. **Pipeboard Multi-Platform Read + Write (`pipeboard-ads` -> `meta_ads_*`):**
-   - Use `pipeboard-ads` (`https://ads.mcp.pipeboard.co/`) when full Meta Ads creation/management (`campaigns`, `ad sets`, `ads`, `creatives`, `audiences`, `lead forms`) is needed or when Adspirer's monthly quota is exhausted (`30` weekly executions and `2` ad account slots on Pipeboard Free).
+   - **Never claim a campaign, ad set, budget, or status was modified** by Adspirer; instruct the user to apply changes in **Meta Ads Manager** or via a write-enabled provider (`meta-ads` or `pipeboard-ads`).
+3. **Pipeboard Multi-Platform Read + Write (`pipeboard-ads` -> `meta_ads_*`):**
+   - Use `pipeboard-ads` (`https://ads.mcp.pipeboard.co/`) as a multi-platform fallback when `meta-ads` is not yet authenticated or when cross-platform ad tooling is needed (`30` weekly executions and `2` ad account slots on Pipeboard Free).
    - **Mandatory Write Gate:** Before invoking any mutating `meta_ads_*` tool, summarize the target `ad_account_id`, campaign/ad-set structure, daily budget, targeting, and `PAUSED` default status, and wait for explicit user approval. Never set a newly created campaign to `ACTIVE` without explicit confirmation.
-3. **Quota Conservation:**
+4. **Quota Conservation:**
    - For Adspirer: call `get_tool_schema` (free) before every `meta_ads_analytics(action="execute", ...)` call; stop immediately if plan quota is reached and link `https://www.adspirer.com/pricing` without purchasing or upgrading.
    - For Pipeboard: inspect `tools/list` (`inputSchema` is free / `0` quota) before `tools/call` to stay within the `30`/week Free cap; note that `meta_ads_get_account_info` takes `account_id="act_<id>"` while `meta_ads_get_insights` takes `object_id="act_<id>"` (`time_range="this_month"` / `"last_30d"`, `level="ad"`), and campaign listing uses `meta_ads_get_campaigns`.
-4. **Workspace Relative Paths Only:**
+5. **Workspace Relative Paths Only:**
    - Use project-relative paths inside all reports and markdown files (never `file:///` links).
+
+---
+
+## API, Browser Fallback & Creative Execution Guardrails
+
+1. **Messaging Campaign Objective & Destination Match:**
+   - Use `objective="OUTCOME_ENGAGEMENT"` with `optimization_goal="CONVERSATIONS"` and `promoted_object={"page_id": "<PAGE_ID>"}`.
+   - Single-CTA creatives (`MESSAGE_PAGE`) require a matching single `destination_type` (`MESSENGER` or `WHATSAPP`); multi-destination ad sets (`MESSAGING_INSTAGRAM_DIRECT_MESSENGER_WHATSAPP`) require `DOF_MESSAGING_DESTINATION` with `call_to_actions[]` (otherwise Meta rejects `create_ad` with `2446493`).
+   - Configure localized qualifying `Ice Breakers` / `Message template` **at ad creation time** (or via Meta Business Suite Automations), as Meta locks template editing in Ads Manager after publishing.
+2. **Media Upload & Dual-Quota Fallback:**
+   - `meta_ads_upload_ad_image` expects `base64`, not a local file path. Check `meta_ads_list_ad_images` for existing assets first.
+   - If both `adspirer-analytics` (`15/mo`) and `pipeboard-ads` (`30/wk`) hit quota limits, switch immediately to the `browser` subagent on `adsmanager.facebook.com` for live read-only audits or user-approved copy/status edits (never fabricate API reads).
+3. **Post-Edit Audience & Copy Hygiene:**
+   - Verify `Advantage+ Audience` status in Ads Manager after manual UI edits and check `Breakdown -> Age` at `72h` to catch `18–24` / `65+` curiosity-trap leakage.
+   - Never leave internal production/design notes inside customer-facing `Primary Text`, and never mix `B2B` and `B2C` copy across segmented ad sets.
+4. **Client-Ready Visual Reports (`QAHERA-PRINT-001`):**
+   - When embedding client visuals into `A4` HTML deliverables, copy curated assets into `data/reports/meta_ads/assets/<client>/` and reference them with project-relative paths only.
 
 ---
 

@@ -16,8 +16,8 @@ This roadmap tracks delivery toward the **open-source operating framework for ma
 
 ## In progress (`v0.16.x` — Product and capability alignment)
 
-- [ ] Structured local audit logging and lifecycle summaries for runtime operations.
-- [ ] Strict docs and governance-link checks in CI.
+- [x] Structured local audit logging and lifecycle summaries for runtime operations.
+- [x] Strict docs and governance-link checks in CI.
 - [x] Unified product category: open-source operating framework/runtime for marketing agents; reserve “Marketing Agent Operating System” as long-term direction.
 - [x] Bilingual capability maturity matrix distinguishes native code, external provider access, manual/export workflows, and planned services.
 - [x] OpenAI Ads classified as planning and export analysis until an official API/MCP contract is verified.

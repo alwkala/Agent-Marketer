@@ -28,7 +28,8 @@ jobs:
 
       - name: Install core test dependencies and editable runtime
         run: |
-          python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx
+          python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx rich mcp ruff
+          python -m pip install --quiet -r requirements-docs.txt
           python -m pip install --no-deps --no-build-isolation -e .
 
       - name: Check secrets, broken links, IPs, and schemas
@@ -84,19 +85,38 @@ jobs:
                   yaml.safe_load(txt)
 
           version = Path("VERSION").read_text(encoding="utf-8").strip()
-          for meta in ("CHANGELOG.md", "ROADMAP.md", "status.md", "README.md", "README.ar.md"):
+          for meta in (
+              "CHANGELOG.md",
+              "CHANGELOG.ar.md",
+              "ROADMAP.md",
+              "ROADMAP.ar.md",
+              "status.md",
+              "status.ar.md",
+              "README.md",
+              "README.ar.md",
+              "AGENTS.md",
+              "GEMINI.md",
+              "GEMINI.ar.md",
+          ):
               if version not in Path(meta).read_text(encoding="utf-8"):
                   raise SystemExit(f"Version {version} missing from {meta}")
           print(f"Hygiene, link, IP, & schema checks passed for {len(tracked)} files (v{version})")
           EOF
 
+      - name: Lint Python runtime and tests
+        run: ruff check src tests
+
       - name: Run pytest suite
         run: pytest -q tests/
+
+      - name: Verify strict documentation build
+        run: python -m mkdocs build --strict
 
       - name: Verify full requirements.txt dependency resolution
         run: python -m pip install --dry-run --ignore-installed -q -r requirements.txt
 
       - name: Compile Python sources and verify CLI
         run: |
-          python -m compileall -q src web tools
+          python -m compileall -q src tests web tools
+          agent-marketer --version > /dev/null
           agent-marketer --help > /dev/null

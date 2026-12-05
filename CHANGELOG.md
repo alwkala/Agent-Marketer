@@ -8,6 +8,11 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+### Official Meta Ads & WhatsApp Business Tools MCP Routing
+
+- **Meta Ads & WhatsApp MCP Routing ([AGENTS.md](AGENTS.md), [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
+  - Added Official Meta Ads MCP (`meta-ads` -> `https://mcp.facebook.com/ads`) and WhatsApp Business Tools MCP (`whatsapp-business-tools` -> `https://mcp.facebook.com/whatsapp_business_tools`) to the Meta Ads capability routing matrix and provider fallback order alongside `pipeboard-ads` and `adspirer-analytics`.
+
 ### Operating Framework Positioning, OpenAI Ads Skill & MCP Validation
 
 - **OpenAI / ChatGPT Ads Skill ([.agents/skills/openai-ads-performance/](.agents/skills/openai-ads-performance/)):**
@@ -16,6 +21,10 @@ All notable changes to **Agent-Marketer** are documented in this file following 
   - Added `landing-page-architect` orchestrator skill connecting `market-research` and paid acquisition skills to host UI design engines (`qahera-ui`, `tidyfactor-design`, `tidyfactor-styler`, `tidyfactor-cinematic`) with standalone fallback and mandatory `tidyfactor-seo` preflight.
 - **MCP Tool Validation ([mcp_server.py](src/agent_marketer/adapters/mcp_server.py)):**
   - Added tool docstrings and stricter input validation for `seo_audit_landing_page` (mutually exclusive `url`/`html`/`file`), `prospects_query` (`1 <= limit <= 500`), and `reports_render_qahera` (`lang in {"en", "ar"}`).
+- **Safe Workspace Sync (`agent-marketer sync` — [sync.py](src/agent_marketer/core/sync.py)):**
+  - Added `agent-marketer sync` supporting GitHub URLs (`--branch`, `--dry-run`) and local paths to update code, skills, and docs while preserving operational `data/`, `.env`, and `*.sqlite3` files.
+- **Track 1 — Core, Context Engineering & Redacted Audit (`v0.16.x` — [audit.py](src/agent_marketer/core/audit.py)):**
+  - Added `AuditLogger` with automatic secret/token redaction to `<workspace_dir>/audit/runtime_audit.jsonl`, `SkillsRegistry.list_references` / `get_context_pack`, `MarketingRuntime.sync` / `audit_tail` / `audit_summary`, and CLI `--version`, `--format {json,table}`, `prospects query`, `reports render`, `audit tail|summary`, and structured JSON error envelopes ([adr-0001-core-and-context.md](docs/architecture/adr-0001-core-and-context.md)).
 - **Bilingual Documentation & Host Adapters (`docs/`, [mkdocs.yml](mkdocs.yml)):**
   - Added bilingual (`en` + `ar`) guides for `agent-hosts`, `codex`, `claude-code`, `openai-ads`, `host-adapters`, and `adoption-and-community`, and updated [pyproject.toml](pyproject.toml), [ROADMAP.md](ROADMAP.md), and [status.md](status.md).
 

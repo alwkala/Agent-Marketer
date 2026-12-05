@@ -35,11 +35,15 @@ from agent_marketer import MarketingRuntime
 
 runtime = MarketingRuntime.from_path("./workspace_data", mode="read_only")
 
-# استكشاف المهارات وتوجيه النية البرمجية
+# استكشاف المهارات وتوجيه النية البرمجية (التحميل التدريجي)
 matches = runtime.skills.resolve_intent("audit landing page schema and meta tags")
+pack = runtime.skills.get_context_pack("landing-page-architect", include_content=False)
 
 # فحص SEO مع حراسة SSRF وتقييد المسارات
 audit = runtime.seo.audit_html_text("<html><head><title>Example</title></head><body><h1>Hi</h1></body></html>")
+
+# قراءة ملخص التدقيق المحلي المنقّح
+summary = runtime.audit_summary()
 
 # توليد تقرير QAHERA-PRINT-001
 report = runtime.reports.render_qahera_html(

@@ -103,11 +103,18 @@ def create_sidecar_app(context: WorkspaceContext, *, api_token: str | None = Non
         return runtime.envelope(await asyncio.to_thread(runtime.skills.list_skills))
 
     @app.get("/v1/skills/{slug}", dependencies=[Depends(_verify_auth)])
-    async def get_skill(slug: str, ref: str | None = None) -> dict[str, Any]:
+    async def get_skill(slug: str, ref: str | None = None, compact: bool = False) -> dict[str, Any]:
         if ref:
             content = await asyncio.to_thread(runtime.skills.load_reference, slug, ref)
             return runtime.envelope({"slug": slug, "reference": ref, "content": content})
+        if compact:
+            return runtime.envelope(await asyncio.to_thread(runtime.skills.get_context_pack, slug, include_content=False))
         return runtime.envelope(await asyncio.to_thread(runtime.skills.get_skill, slug))
+
+    @app.get("/v1/skills/{slug}/references", dependencies=[Depends(_verify_auth)])
+    async def list_skill_references(slug: str) -> dict[str, Any]:
+        refs = await asyncio.to_thread(runtime.skills.list_references, slug)
+        return runtime.envelope({"slug": slug, "references": refs})
 
     @app.post("/v1/skills/resolve", dependencies=[Depends(_verify_auth)])
     async def resolve_skill(req: SkillResolveRequest) -> dict[str, Any]:
@@ -158,6 +165,17 @@ def create_sidecar_app(context: WorkspaceContext, *, api_token: str | None = Non
     @app.post("/v1/safety/validate", dependencies=[Depends(_verify_auth)])
     async def safety_validate(req: SafetyValidateRequest) -> dict[str, Any]:
         return runtime.envelope(runtime.safety.validate_command(req.command))
+
+    @app.get("/v1/audit/tail", dependencies=[Depends(_verify_auth)])
+    async def audit_tail(limit: int = 50) -> dict[str, Any]:
+        if not 1 <= limit <= 500:
+            raise HTTPException(status_code=400, detail="limit must be between 1 and 500")
+        items = await asyncio.to_thread(runtime.audit_tail, limit=limit)
+        return runtime.envelope({"items": items, "count": len(items)})
+
+    @app.get("/v1/audit/summary", dependencies=[Depends(_verify_auth)])
+    async def audit_summary() -> dict[str, Any]:
+        return runtime.envelope(await asyncio.to_thread(runtime.audit_summary))
 
     def _run_job(job_id: str, action: str, params: dict[str, Any]) -> None:
         with lock:

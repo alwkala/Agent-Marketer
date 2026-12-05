@@ -148,6 +148,7 @@ nav:
       - Architecture:
           - architecture/system-overview.md
           - architecture/runtime-sdk.md
+          - architecture/adr-0001-core-and-context.md
           - architecture/agent-orchestration.md
           - architecture/skills-architecture.md
           - architecture/data-flow.md

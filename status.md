@@ -25,6 +25,9 @@ This file summarizes the public operational status of **Agent-Marketer** compone
 | **Executive Reporting (`QAHERA-PRINT-001`)** | `tools/google_ads/qahera_report_template.html`, `tools/doc-craft/` | `IMPLEMENTED` | Bilingual A4 HTML / DOCX / PPTX |
 | **Antigravity Host Package & Safety Gate** | `.agents/plugins/marketer/`, `tools/safety_gate.py` | `IMPLEMENTED` + `HOST-SPECIFIC` | `tests/test_safety_gate.py`, `tests/test_core.py` |
 | **Embeddable Runtime SDK & Sidecar** | `src/agent_marketer/`, `pyproject.toml`, `agent-marketer` CLI | `IMPLEMENTED` | `tests/test_runtime.py` |
+| **Redacted Runtime Audit & Context Pack** | `src/agent_marketer/core/audit.py`, `src/agent_marketer/core/skills.py` | `IMPLEMENTED` | `runtime_audit.jsonl`, `get_context_pack`, `tests/test_runtime.py` |
+| **Safe Workspace Sync (`agent-marketer sync`)** | `src/agent_marketer/core/sync.py`, `agent-marketer sync` | `IMPLEMENTED` | Preserves `data/`, `.env`, `*.sqlite3` across updates |
+| **Strict Docs, Lint & Governance CI** | `.github/workflows/ci-security.yml`, `.github/workflows/docs.yml` | `IMPLEMENTED` | `ruff`, `pytest`, `mkdocs build --strict`, `VERSION` sync |
 | **Marketing Agent Operating Framework** | Runtime + skills + MCP/CLI/HTTP interfaces | `FOUNDATION / IN PROGRESS` | `docs/product/capabilities.md`, `ROADMAP.md` |
 | **Bilingual Documentation Portal** | `mkdocs.yml`, `docs/` (`en` + `ar`) | `IMPLEMENTED` | `mkdocs build --strict` |
 

@@ -4,11 +4,13 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from agent_marketer.core.audit import AuditLogger
 from agent_marketer.core.context import ApprovalHook, EventHook, RuntimeMode, WorkspaceContext
 from agent_marketer.core.doctor import run_doctor
 from agent_marketer.core.safety import SafetyManager
 from agent_marketer.core.skills import SkillsRegistry
 from agent_marketer.core.storage import DatabaseManager
+from agent_marketer.core.sync import safe_sync_workspace
 from agent_marketer.modules.prospecting import ProspectingService
 from agent_marketer.modules.reports import ReportService
 from agent_marketer.modules.seo_audit import SeoAuditService
@@ -21,6 +23,17 @@ class MarketingRuntime:
 
     def __init__(self, context: WorkspaceContext) -> None:
         self.context = context
+        self.audit = AuditLogger(context)
+        host_hook = context.event_hook
+        if not getattr(host_hook, "_agent_marketer_audit_wrapped", False):
+            def _auditing_hook(event_name: str, payload: dict[str, Any]) -> None:
+                self.audit.record(event_name, payload)
+                if host_hook is not None:
+                    host_hook(event_name, payload)
+
+            setattr(_auditing_hook, "_agent_marketer_audit_wrapped", True)
+            self.context.event_hook = _auditing_hook
+
         self.db = DatabaseManager(context.effective_db_path)
         self.db.ensure_schema()
         self.safety = SafetyManager(context)
@@ -55,6 +68,27 @@ class MarketingRuntime:
         report = run_doctor(self.context, project_root=project_root)
         self.context.emit("runtime.doctor", {"ready_for_core": report["ready_for_core"]})
         return report
+
+    def sync(
+        self,
+        source: Path | str,
+        target_dir: Path | str,
+        *,
+        dry_run: bool = False,
+        branch: str = "main",
+    ) -> dict[str, Any]:
+        """Safely sync code/skills to target_dir while preserving operational data."""
+        result = safe_sync_workspace(source, Path(target_dir), dry_run=dry_run, branch=branch)
+        self.context.emit("runtime.sync", {"dry_run": dry_run, "files_synced": result["files_synced"]})
+        return result
+
+    def audit_tail(self, limit: int = 50) -> list[dict[str, Any]]:
+        """Return recent redacted runtime audit entries."""
+        return self.audit.tail(limit=limit)
+
+    def audit_summary(self) -> dict[str, Any]:
+        """Return aggregated lifecycle summary from the local audit log."""
+        return self.audit.summary()
 
     def envelope(self, data: Any, *, ok: bool = True, error: dict[str, Any] | None = None) -> dict[str, Any]:
         return {

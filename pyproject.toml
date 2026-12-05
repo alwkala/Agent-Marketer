@@ -42,6 +42,10 @@ reports = [
 mcp = [
   "mcp>=1.0.0",
 ]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.8.0",
+]
 all = [
   "agent-marketer[web,crawl,browser,reports,mcp]",
 ]
@@ -60,4 +64,13 @@ where = ["src"]
 
 [tool.pyrefly]
 search-path = ["src", "tools", "tools/scout", "tools/doc-craft/src"]
-ignore-missing-imports = ["dns.*"]
+ignore-missing-imports = ["dns.*", "mcp.*", "yaml", "yaml.*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]
