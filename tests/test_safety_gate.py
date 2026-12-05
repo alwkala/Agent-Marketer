@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "tools") not in sys.path:
     sys.path.insert(0, str(ROOT / "tools"))
 
-from safety_gate import validate_command
+from safety_gate import validate_command  # noqa: E402
 
 
 def test_safe_commands_allowed() -> None:

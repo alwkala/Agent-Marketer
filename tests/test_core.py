@@ -4,8 +4,8 @@ import csv
 import importlib.util
 from pathlib import Path
 
-from fastapi.testclient import TestClient
 import yaml
+from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
 

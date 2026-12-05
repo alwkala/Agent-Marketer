@@ -1,6 +1,7 @@
 """Tests for Agent-Marketer embeddable runtime, skills bridge, security guards, and adapters."""
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -11,9 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from agent_marketer import MarketingRuntime, SafetyViolationError, WorkspaceContext
-from agent_marketer.adapters.http_sidecar import create_sidecar_app
-from agent_marketer.adapters.mcp_server import build_mcp_dispatcher
+from agent_marketer import MarketingRuntime, SafetyViolationError, WorkspaceContext  # noqa: E402
+from agent_marketer.adapters.http_sidecar import create_sidecar_app  # noqa: E402
+from agent_marketer.adapters.mcp_server import build_mcp_dispatcher  # noqa: E402
 
 
 def test_runtime_isolation_and_skills_discovery(tmp_path: Path) -> None:
@@ -187,7 +188,6 @@ def test_safe_sync_preserves_operational_data(tmp_path: Path) -> None:
 
 
 def test_audit_logger_redaction_context_pack_and_cli_envelopes(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    import json
     from agent_marketer import cli
 
     ws = tmp_path / "ws"

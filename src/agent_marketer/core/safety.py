@@ -51,7 +51,7 @@ class SafetyManager:
         if self.context.approval_hook is None:
             self.context.emit("mutation.blocked", {"reason": "missing_approval_hook", "action": action})
             raise SafetyViolationError("approval_gated mode requires a host-supplied approval_hook.")
-        approved = bool(self.context.approval_hook(action))
+        approved = self.context.approval_hook(action)
         if not approved:
             self.context.emit("mutation.denied", {"action": action})
             raise SafetyViolationError("Host approval_hook denied the state-changing action.")
@@ -75,7 +75,7 @@ class SafetyManager:
             # Allow synthetic/test domains when DNS lookup is mocked/offline unless literal private IP.
             infos = []
 
-        candidates = [info[4][0] for info in infos] if infos else [host]
+        candidates: list[str] = [str(info[4][0]) for info in infos] if infos else [host]
         for raw_ip in candidates:
             try:
                 ip_obj = ipaddress.ip_address(raw_ip.split("%")[0])
