@@ -4,7 +4,7 @@
 
 | Command | Purpose |
 | :--- | :--- |
-| `agent-marketer doctor` | Check Python, extras, `.env`, SQLite DB, and skills readiness |
+| `agent-marketer doctor` | Check Python, extras, `.env`, SQLite DB, skills, and MCP server-name readiness |
 | `agent-marketer --version` / `--format table` | Print runtime version or render `rich` tables instead of JSON |
 | `agent-marketer skills refs <slug>` / `inspect --compact` | Progressive-disclosure reference listing and compact metadata pack |
 | `agent-marketer prospects query` / `reports render` | Query SQLite prospects or render QAHERA A4 HTML reports |
