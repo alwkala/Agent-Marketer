@@ -8,6 +8,17 @@
 
 ## [Unreleased]
 
+---
+
+## [0.16.1] - 2026-12-09
+
+### مهارة النشر العضوي على ميتا وضوابط Meta Graph API الإنتاجية
+
+- **مهارة النشر العضوي على ميتا ([.agents/skills/meta-organic-publishing/SKILL.md](.agents/skills/meta-organic-publishing/SKILL.md)، [AGENTS.md](AGENTS.md)):**
+  - إضافة مهارة `meta-organic-publishing` لتغطية إنشاء وجدولة منشورات فيسبوك وإنستغرام، الكاروسيل متعدد الصور (`attached_media`)، الستوري (`photo_stories` / `video_stories`)، والريلز عبر Official Meta Graph API `v21.0` وعبر Meta Business Suite Planner في Chrome.
+- **مسار Meta Graph API المباشر وضوابط التنفيذ ([.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
+  - توثيق المسار المباشر لـ `graph.facebook.com/v21.0` عند استنفاد حصص مزودي MCP، فحص `spend_cap`، حلول أخطاء ميتا الموثقة (`1870189`، `1885183`، `2446493`، `pages_manage_posts`)، توحيد حملات الأسواق المحلية في `CBO` مع تقسيم الكاروسيل (`<= 10` كروت)، التحقق من تسلسل التفعيل، ومعايير التصميم بالذكاء الاصطناعي مع الشعار الرسمي وريندر `Pillow` العربي.
+
 ### توجيه خوادم Meta Ads و WhatsApp Business Tools MCP الرسمية
 
 - **توجيه Meta Ads و WhatsApp MCP ([AGENTS.md](AGENTS.md)، [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**

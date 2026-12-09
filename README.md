@@ -2,12 +2,12 @@
 
 <img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Operating Framework for Marketing Agents" width="100%"/>
 
-# Agent-Marketer `v0.16.0`
+# Agent-Marketer `v0.16.1`
 ### Open-Source Operating Framework for Marketing Agents
 
 **Reusable marketing skills, local runtime tools, provider workflows, and operational safeguards for coding agents.**
 
-[![Version](https://img.shields.io/badge/Version-v0.16.0-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.16.1-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)

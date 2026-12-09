@@ -80,7 +80,7 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Marketing Intelligence Console", version="0.16.0", lifespan=lifespan)
+app = FastAPI(title="Marketing Intelligence Console", version="0.16.1", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 

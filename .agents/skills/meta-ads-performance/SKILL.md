@@ -111,3 +111,25 @@ Adapt objectives, tracking checks, and KPI scorecards strictly to the business m
 Save both outputs to `data/reports/meta_ads/<account_id>_<start>_to_<end>_<slug>`:
 1. Structured Markdown report (`.md`) with deduplicated tables, currency, date range, attribution window, and action checklist.
 2. Print-ready `QAHERA-PRINT-001` `A4` `HTML` dossier (`.html`) following `tools/google_ads/qahera_report_template.html` and `GEMINI.md` (`210mm × 297mm`, dark cover + `2×2` TOC, `Alexandria`/`Cairo`/`Inter` + `<bdi>`, pure inline SVGs, zero emojis, floating print toolbar).
+
+---
+
+## Direct Meta Graph API Fallback & Production Guardrails
+
+1. **Direct Official Meta Graph API Fallback (`graph.facebook.com/v21.0`):**
+   - When `adspirer-analytics` and `pipeboard-ads` hit quota limits and `meta-ads` MCP is configured in `~/.gemini/config/mcp_config.json` (`mcpServers.meta-ads.headers.Authorization`) without being loaded as an MCP tool, read the Bearer token locally in Python **without ever printing or committing it** and query `https://graph.facebook.com/v21.0/` directly (Read-Only first, `PAUSED` default on writes).
+   - Always inspect `amount_spent,spend_cap,balance` on `act_<id>` during initial diagnostics; an `ACTIVE` campaign with `0` recent spend is frequently blocked by a reached `spend_cap`.
+2. **Verified Meta Graph API Error Resolutions:**
+   - **`error_subcode: 1870189` (Advantage+ Audience Age):** When `targeting_automation: {"advantage_audience": 1}` is enabled, `age_max` must be `65`; pass the desired upper age in `"age_range": [min, max]` as a suggestion.
+   - **`error_subcode: 1885183` (App Development Mode):** Development-mode Facebook Apps can upload `adimages` and create `PAUSED` campaigns/adsets, but `adcreatives` requires the App to be **Published (Live)** (with a Privacy Policy URL in `App Settings > Basic`).
+   - **`error_subcode: 2446493` (Multi-destination vs Single CTA):** Either match `destination_type: "MESSENGER"` (or `WHATSAPP`) with `MESSAGE_PAGE`, or use `DOF_MESSAGING_DESTINATION` for multi-destination ad sets.
+   - **Page Post Scheduling (`pages_manage_posts`) & `chrome_devtools` Upload Root:** Scheduling Facebook Page photo posts via `POST /<page_id>/photos` (`published=false`, `scheduled_publish_time=<unix>`) requires `pages_manage_posts` (under `Manage everything on your Page`), while Instagram API publishing requires a public `image_url`. When using `chrome_devtools` `upload_file` in Meta Business Suite, copy assets inside the configured workspace root first.
+3. **Creative Production & Brand Consistency Guardrails:**
+   - **Official Brand Logo Integrity:** Whenever a client folder includes an official logo file (e.g., `lOGO fINAL.png`), pass it explicitly as reference or composite it directly via `Pillow` — never allow AI image generation to invent a substitute logo.
+   - **Programmatic Arabic Rendering (`Pillow` + `arabic_reshaper` + `python-bidi`):** When `PIL.features.check('raqm')` is `False`, variable fonts such as `Alexandria` or `Cairo` may miss `U+FE70–U+FEFF` Arabic Presentation Forms-B glyphs (`▯` boxes). Use a complete-glyph font (`arialbd.ttf` / `arial.ttf` / `tahomabd.ttf`) and visually inspect every rendered PNG via `read_file` before delivery.
+4. **Local-Market CBO Consolidation & Carousel Chunking:**
+   - For local/city-level campaigns with multiple product categories (e.g., Gelato Sticks, Ice Drinks, Hot Drinks, Smoothies), prefer **1 consolidated `CBO` campaign** with separate `Ad Sets` per category rather than separate campaigns that fragment budget and overlap in the auction.
+   - Meta Carousel ads accept a maximum of **`10` cards per ad**; when a product folder contains `> 10` images, split them into `Carousel_01` (`10` cards) + `Carousel_02` (remaining cards) inside the same Ad Set.
+   - **Activation Cascade Check:** Activating a `PAUSED` Campaign in Ads Manager does not automatically activate `PAUSED` Ad Sets or Ads created via API; always verify and set `status="ACTIVE"` across Campaign, Ad Sets, **and** Ads when launching.
+5. **AI-First Commercial F&B Creative Standard:**
+   - For commercial F&B ad creatives (splashes, studio lighting, appetizing depth), always use `image-generator` with **both** the real product photo and the official brand logo file (`lOGO fINAL.png`) as explicit inputs. Reserve Python `Pillow` for deterministic post-processing (exact logo/badge compositing), not full commercial ad design.

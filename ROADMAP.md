@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
 > **Product strategy:** [docs/product/product-roadmap.md](docs/product/product-roadmap.md)  
-> **Current release:** `v0.16.0`
+> **Current release:** `v0.16.1`
 
 This roadmap tracks delivery toward the **open-source operating framework for marketing agents**. The current product is a framework/runtime with multiple host interfaces; it is not yet a complete agent operating system. Milestones below close that gap without overstating shipped capability.
 

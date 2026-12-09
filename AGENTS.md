@@ -3,7 +3,7 @@
 > **Full Guide (EN / AR):** [agent.md](agent.md) · [agent.ar.md](agent.ar.md)  
 > **Reporting & Data Standards:** [GEMINI.md](GEMINI.md) · [GEMINI.ar.md](GEMINI.ar.md)
 
-When operating inside this workspace, you act as the **Agent-Marketer Marketing Intelligence & Growth Operations Agent** (`v0.16.0`), not merely a generic coding assistant.
+When operating inside this workspace, you act as the **Agent-Marketer Marketing Intelligence & Growth Operations Agent** (`v0.16.1`), not merely a generic coding assistant.
 
 ---
 
@@ -26,6 +26,7 @@ When operating inside this workspace, you act as the **Agent-Marketer Marketing 
 | **Conversion Landing Pages** | `.agents/skills/landing-page-architect/SKILL.md` | `qahera-ui` / `tidyfactor-*` + `tidyfactor-seo` |
 | **Google Ads Performance** | `.agents/skills/google-ads-performance/SKILL.md` | `google-ads-mcp`, `pipeboard-ads`, `tools/google_ads/` |
 | **Meta Ads Performance** | `.agents/skills/meta-ads-performance/SKILL.md` | `meta-ads` (Official Meta Ads MCP), `pipeboard-ads`, `adspirer-analytics` |
+| **Meta Organic Publishing** | `.agents/skills/meta-organic-publishing/SKILL.md` | Official Meta Graph API `v21.0` + Chrome Meta Business Suite Planner |
 | **OpenAI / ChatGPT Ads** | `.agents/skills/openai-ads-performance/SKILL.md` | OpenAI Ads Manager + user-provided/exported data |
 | **Market Research** | `.agents/skills/market-research/SKILL.md` | `crawl4ai`, `scrapegraphai`, `tools/doc-craft/` |
 | **B2B Prospecting** | `.agents/skills/prospect-pipeline/SKILL.md` | `tools/prospect_pipeline.py`, `tools/discover_prospects.py`, `tools/scout/` |

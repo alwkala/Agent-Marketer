@@ -19,7 +19,7 @@ from agent_marketer.modules.seo_audit import SeoAuditService
 class MarketingRuntime:
     """Host-agnostic facade unifying skills, SEO audits, prospecting, reports, and safety."""
 
-    VERSION = "0.16.0"
+    VERSION = "0.16.1"
 
     def __init__(self, context: WorkspaceContext) -> None:
         self.context = context

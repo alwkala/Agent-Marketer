@@ -8,6 +8,17 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ## [Unreleased]
 
+---
+
+## [0.16.1] - 2026-12-09
+
+### Meta Organic Publishing Skill & Meta Graph API Production Guardrails
+
+- **Meta Organic Publishing Skill ([.agents/skills/meta-organic-publishing/SKILL.md](.agents/skills/meta-organic-publishing/SKILL.md), [AGENTS.md](AGENTS.md)):**
+  - Added `meta-organic-publishing` skill covering Facebook & Instagram organic posts, multi-photo carousels (`attached_media`), Stories (`photo_stories` / `video_stories`), and Reels via Official Meta Graph API `v21.0` and Chrome Meta Business Suite Planner/Composer.
+- **Meta Ads Direct API Fallback & Production Guardrails ([.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
+  - Documented direct `graph.facebook.com/v21.0` fallback when third-party MCP quotas are exhausted, `spend_cap` diagnostics, verified error resolutions (`1870189`, `1885183`, `2446493`, `pages_manage_posts`), local-market `CBO` consolidation with `<= 10`-card Carousel chunking, activation cascade verification, and AI-first F&B creative + official logo + `Pillow` Arabic rendering rules.
+
 ### Official Meta Ads & WhatsApp Business Tools MCP Routing
 
 - **Meta Ads & WhatsApp MCP Routing ([AGENTS.md](AGENTS.md), [.agents/skills/meta-ads-performance/SKILL.md](.agents/skills/meta-ads-performance/SKILL.md)):**
