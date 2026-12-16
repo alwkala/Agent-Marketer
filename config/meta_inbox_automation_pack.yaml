@@ -1,0 +1,82 @@
+# Multi-Vertical Meta Business Suite Inbox Automation Pack (Brand-Agnostic)
+# Replace {{variables}} from the client's brief before deploying via browser subagent.
+version: "1.0"
+channels:
+  - messenger
+  - instagram_direct
+
+variables:
+  brand_name: "{{brand_name}}"
+  locale: "{{locale}}" # ar | en
+  business_hours: "{{business_hours}}"
+  primary_url: "{{primary_url}}"
+  contact_phone: "{{contact_phone}}"
+  location_address: "{{location_address}}"
+
+onboarding_audit:
+  disable_stale_templates:
+    - smart_reply_location # Legacy Location auto-reply (frequently holds outdated branch addresses)
+    - legacy_contact_info
+  verify_active:
+    - instant_reply
+    - frequently_asked_questions
+    - away_message
+    - comment_to_message
+    - custom_keywords
+    - identify_unanswered_messages
+
+automations:
+  instant_reply:
+    enabled: true
+    ar: "أهلاً بك في {{brand_name}}! تقدر تتصفح التفاصيل والأسعار من هنا: {{primary_url}} أو ابعتلنا استفسارك هنا وهنرد عليك فوراً. للتواصل المباشر: {{contact_phone}}"
+    en: "Welcome to {{brand_name}}! Explore details and pricing here: {{primary_url}} or send your inquiry here and we will reply shortly. Direct contact: {{contact_phone}}"
+
+  away_message:
+    enabled: true
+    schedule: "{{business_hours}}"
+    ar: "شكراً لتواصلك مع {{brand_name}}. مواعيد العمل الرسمية: {{business_hours}}. تقدر تتصفح الرابط التالي: {{primary_url}} وهنرد على رسالتك فور عودة الفريق."
+    en: "Thanks for reaching {{brand_name}}. Our working hours are {{business_hours}}. Visit {{primary_url}} and our team will reply as soon as we are back."
+
+  frequently_asked_questions:
+    enabled: true
+    questions:
+      - key: catalog_or_pricing
+        ar: "ممكن أشوف الكتالوج / الأسعار؟"
+        en: "Can I see pricing / catalog?"
+        reply_ar: "تقدر تتصفح كافة التفاصيل والأسعار من هنا: {{primary_url}}"
+        reply_en: "Explore all products, services, and pricing here: {{primary_url}}"
+      - key: location_and_hours
+        ar: "العنوان ومواعيد العمل؟"
+        en: "Location and working hours?"
+        reply_ar: "العنوان: {{location_address}} · مواعيد العمل: {{business_hours}} · للتواصل: {{contact_phone}}"
+        reply_en: "Address: {{location_address}} · Hours: {{business_hours}} · Contact: {{contact_phone}}"
+      - key: order_or_booking
+        ar: "إزاي أطلب أو أحجز؟"
+        en: "How can I order or book?"
+        reply_ar: "ابعتلنا طلبك هنا أو اطلب مباشرة عبر: {{primary_url}} أو تواصل على: {{contact_phone}}"
+        reply_en: "Send your request here, order via {{primary_url}}, or contact {{contact_phone}}"
+
+  comment_to_message:
+    enabled: true
+    vertical_keywords:
+      ecommerce: ["السعر", "بكام", "تفاصيل", "متاح", "شحن", "price", "details", "order"]
+      local_store: ["المنيو", "العنوان", "فين", "عرض", "السعر", "menu", "location", "offer"]
+      b2b_services: ["عرض سعر", "تفاصيل", "تواصل", "معاينة", "quote", "pricing", "demo"]
+      saas: ["تجربة", "اشتراك", "الأسعار", "demo", "trial", "pricing"]
+    reply_ar: "أهلاً بك في {{brand_name}}! بعتنالك التفاصيل كاملة والرابط المباشر هنا: {{primary_url}} — لو عندك أي استفسار اكتب لنا!"
+    reply_en: "Hi from {{brand_name}}! Here are the full details and link: {{primary_url}} — reply here if you need anything!"
+
+  custom_keywords:
+    enabled: true
+    keyword_groups:
+      - keywords: ["منيو", "كتالوج", "اسعار", "سعر", "pricing", "catalog", "menu"]
+        reply_ar: "الرابط الرسمي للتفاصيل والأسعار: {{primary_url}}"
+        reply_en: "Official details and pricing: {{primary_url}}"
+      - keywords: ["عنوان", "مكانكم", "فين", "لوكيشن", "location", "address"]
+        reply_ar: "العنوان: {{location_address}} · مواعيد العمل: {{business_hours}}"
+        reply_en: "Address: {{location_address}} · Hours: {{business_hours}}"
+
+  identify_unanswered_messages:
+    enabled: true
+    sla_minutes: 15
+    goal: "Protect Meta Messaging Reply Rate >= 60%"

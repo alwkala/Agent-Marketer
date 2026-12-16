@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-marketer"
-version = "0.16.1"
+version = "0.17.0"
 description = "Open-source operating framework and runtime that equips coding agents with specialized marketing skills, tools, integrations, and safeguards."
 readme = "README.md"
 license = { text = "AGPL-3.0-or-later" }
@@ -18,6 +18,7 @@ dependencies = [
   "pyyaml>=6.0.1",
   "httpx>=0.27.0",
   "requests>=2.28.0",
+  "cryptography>=42.0.0",
 ]
 
 [project.optional-dependencies]
@@ -63,7 +64,7 @@ where = ["src"]
 "agent_marketer.assets" = ["*.html", "*.yaml"]
 
 [tool.pyrefly]
-search-path = ["src", "tools", "tools/scout", "tools/doc-craft/src"]
+search-path = [".", "src", "tools", "tools/scout", "tools/doc-craft/src"]
 ignore-missing-imports = ["dns.*", "mcp.*", "yaml", "yaml.*"]
 
 [tool.ruff]

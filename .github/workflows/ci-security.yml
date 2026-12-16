@@ -28,7 +28,7 @@ jobs:
 
       - name: Install core test dependencies and editable runtime
         run: |
-          python -m pip install --quiet fastapi pydantic pyyaml openpyxl pytest httpx rich mcp ruff
+          python -m pip install --quiet fastapi pydantic pyyaml openpyxl cryptography pytest httpx rich mcp ruff
           python -m pip install --quiet -r requirements-docs.txt
           python -m pip install --no-deps --no-build-isolation -e .
 

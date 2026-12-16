@@ -59,12 +59,21 @@ Operational playbook for publishing and scheduling organic content on **Facebook
 - **Carousel:** Create child items (`is_carousel_item=true`), create parent (`media_type="CAROUSEL"`, `children`), then `media_publish`.
 - **Reels:** `media_type="REELS"`, `video_url`, poll container `status_code=FINISHED`, then `media_publish`.
 
+### E. Local CLI & Batch Automation (`agent-marketer meta publish-post` / `batch-publish`)
+- When `TokenVault` holds `pages_manage_posts` (and `instagram_content_publish` for IG), use:
+  - Single item: `$env:PYTHONPATH="src"; py -3 -m agent_marketer.cli meta publish-post --account act_<id> --page-id <page_id> --kind fb_photo|fb_video|fb_story --media <path> --caption "<text>" [--schedule "<ISO-8601>"] --dry-run` (then `--yes`).
+  - Batch calendar: `$env:PYTHONPATH="src"; py -3 -m agent_marketer.cli meta batch-publish --file <calendar.json> [--public-media-base-url <https://...>] --dry-run` (then `--yes`).
+  - Relative `--media` paths resolve relative to `data/`, or pass an absolute file path. For IG items, configure `PUBLIC_MEDIA_BASE_URL` or pass `https://` URLs.
+  - Pair high-intent organic posts/Reels with `Comment to message` triggers from `config/meta_inbox_automation_pack.yaml`.
+  - **Cross-Posted FB+IG Edit Limitation:** Graph API returns `(#100) Failed to edit object` when editing `message` on cross-posted FB+IG photo posts; prefer publishing via `meta publish-post` or edit directly in the Facebook Page UI.
+
 ---
 
 ## 3. Chrome Browser Subagent Workflow (Meta Business Suite)
 
 1. **Pre-Flight Checks:**
    - Ensure Chrome Remote Debugging is active (`chrome://inspect/#remote-debugging` / `DevToolsActivePort`).
+   - **Business ID Match:** Always use the client's owning `business_id` for `asset_id` in Meta Business Suite URLs (using an unlinked agency `business_id` returns *"Sorry, this content isn't available right now"*).
    - Copy local media into a directory inside the configured workspace root (e.g., `data/reports/meta_ads/assets/<client>/`). If `chrome_devtools` `upload_file` rejects the path (`Access denied: path is not within any of the configured workspace roots`), fill the caption/schedule/channels in Composer and have the user pick the local file in Chrome.
 2. **Composer / Planner Flow:**
    - Open `https://business.facebook.com/latest/content_calendar?asset_id=<PAGE_ID>&business_id=<BIZ_ID>`.

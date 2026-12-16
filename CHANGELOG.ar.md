@@ -10,6 +10,38 @@
 
 ---
 
+## [0.17.0] - 2026-12-13
+
+### إعادة هيكلة إعدادات النظام (`إعدادات عامة` · `النماذج والمزودون` · `التكاملات`)
+
+- **فصل طبقة النطاق والمنطق عن التوجيه ([settings_registry.py](src/agent_marketer/core/settings_registry.py)، [settings_service.py](src/agent_marketer/core/settings_service.py)):**
+  - فصل مواصفات الإعدادات (`SettingSpec`) والقوائم المسموحة وروابط الأدوات إلى طبقة النطاق (`settings_registry.py`)، وعزل الحفظ والتحقق وإبطال كاش OAuth وفحص جاهزية التكاملات داخل `SettingsService`.
+- **6 تبويبات متخصصة وروابط مكملة ([web/htmx/settings.py](web/htmx/settings.py)، [web/htmx_routes.py](web/htmx_routes.py)، [dashboard.html](web/templates/dashboard.html)، [google_builder.py](web/htmx/google_builder.py)، [google_ads.py](web/htmx/google_ads.py)):**
+  - تقسيم تبويب `Runtime` السابق إلى **إعدادات عامة** و**النماذج والمزودون** و**التكاملات** بجانب تبويبات `Google Ads` و`Meta Ads` و`تشخيص البيئة`.
+
+### إثراء مؤشرات الأداء والفرز وتخصيص الأعمدة (`Meta Ads` و`Google Ads`)
+
+- **إثراء مؤشرات الأداء ([meta_client.py](src/agent_marketer/integrations/meta_client.py)، [google_ads_client.py](src/agent_marketer/integrations/google_ads_client.py)):**
+  - إضافة `PRIMARY_ACTION_TYPES` ودالة `_extract_metrics()` داخل `MetaGraphClient` لاستخراج `results` و`result_type` و`cost_per_result` و`cpc` و`cpm`، وإثراء `GoogleAdsClient.get_campaigns()` و`get_ad_groups()` بمؤشرات `cpm` و`results` و`cost_per_result`.
+- **الفرز والبحث وتخصيص الأعمدة ([web/htmx/common.py](web/htmx/common.py)، [web/htmx/accounts.py](web/htmx/accounts.py)، [web/htmx/campaigns.py](web/htmx/campaigns.py)، [web/htmx/google_ads.py](web/htmx/google_ads.py)، [web/htmx/overview.py](web/htmx/overview.py)):**
+  - إضافة `sort_rows()` و`col_preset_options()` (`all` | `perf` | `cost`) وتفعيل البحث `q` والفرز وتخصيص الأعمدة عبر شاشات Meta وGoogle ولوحة التحكم.
+
+### محرك الذكاء الاصطناعي الموحّد (`src/agent_marketer/ai/`) واستوديو Google Ads CSV ثنائي النمط
+
+- **محرك الذكاء الاصطناعي ([src/agent_marketer/ai/](src/agent_marketer/ai/__init__.py)، [runtime.py](src/agent_marketer/runtime.py)، [cli.py](src/agent_marketer/cli.py)):**
+  - إضافة `AIEngine` على `MarketingRuntime.ai` مع محولات `GeminiProvider` و`OpenAIProvider` و`LlamaCppProvider`، وتوجيه `ProviderRouter` بالتبديل التلقائي، وسجل `ai_request_log`، وحلقة `AgentLoop`، وأمر `agent-marketer ai health`.
+- **استوديو Google Ads Editor CSV ([google_ads_builder.py](src/agent_marketer/modules/google_ads_builder.py)، [web/htmx/google_builder.py](web/htmx/google_builder.py)):**
+  - إضافة استوديو ثنائي النمط (`Easy Mode` و`Advanced Mode`) يدعم `Search` و`Performance Max` و`Display` و`Demand Gen` و`Shopping` و`Video` مع تصحيح السياسات وتصدير ملفات CSV بحالة `Paused` افتراضياً (`agent-marketer google build`).
+
+### محفظة `TokenVault` المشفرة وعميل Google Ads وجسر OAuth ولوحة `FastAPI + HTMX`
+
+- **محفظة `TokenVault` المشفرة ومسارات OAuth ([meta_token_vault.py](src/agent_marketer/integrations/meta_token_vault.py)، [meta_credentials.py](src/agent_marketer/integrations/meta_credentials.py)، [meta_oauth_routes.py](src/agent_marketer/integrations/meta_oauth_routes.py)، [google_oauth_routes.py](src/agent_marketer/integrations/google_oauth_routes.py)، [tools/oauth_bridge/callback.php](tools/oauth_bridge/callback.php)):**
+  - إضافة محفظة SQLite مشفرة بـ Fernet تدعم `meta` و`google_ads`، ومسارات `/auth/{meta,google}/*`، وجسر PHP بدون تخزين، وأوامر `agent-marketer meta` و`agent-marketer google`.
+- **لوحة التحكم الموحّدة `FastAPI + HTMX` ([web/app.py](web/app.py)، [web/htmx_routes.py](web/htmx_routes.py)، [web/templates/dashboard.html](web/templates/dashboard.html)):**
+  - استبدال الواجهة القديمة بلوحة `FastAPI + HTMX` عربية/إنجليزية مع الوضع الداكن وحماية `AGENT_MARKETER_UI_TOKEN`.
+
+---
+
 ## [0.16.1] - 2026-12-09
 
 ### مهارة النشر العضوي على ميتا وضوابط Meta Graph API الإنتاجية

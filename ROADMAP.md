@@ -2,7 +2,7 @@
 
 > **Arabic Translation:** [ROADMAP.ar.md](ROADMAP.ar.md)  
 > **Product strategy:** [docs/product/product-roadmap.md](docs/product/product-roadmap.md)  
-> **Current release:** `v0.16.1`
+> **Current release:** `v0.17.0`
 
 This roadmap tracks delivery toward the **open-source operating framework for marketing agents**. The current product is a framework/runtime with multiple host interfaces; it is not yet a complete agent operating system. Milestones below close that gap without overstating shipped capability.
 
@@ -22,8 +22,16 @@ This roadmap tracks delivery toward the **open-source operating framework for ma
 - [x] Bilingual capability maturity matrix distinguishes native code, external provider access, manual/export workflows, and planned services.
 - [x] OpenAI Ads classified as planning and export analysis until an official API/MCP contract is verified.
 
-## Planned (`v0.17.0` — Versioned Runtime Contracts)
+## Shipped (`v0.17.0` — AI Engine, Encrypted Channel Integrations & HTMX Dashboard)
 
+- [x] **System-wide AI Engine (`src/agent_marketer/ai/`):** provider-agnostic `AIEngine` on `MarketingRuntime.ai` with `GeminiProvider` / `OpenAIProvider` / `LlamaCppProvider`, `ProviderRouter` failover + circuit breaker, SQLite `ai_request_log`, and bounded `AgentLoop`.
+- [x] **Clean Architecture Settings & Encrypted `TokenVault`:** `SettingsRegistry` + `SettingsService`, Fernet-encrypted multi-platform SQLite `TokenVault` (`meta` and `google_ads`), OAuth routes (`/auth/{meta,google}/*`), and zero-storage PHP relay ([tools/oauth_bridge/callback.php](tools/oauth_bridge/callback.php)).
+- [x] **Google Ads GAQL Client & Dual-Mode CSV Studio:** read-only `GoogleAdsClient` with enriched metrics and `GoogleAdsBuilder` (`Easy Mode` AI generation + `Advanced Mode` editor) compiling `Paused`-default Editor CSVs.
+- [x] **Unified `FastAPI + HTMX` Dashboard (`web/htmx/`):** RTL/Dark-Mode/AR-EN workspace with platform-grouped navigation, sorting/search/column presets, and `run=1` zero-auto-fetch controls.
+
+## In progress (`v0.17.x` — Versioned Runtime Contracts)
+
+- [x] **Meta Ads Campaign Builder, Organic Publishing & Enhanced Automation (`Tracks 5 & 6`):** native `PAUSED`-default campaign creation, FB/IG publishing & batch scheduling, `adrules_library` schedule rules, `Watchdog` health checks, multi-vertical `config/meta_inbox_automation_pack.yaml`, and 7-track HTMX publishing UI.
 - [ ] **Capability manifest:** versioned schemas, effects, permissions, provider needs, host compatibility, and limits for each runtime operation.
 - [ ] **Skills/runtime reconciliation:** remove stale inferred routes and make callable actions explicit and verifiable.
 - [ ] **Adapter contract tests:** prove MCP, CLI, and HTTP share behavior; standardize provenance, errors, pagination, and partial results.

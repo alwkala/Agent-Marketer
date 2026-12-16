@@ -48,6 +48,7 @@ data/tmp/
 site/
 .agents/teamwork/
 tools/doc-craft/output/
+unsloth-tmp/
 
 # IDE
 .vscode/

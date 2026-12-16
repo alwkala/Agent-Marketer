@@ -4,6 +4,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
+from agent_marketer.ai import AIEngine, ToolSpec
 from agent_marketer.core.audit import AuditLogger
 from agent_marketer.core.context import ApprovalHook, EventHook, RuntimeMode, WorkspaceContext
 from agent_marketer.core.doctor import run_doctor
@@ -19,7 +20,7 @@ from agent_marketer.modules.seo_audit import SeoAuditService
 class MarketingRuntime:
     """Host-agnostic facade unifying skills, SEO audits, prospecting, reports, and safety."""
 
-    VERSION = "0.16.1"
+    VERSION = "0.17.0"
 
     def __init__(self, context: WorkspaceContext) -> None:
         self.context = context
@@ -41,6 +42,33 @@ class MarketingRuntime:
         self.seo = SeoAuditService(context, self.safety)
         self.prospects = ProspectingService(context, self.db, self.safety)
         self.reports = ReportService(context, self.safety)
+        vault = None
+        try:
+            from agent_marketer.integrations.meta_token_vault import TokenVault
+
+            vault = TokenVault(db_path=context.workspace_dir / "meta_tokens.db")
+        except Exception:
+            vault = None
+        self.ai = AIEngine(vault=vault)
+        self._register_core_ai_tools()
+
+    def _register_core_ai_tools(self) -> None:
+        self.ai.tools.register(
+            ToolSpec(
+                name="seo_audit_url",
+                description="Audit a landing page URL for Title, Meta Description, OpenGraph, Canonical, and JSON-LD.",
+                parameters_schema={"type": "object", "properties": {"url": {"type": "string"}}, "required": ["url"]},
+                handler=lambda args: self.seo.audit_url(str(args.get("url") or "")),
+            )
+        )
+        self.ai.tools.register(
+            ToolSpec(
+                name="prospects_summary",
+                description="Query stored B2B prospects from the local pipeline database.",
+                parameters_schema={"type": "object", "properties": {"limit": {"type": "integer"}}},
+                handler=lambda args: self.prospects.query(limit=int(args.get("limit") or 10)),
+            )
+        )
 
     @classmethod
     def from_path(

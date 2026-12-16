@@ -3,7 +3,7 @@ from agent_marketer.core.context import ApprovalHook, EventHook, RuntimeMode, Wo
 from agent_marketer.core.safety import SafetyViolationError
 from agent_marketer.runtime import MarketingRuntime
 
-__version__ = "0.16.1"
+__version__ = "0.17.0"
 
 __all__ = [
     "ApprovalHook",

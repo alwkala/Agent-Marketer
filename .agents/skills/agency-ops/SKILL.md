@@ -37,3 +37,4 @@ This skill coordinates the 5 specialized agency agent personas:
 3. **Dual-Market Pricing:** Retainers in EGP for Egypt local operations; retainers in USD/SAR for GCC clients.
 4. **Zero Agency Credit:** Ad budgets must be funded exclusively from client corporate cards.
 5. **Freshness Tracking (Rule 11):** All memory files maintain active `<!-- last-verified: YYYY-MM-DD -->` timestamps.
+6. **Client Onboarding Automation Pack (`Tracks 5 & 6`):** For every Meta client onboarding, deploy `config/meta_inbox_automation_pack.yaml` (`Instant Reply`, `FAQ`, `Comment to message`, `Custom keywords`, localized `Away message`, `Identify unanswered messages`, and disable stale `Location` rules), configure `meta rules create-schedule` for client business hours, and monitor `meta watchdog` at `72h`.

@@ -2,12 +2,12 @@
 
 <img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — Operating Framework for Marketing Agents" width="100%"/>
 
-# Agent-Marketer `v0.16.1`
+# Agent-Marketer `v0.17.0`
 ### Open-Source Operating Framework for Marketing Agents
 
 **Reusable marketing skills, local runtime tools, provider workflows, and operational safeguards for coding agents.**
 
-[![Version](https://img.shields.io/badge/Version-v0.16.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.17.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -93,7 +93,7 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # Open-source contribution guidelines
 ├── GEMINI.md                          # Workspace rules: QAHERA-PRINT-001 & secret safety
 ├── agent.md                           # Master routing matrix & governance rules
-├── VERSION                            # Authoritative SemVer version (0.15.0)
+├── VERSION                            # Authoritative SemVer version (0.17.0)
 ├── CHANGELOG.md                       # Semantic release history
 ├── ROADMAP.md                         # Project milestones & release tracking
 ├── status.md                          # Operational status snapshot
@@ -154,11 +154,30 @@ gcloud auth application-default login --scopes="https://www.googleapis.com/auth/
 > - Production Google Ads API access (`Explorer Access`) requires an active paid Google Cloud Billing account. When a project is limited to **Test Access**, use the read-only **Adspirer Marketing Analytics** plugin (`adspirer-analytics_analytics`) for live Google Ads & Meta Ads audits.
 > - Port `8080` is reserved for `llama-cpp` in `.env.example`; if running `google-ads-mcp` in HTTP OAuth Proxy mode, set `PORT=8090` and `GOOGLE_ADS_MCP_BASE_URL=http://localhost:8090`.
 
-### 3. Launch Local Discovery Dashboard
+### 3. Launch Local Dashboard (`FastAPI + HTMX`) & Portfolio CLI
 ```powershell
+pip install -e ".[web]"
 uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 ```
-Open `http://127.0.0.1:8000` in your browser.
+- Open `http://127.0.0.1:8000/ui` (or `http://127.0.0.1:8000/`) for the unified HTMX RTL/Dark-Mode workspace.
+- Set `AGENT_MARKETER_UI_TOKEN` in `.env` if exposing `/ui` beyond `127.0.0.1`.
+- Run read-only Meta & Google Ads portfolio diagnostics via CLI:
+```powershell
+agent-marketer ai health
+agent-marketer meta status
+agent-marketer meta probe --account act_<id>
+agent-marketer meta insights --account act_<id> --range last_7d
+agent-marketer meta sweep --range last_7d
+agent-marketer google status
+```
+
+#### Meta Ads Credential Setup Matrix
+| Method | Best For | Setup Time | Limits & Notes |
+|---|---|---|---|
+| **Partner + Employee System User** | Agency managing `< 100` client accounts | ~1 day (client adds Partner ID) | Permanent token; requires client to share assets with agency Business Portfolio |
+| **TokenVault + User OAuth (`ads_read`)** | Quick read-only audits (`Ad account admin`) | ~15 mins (app roles) / weeks (`App Review`) | 60-day User Token expiry (`expires_soon < 7d`); `App Review` required for external users |
+| **Chrome `browser` Subagent** | Emergency UI edits or quota fallback | Immediate | Manual/visual session; respects `PAUSED` gate |
+| **`pipeboard-ads` / `adspirer-analytics`** | Multi-platform quick start | ~5 mins | Subject to Free plan quotas (`30/wk` Pipeboard, `15/mo` Adspirer) |
 
 ---
 
@@ -212,6 +231,6 @@ Open `http://127.0.0.1:8000` in your browser.
 
 **Engineered & Maintained by [Alwkala Digital Agency](https://alwkala.com) — `الوكالة للحلول الرقمية`**
 <br/>
-<sub>Agent-Marketer `v0.15.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
+<sub>Agent-Marketer `v0.17.0` • Marketing Intelligence, Paid Acquisition & Executive Reporting</sub>
 
 </div>

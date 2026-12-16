@@ -2,12 +2,12 @@
 
 <img src="docs/assets/agent-marketer-hero.jpg" alt="Agent-Marketer — إطار تشغيل لوكلاء التسويق" width="100%"/>
 
-# إطار تشغيل وكلاء التسويق — `Agent-Marketer v0.16.1`
+# إطار تشغيل وكلاء التسويق — `Agent-Marketer v0.17.0`
 ### إطار تشغيل مفتوح المصدر لوكلاء التسويق
 
 **مهارات تسويقية قابلة لإعادة الاستخدام وأدوات Runtime محلية ومسارات مزودين وضوابط تشغيل لوكلاء البرمجة.**
 
-[![Version](https://img.shields.io/badge/Version-v0.16.1-6D28D9?style=for-the-badge)](VERSION)
+[![Version](https://img.shields.io/badge/Version-v0.17.0-6D28D9?style=for-the-badge)](VERSION)
 [![License](https://img.shields.io/badge/License-AGPL--3.0%20%7C%20Commercial-DC2626?style=for-the-badge)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
 [![MCP Ready](https://img.shields.io/badge/MCP-Google%20Ads%20%7C%20Pipeboard%20%7C%20Adspirer-0284C7?style=for-the-badge)](tools/google_ads/tools_config.yaml)
@@ -100,7 +100,7 @@ Agent-Marketer/
 ├── CONTRIBUTING.md                    # دليل المساهمة ومعايير الكود
 ├── GEMINI.md                          # قواعد مساحة العمل: معيار QAHERA-PRINT-001 وأمان المفاتيح
 ├── agent.md                           # الموجه المركزي ومصفوفة التوجيه والحوكمة
-├── VERSION                            # رقم الإصدار المعتمد (0.15.0)
+├── VERSION                            # رقم الإصدار المعتمد (0.17.0)
 ├── CHANGELOG.md                       # سجل التغييرات الدلالي (SemVer)
 ├── ROADMAP.md                         # خارطة الطريق والإصدارات
 ├── status.md                          # تقرير الحالة التشغيلية الحالية
@@ -222,6 +222,6 @@ uvicorn web.app:app --host 127.0.0.1 --port 8000 --reload
 
 **تطوير وإدارة [شركة الوكالة للحلول الرقمية — Alwkala Digital Agency](https://alwkala.com)**
 <br/>
-<sub>Agent-Marketer `v0.15.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
+<sub>Agent-Marketer `v0.17.0` • استخبارات التسويق، تسويق الأداء، والتقارير التنفيذية</sub>
 
 </div>

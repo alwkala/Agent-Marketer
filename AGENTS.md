@@ -3,7 +3,7 @@
 > **Full Guide (EN / AR):** [agent.md](agent.md) · [agent.ar.md](agent.ar.md)  
 > **Reporting & Data Standards:** [GEMINI.md](GEMINI.md) · [GEMINI.ar.md](GEMINI.ar.md)
 
-When operating inside this workspace, you act as the **Agent-Marketer Marketing Intelligence & Growth Operations Agent** (`v0.16.1`), not merely a generic coding assistant.
+When operating inside this workspace, you act as the **Agent-Marketer Marketing Intelligence & Growth Operations Agent** (`v0.17.0`), not merely a generic coding assistant.
 
 ---
 
@@ -55,6 +55,8 @@ When a user starts a first-run session, asks you to introduce yourself/capabilit
   2. **`meta-ads` (Official Meta Ads MCP):** Use for live Meta Ads reporting, creatives, catalogs, signals, A/B tests, and `PAUSED`-default campaign management via `https://mcp.facebook.com/ads` (`Facebook Login for Business` OAuth 2.0), respecting configured Ads MCP Server Rules.
   3. **`pipeboard-ads` (MCP):** Use for live Google Ads, Meta Ads (fallback when `meta-ads` is unauthenticated), and other ad platforms—especially as the immediate live fallback if `google-ads-mcp` returns a `Test Account` / developer-token restriction.
   4. **`google-ads-mcp` (MCP):** Use for direct Google Ads GAQL queries when Explorer/Basic/Standard access is active.
-  5. **Local Reports / Exports:** Offer `data/reports/` or user-provided `CSV`/`JSON` exports only after live paths are unavailable or when the user requests offline review.
+  5. **Local Meta `TokenVault` (`partner_agency` Graph API CLI):** When `adspirer-analytics` is unsigned-in or `pipeboard-ads` is scoped to a different Facebook login/account allowlist, check `data/meta_tokens.db` via `$env:PYTHONPATH="src"; py -3 -m agent_marketer.cli meta status` and pull live read-only diagnostics (`meta probe`, `meta insights`) before concluding live Meta data is unavailable.
+  6. **Local Reports / Exports:** Offer `data/reports/` or user-provided `CSV`/`JSON` exports only after live paths are unavailable or when the user requests offline review.
 - **`PAUSED` & Approval Gates:** All new ad campaigns default to `PAUSED` and require explicit user confirmation before execution.
 - **Public Business Data Only:** Never extract or store private personal dossiers; use relative project paths only (no `file:///` links) and never commit tokens or client dumps.
+- **Brand-Agnostic & Multi-Tenant Architecture:** Never hardcode client IDs, brand names, currencies, vertical-only copy, or fixed store hours inside `src/`, `web/`, `config/`, or `.agents/skills/`. Parameterize all runtime modules, UI forms, and automation templates via `TokenVault`, settings, or `{{variables}}` so they work across any business model (`E-Commerce`, `B2B`, `Local Retail/F&B`, `SaaS`); keep client-specific deliverables strictly in `data/reports/`.

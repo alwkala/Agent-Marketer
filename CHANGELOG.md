@@ -10,6 +10,49 @@ All notable changes to **Agent-Marketer** are documented in this file following 
 
 ---
 
+## [0.17.0] - 2026-12-16
+
+### Meta Ads Campaign Creation, Organic Publishing & Enhanced Automation
+
+- **Graph API v21.0 Write, Upload & Rules ([meta_client.py](src/agent_marketer/integrations/meta_client.py)):**
+  - Added stdlib `post_multipart()`, `_major_to_minor()` currency normalization, `get_permissions()`, `upload_ad_image()`, `upload_ad_video()`, `create_campaign()`, `create_adset()` (`Advantage+ Audience` age normalization), `create_ad_creative()`, `create_ad()` (`WITH_ISSUES` abort guard), `get_page_access_token()`, `publish_fb_photo()`, `publish_fb_video()`, `publish_fb_photo_story()`, `publish_ig_media()`, `list_ad_rules()`, `create_ad_rule()`, `set_ad_rule_status()`, and `evaluate_account_health()` (`Watchdog`).
+- **Guarded Publisher, Batch Scheduler & Brand-Agnostic UI ([meta_publisher.py](src/agent_marketer/modules/meta_publisher.py), [publishing.py](web/htmx/publishing.py), [overview.py](web/htmx/overview.py), [cli.py](src/agent_marketer/cli.py)):**
+  - Added `MetaPublisherService` with `publish_campaign_plan()`, `publish_organic_post()`, `apply_schedule_rules()`, and `publish_content_batch()` (with optional `PUBLIC_MEDIA_BASE_URL` Instagram HTTPS bridge).
+  - Added `agent-marketer meta permissions|publish-campaign|publish-post|batch-publish|watchdog|rules` CLI commands, 7-track OS overview strip, and `/ui/partials/publishing` + `/ui/actions/rules-schedule` HTMX routes.
+  - Added multi-vertical [meta_inbox_automation_pack.yaml](config/meta_inbox_automation_pack.yaml) and upgraded `meta-ads-performance`, `meta-organic-publishing`, and `agency-ops` skills.
+
+### Clean Architecture System Settings (`General` · `AI Models` · `Integrations`)
+
+- **Domain & Application Separation ([settings_registry.py](src/agent_marketer/core/settings_registry.py), [settings_service.py](src/agent_marketer/core/settings_service.py)):**
+  - Extracted typed setting specifications (`SettingSpec`), allowlists, and external tool links into the Core Domain (`settings_registry.py`) and encapsulated validation, `TokenVault` persistence, OAuth cache invalidation, and MCP/plugin readiness detection inside `SettingsService`.
+- **6 Focused Settings Tabs & Companion Links ([web/htmx/settings.py](web/htmx/settings.py), [web/htmx_routes.py](web/htmx_routes.py), [dashboard.html](web/templates/dashboard.html), [google_builder.py](web/htmx/google_builder.py), [google_ads.py](web/htmx/google_ads.py)):**
+  - Split `Runtime` settings into **General** (`APP_NAME`, `AGENCY_NAME`, `APP_LOGO_URL`, `APP_LOCALE`, `APP_THEME`, `APP_ACCENT_COLOR`, `OAUTH_BRIDGE_BASE_URL` with live shell hydration), **AI Models & Providers** (LLM keys, priority failover, `AI Engine` health & recent requests), and **Integrations** (`Serper`, `Tavily`, `Pipeboard Ads`, `Adspirer Analytics` status cards & keys), alongside `Google Ads`, `Meta Ads`, and `Environment Diagnostics`.
+
+### Enriched Performance Metrics, Sorting & Column Presets (`Meta Ads` & `Google Ads`)
+
+- **Enriched Metrics ([meta_client.py](src/agent_marketer/integrations/meta_client.py), [google_ads_client.py](src/agent_marketer/integrations/google_ads_client.py)):**
+  - Added `PRIMARY_ACTION_TYPES` and `_extract_metrics()` in `MetaGraphClient` (`sweep_portfolio`, `get_campaigns_with_insights`, `get_ads_with_insights`) computing `results`, `result_type`, `cost_per_result`, `cpc`, and `cpm` alongside `spend`, `impressions`, `clicks`, `ctr`, and `frequency` (filtering `sweep_portfolio` strictly to `platform="meta"`).
+  - Enriched `GoogleAdsClient.get_campaigns()` and `get_ad_groups()` with `cpm`, `results` (`conversions`), and `cost_per_result`.
+- **Interactive Table Sorting, Search & Column Presets ([web/htmx/common.py](web/htmx/common.py), [web/htmx/accounts.py](web/htmx/accounts.py), [web/htmx/campaigns.py](web/htmx/campaigns.py), [web/htmx/google_ads.py](web/htmx/google_ads.py), [web/htmx/overview.py](web/htmx/overview.py)):**
+  - Added `sort_rows()` and `col_preset_options()` (`all` | `perf` | `cost`) to `web/htmx/common.py`, and wired `q` search, `sort_by`, `sort_dir`, and `cols` column filtering across Meta Accounts, Meta Campaigns & Ads, Google Campaigns & Ad Groups, and Overview.
+
+### Core AI Engine (`src/agent_marketer/ai/`) & Dual-Mode Google Ads CSV Studio
+
+- **System-Wide AI Engine ([src/agent_marketer/ai/](src/agent_marketer/ai/__init__.py), [runtime.py](src/agent_marketer/runtime.py), [cli.py](src/agent_marketer/cli.py)):**
+  - Added `AIEngine` on `MarketingRuntime.ai` with provider-agnostic `types.py`, `GeminiProvider` / `OpenAIProvider` / `LlamaCppProvider` adapters, `ProviderRouter` (priority ordering `AI_PROVIDER_ORDER`, dynamic model overrides, circuit-breaker failover, and SQLite `ai_request_log` telemetry), `ToolRegistry`, bounded `AgentLoop` with Pydantic schema self-repair, and `agent-marketer ai health` CLI.
+- **Google Ads Editor CSV Studio ([google_ads_builder.py](src/agent_marketer/modules/google_ads_builder.py), [web/htmx/google_builder.py](web/htmx/google_builder.py)):**
+  - Added Dual-Mode Studio (`Easy Mode` AI generation with Quick Templates + optional `SEO` landing-page context injection, and `Advanced Mode` multi-draft / multi-campaign / multi-ad-group interactive editor) supporting `Search`/`Performance Max` (`Asset Group`)/`Display`/`Demand Gen`/`Shopping`/`Video`, `Policy Self-Repair`, live char counters, `SERP Preview`, CSV table preview & clipboard copy, and `Paused`-default Google Ads Editor CSV compilation (`agent-marketer google build`).
+
+### Multi-Platform `TokenVault`, Google Ads GAQL Client, OAuth Bridge & `FastAPI + HTMX` Dashboard
+
+- **Encrypted Multi-Platform `TokenVault` & Clients ([meta_token_vault.py](src/agent_marketer/integrations/meta_token_vault.py), [meta_credentials.py](src/agent_marketer/integrations/meta_credentials.py), [meta_oauth_routes.py](src/agent_marketer/integrations/meta_oauth_routes.py), [google_oauth_routes.py](src/agent_marketer/integrations/google_oauth_routes.py)):**
+  - Added Fernet-encrypted multi-tenant SQLite `TokenVault` (`meta` and `google_ads` platforms), `meta_token_audit`, `meta_sweep_cache`, `provider_settings`, `appsecret_proof` signing, rate-limit header awareness, `/auth/{meta,google}/*` OAuth routes, and zero-storage PHP relay ([tools/oauth_bridge/callback.php](tools/oauth_bridge/callback.php)).
+  - Added read-only `GoogleAdsClient` loading canonical GAQL presets from [gaql_library.yaml](tools/google_ads/gaql_library.yaml) and `agent-marketer meta` / `agent-marketer google` CLI subcommands.
+- **Unified `FastAPI + HTMX` Dashboard ([web/app.py](web/app.py), [web/htmx_routes.py](web/htmx_routes.py), [web/templates/dashboard.html](web/templates/dashboard.html)):**
+  - Replaced legacy `index.html`/`app.js`/`styles.css` with a modular RTL/Dark-Mode/AR-EN `FastAPI + HTMX` workspace at `/ui` and `/` with `AGENT_MARKETER_UI_TOKEN` guard and `run=1` zero-auto-fetch controls.
+
+---
+
 ## [0.16.1] - 2026-12-09
 
 ### Meta Organic Publishing Skill & Meta Graph API Production Guardrails

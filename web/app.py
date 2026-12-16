@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import logging
 import os
 import sqlite3
 import subprocess
@@ -16,8 +17,8 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.responses import HTMLResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -27,6 +28,10 @@ if SRC_DIR.is_dir() and str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from agent_marketer.core.storage import DatabaseManager
+from agent_marketer.integrations.env_loader import load_repo_env
+
+LOGGER = logging.getLogger(__name__)
+load_repo_env()
 
 DATA_ROOT = Path(os.environ.get("AGENT_MARKETER_WORKSPACE", str(ROOT / "data"))).resolve()
 DB_PATH = DATA_ROOT / "prospects" / "prospect_pipeline.sqlite3"
@@ -80,16 +85,35 @@ async def lifespan(_: FastAPI):
     yield
 
 
-app = FastAPI(title="Marketing Intelligence Console", version="0.16.1", lifespan=lifespan)
+app = FastAPI(title="Marketing Intelligence Console", version="0.16.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=WEB / "static"), name="static")
 
 
+@app.middleware("http")
+async def _ui_token_guard(request: Request, call_next: Any):
+    expected = os.getenv("AGENT_MARKETER_UI_TOKEN", "").strip()
+    if expected and request.url.path.startswith("/ui"):
+        auth = request.headers.get("Authorization", "")
+        bearer = auth[7:].strip() if auth.startswith("Bearer ") else ""
+        query_tok = request.query_params.get("token", "").strip()
+        if bearer != expected and query_tok != expected:
+            return JSONResponse({"detail": "Unauthorized"}, status_code=401)
+    return await call_next(request)
+
+
+def _get_db_manager() -> DatabaseManager:
+    global DB_MANAGER
+    if DB_MANAGER.db_path != DB_PATH:
+        DB_MANAGER = DatabaseManager(DB_PATH)
+    return DB_MANAGER
+
+
 def db() -> sqlite3.Connection:
-    return DB_MANAGER.connect()
+    return _get_db_manager().connect()
 
 
 def ensure_db() -> None:
-    DB_MANAGER.ensure_schema()
+    _get_db_manager().ensure_schema()
 
 
 def stamp() -> str:
@@ -117,11 +141,15 @@ class JobRequest(BaseModel):
     categories: list[str] = Field(default_factory=list)
     sources: list[str] = Field(default_factory=lambda: ["google_playwright", "linkedin"])
     batch_size: int = Field(default=100, ge=100, le=500)
+    custom_query: str = ""
+    custom_country: str = ""
 
 
 @app.get("/", response_class=HTMLResponse)
-def index() -> str:
-    return (WEB / "templates" / "index.html").read_text(encoding="utf-8")
+def index() -> HTMLResponse:
+    from web.htmx_routes import render_dashboard_page
+
+    return HTMLResponse(render_dashboard_page(DATA_ROOT))
 
 
 @app.get("/api/meta")
@@ -176,7 +204,13 @@ def run_job(job_id: str, request: JobRequest) -> None:
         # Adapters are invoked as subprocesses so a long run cannot block FastAPI.
         out = ROOT / "data" / "discovery" / f"ui-{job_id}-google.json"
         country_names = {"SA":"Saudi Arabia","AE":"UAE","KW":"Kuwait","OM":"Oman","LY":"Libya","QA":"Qatar","EG":"Egypt"}
-        selected = [country_names[c] for c in request.countries if c in country_names]
+        selected = [country_names.get(c, c) for c in request.countries if c]
+        if request.custom_country.strip():
+            selected.append(request.custom_country.strip())
+        cats = list(request.categories)
+        if request.custom_query.strip():
+            cats.append(request.custom_query.strip())
+        message = ""
         local_message = ""
         local_status = "completed"
         if "local_archive" in request.sources:
@@ -191,7 +225,7 @@ def run_job(job_id: str, request: JobRequest) -> None:
             local_message, local_status = message, status
         if "google_playwright" in request.sources:
             py_disc = ROOT / "tools" / "discover_prospects.py"
-            cmd = [sys.executable, str(py_disc), f"--limit={request.batch_size}", f"--countries={','.join(selected)}", f"--categories={','.join(request.categories)}", f"--out={out}"]
+            cmd = [sys.executable, str(py_disc), f"--limit={request.batch_size}", f"--countries={','.join(selected)}", f"--categories={','.join(cats)}", f"--out={out}"]
             discovery = subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True, text=True, timeout=300)
             raw_rows = json.loads(out.read_text(encoding="utf-8")) if out.exists() else []
             valid_rows = [row for row in raw_rows if row.get("status") != "error" and row.get("name")]
@@ -264,3 +298,22 @@ def export_csv(country: list[str] | None = Query(default=None)) -> StreamingResp
     if not data["items"]: raise HTTPException(404, "No prospects")
     stream = io.StringIO(); writer = csv.DictWriter(stream, fieldnames=list(data["items"][0].keys())); writer.writeheader(); writer.writerows(data["items"]); stream.seek(0)
     return StreamingResponse(iter([stream.getvalue().encode("utf-8-sig")]), media_type="text/csv", headers={"Content-Disposition": "attachment; filename=prospects-review.csv"})
+
+
+try:
+    from agent_marketer.integrations.google_oauth_routes import create_google_oauth_router
+    from agent_marketer.integrations.meta_oauth_routes import create_meta_oauth_router
+    from agent_marketer.integrations.meta_token_vault import TokenVault
+
+    if os.getenv("TOKEN_ENCRYPTION_KEY"):
+        _shared_vault = TokenVault(db_path=DATA_ROOT / "meta_tokens.db")
+        app.include_router(create_meta_oauth_router(vault=_shared_vault))
+        app.include_router(create_google_oauth_router(vault=_shared_vault))
+    else:
+        LOGGER.warning("TOKEN_ENCRYPTION_KEY is not set; /auth/{meta,google}/* routes disabled.")
+except Exception as exc:
+    LOGGER.warning("Failed to mount /auth/* OAuth routes: %s", exc)
+
+from web.htmx_routes import create_htmx_router
+
+app.include_router(create_htmx_router(DATA_ROOT))
